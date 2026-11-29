@@ -10,6 +10,7 @@ from src.config import (
     AUDIO_SPEED,
     BG_DELETE_THRESHOLD_SEC,
     BG_LONG_VIDEO_MIN_SEC,
+    BG_TRIM_EDGE_SEC,
     FFMPEG_CRF,
     FFMPEG_PRESET,
     MIRROR_BG_VIDEO,
@@ -84,13 +85,30 @@ def _prepare_mastered_audio(raw_wav: Path, mastered_wav: Path) -> float:
     return dur
 
 
-def _choose_random_start_offset(full_dur: float, use_dur: float) -> float:
-    if full_dur >= BG_LONG_VIDEO_MIN_SEC and (full_dur - use_dur) > 5.0:
-        slack = full_dur - use_dur
-        min_start = min(60.0, slack * 0.10)
-        max_start = max(min_start, slack - min(30.0, slack * 0.05))
-        return round(random.uniform(min_start, max_start), 2)
-    return 0.0
+def _choose_clip_window(full_dur: float, remaining_audio: float) -> tuple[float, float, float] | None:
+    """
+    যেকোনো দৈর্ঘ্যের ব্যাকগ্রাউন্ড ভিডিও থেকে প্রথম ১০ সেকেন্ড ও শেষ ১০ সেকেন্ড বাদ দিয়ে
+    (start_sec, use_dur, usable_dur) নির্ধারণ করে।
+    ১ ঘণ্টা+ ভিডিও হলে পুরো ব্যবহারযোগ্য অংশের মধ্য থেকে রেনডম সময় নেবে।
+    """
+    edge = max(0.0, float(BG_TRIM_EDGE_SEC))
+    usable_dur = full_dur - (2.0 * edge)
+    if usable_dur <= 0.5:
+        return None
+
+    use_dur = min(usable_dur, remaining_audio)
+    safe_start = edge
+    safe_end = full_dur - edge
+
+    if full_dur >= BG_LONG_VIDEO_MIN_SEC and (usable_dur - use_dur) > 5.0:
+        slack = usable_dur - use_dur
+        min_start = max(safe_start, min(60.0, safe_start + slack * 0.10))
+        max_start = max(min_start, safe_end - use_dur - min(20.0, slack * 0.05))
+        start_sec = round(random.uniform(min_start, max_start), 2)
+    else:
+        start_sec = safe_start
+
+    return start_sec, use_dur, usable_dur
 
 
 def _slice_remote_video_segment(stream_url: str, start_sec: float, use_dur: float, dest_path: Path) -> bool:
@@ -134,6 +152,7 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
 
     remaining = audio_duration
     segments: list[dict] = []
+    usable_duration_map: dict[str, float] = {}
     full_duration_map: dict[str, float] = {}
     usage_totals: dict[str, float] = {}
 
@@ -153,18 +172,21 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
                 print(f"[Video] স্ট্রিম থেকে ডিউরেশন পড়া যায়নি ({remote_name}): {err}", flush=True)
 
             if full_dur > 0.5:
-                use_dur = min(full_dur, remaining)
-                start_sec = _choose_random_start_offset(full_dur, use_dur)
+                window = _choose_clip_window(full_dur, remaining)
+                if window is None:
+                    print(
+                        f"[Video] প্রথম ও শেষ {BG_TRIM_EDGE_SEC:.0f}s বাদ দিলে ভিডিওটি খুব ছোট ({full_dur:.1f}s), স্কিপ করা হলো: {remote_name}",
+                        flush=True,
+                    )
+                    continue
+                start_sec, use_dur, usable_dur = window
                 print(
                     f"[Video] নির্বাচিত ক্লিপ '{remote_name}' | পূর্ণ দৈর্ঘ্য: {full_dur/60:.1f}m | "
-                    f"রেনডম অংশ: {start_sec/60:.2f}m -> {(start_sec + use_dur)/60:.2f}m ({use_dur:.1f}s)...",
+                    f"অংশ: {start_sec/60:.2f}m -> {(start_sec + use_dur)/60:.2f}m ({use_dur:.1f}s, শুরু/শেষ ১০s স্কিপ)...",
                     flush=True,
                 )
 
-                sliced_ok = False
-                if full_dur >= BG_LONG_VIDEO_MIN_SEC or use_dur < (full_dur - 15.0):
-                    sliced_ok = _slice_remote_video_segment(stream_url, start_sec, use_dur, local_path)
-
+                sliced_ok = _slice_remote_video_segment(stream_url, start_sec, use_dur, local_path)
                 if sliced_ok:
                     local_start = 0.0
                 else:
@@ -175,11 +197,14 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
             else:
                 download_bg_video(remote_name, local_path)
                 full_dur = _get_media_duration(str(local_path))
-                if full_dur <= 0.5:
-                    print(f"[Video] খুব ছোট/নষ্ট ভিডিও স্কিপ করা হলো: {remote_name} ({full_dur:.2f}s)", flush=True)
+                window = _choose_clip_window(full_dur, remaining)
+                if window is None:
+                    print(
+                        f"[Video] প্রথম ও শেষ {BG_TRIM_EDGE_SEC:.0f}s বাদ দিলে ভিডিওটি খুব ছোট ({full_dur:.1f}s), স্কিপ করা হলো: {remote_name}",
+                        flush=True,
+                    )
                     continue
-                use_dur = min(full_dur, remaining)
-                local_start = _choose_random_start_offset(full_dur, use_dur)
+                local_start, use_dur, usable_dur = window
 
             segments.append(
                 {
@@ -188,9 +213,11 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
                     "start_sec": local_start,
                     "used_duration": use_dur,
                     "full_duration": full_dur,
+                    "usable_duration": usable_dur,
                 }
             )
             full_duration_map[remote_name] = full_dur
+            usable_duration_map[remote_name] = usable_dur
             usage_totals[remote_name] = usage_totals.get(remote_name, 0.0) + use_dur
             remaining -= use_dur
 
@@ -208,7 +235,7 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
             )
         print(
             f"[Video] সতর্কতা: ফোল্ডারের সব ভিডিও মিলিয়েও {remaining:.1f}s কম পড়েছে। "
-            "ALLOW_BG_LOOP=true থাকায় বাছাইকৃত ক্লিপ থেকে বাকি অংশ পূরণ করা হচ্ছে...",
+            "ALLOW_BG_LOOP=true থাকায় বাছাইকৃত নিরাপদ ক্লিপ থেকে বাকি অংশ পূরণ করা হচ্ছে...",
             flush=True,
         )
         base_segments = list(segments)
@@ -216,15 +243,16 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
             for seg in base_segments:
                 if remaining <= 0.05:
                     break
-                avail_local = _get_media_duration(str(seg["local_path"]))
-                use_dur = min(avail_local, remaining)
+                # লুপ করার সময়ও আগের স্লাইসকৃত/নিরাপদ অংশ (প্রথম ও শেষ ১০s বাদ দেওয়া) ব্যবহার হবে
+                use_dur = min(seg["used_duration"], remaining)
                 segments.append(
                     {
                         "remote_name": seg["remote_name"],
                         "local_path": seg["local_path"],
-                        "start_sec": 0.0,
+                        "start_sec": seg["start_sec"],
                         "used_duration": use_dur,
                         "full_duration": seg["full_duration"],
+                        "usable_duration": seg["usable_duration"],
                     }
                 )
                 usage_totals[seg["remote_name"]] += use_dur
@@ -235,7 +263,8 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
 
     for r_name, used_sec in usage_totals.items():
         full_sec = full_duration_map[r_name]
-        is_fully_used = used_sec >= (full_sec - 0.5)
+        usable_sec = usable_duration_map[r_name]
+        is_fully_used = used_sec >= (usable_sec - 0.5)
         is_over_one_min = used_sec > BG_DELETE_THRESHOLD_SEC
 
         entry = {"remote_name": r_name, "used_sec": used_sec, "full_sec": full_sec}
