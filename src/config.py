@@ -115,7 +115,7 @@ def load_openrouter_models() -> list[str]:
 SOURCE_CHANNEL_URL = env_str("SOURCE_CHANNEL_URL", "")
 YOUTUBE_API_KEY = env_str("YOUTUBE_API_KEY", "")
 CHANNEL_MAX_SCAN_VIDEOS = env_int("CHANNEL_MAX_SCAN_VIDEOS", 500)
-CHANNEL_MIN_DURATION_SEC = env_int("CHANNEL_MIN_DURATION_SEC", 65)  # ৬৫ সেকেন্ডের কম Shorts বাদ দেবে
+CHANNEL_MIN_DURATION_SEC = env_int("CHANNEL_MIN_DURATION_SEC", 65)
 
 # --- Video & Background Gameplay Config ---
 VIDEO_WIDTH = env_int("VIDEO_WIDTH", 1920)
@@ -123,6 +123,7 @@ VIDEO_HEIGHT = env_int("VIDEO_HEIGHT", 1080)
 VIDEO_FPS = env_int("VIDEO_FPS", 30)
 FFMPEG_PRESET = env_str("FFMPEG_PRESET", "veryfast")
 FFMPEG_CRF = env_int("FFMPEG_CRF", 22)
+BG_TRIM_EDGE_SEC = env_float("BG_TRIM_EDGE_SEC", 10.0)       # প্রথম ও শেষ ১০ সেকেন্ড বাদ দেবে
 BG_DELETE_THRESHOLD_SEC = env_float("BG_DELETE_THRESHOLD_SEC", 60.0)
 BG_LONG_VIDEO_MIN_SEC = env_float("BG_LONG_VIDEO_MIN_SEC", 3600.0)
 ALLOW_BG_LOOP = env_bool("ALLOW_BG_LOOP", True)
