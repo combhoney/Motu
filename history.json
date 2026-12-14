@@ -1,5 +1,9 @@
 {
   "channels": {},
   "processed_video_ids": [],
-  "processed_links": []
+  "processed_links": [],
+  "bg_channels": {},
+  "used_bg_video_ids": [],
+  "used_bg_videos": [],
+  "rejected_non_cc_ids": []
 }
