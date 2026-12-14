@@ -1,4 +1,5 @@
 import json
+import random
 import re
 import shutil
 import subprocess
@@ -10,6 +11,7 @@ from urllib.parse import urlparse
 from googleapiclient.discovery import build
 
 from src.config import (
+    BG_TRIM_EDGE_SEC,
     CHANNEL_MAX_SCAN_VIDEOS,
     CHANNEL_MIN_DURATION_SEC,
     HISTORY_FILE,
@@ -50,18 +52,26 @@ def normalize_channel_key(url: str) -> str:
 
 
 def load_history() -> dict:
+    default = {
+        "channels": {},
+        "processed_video_ids": [],
+        "processed_links": [],
+        "bg_channels": {},
+        "used_bg_video_ids": [],
+        "used_bg_videos": [],
+        "rejected_non_cc_ids": [],
+    }
     if not HISTORY_FILE.exists():
-        return {"channels": {}, "processed_video_ids": [], "processed_links": []}
+        return default
     try:
         data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
-            raise ValueError("Invalid history format")
-        data.setdefault("channels", {})
-        data.setdefault("processed_video_ids", [])
-        data.setdefault("processed_links", [])
+            return default
+        for k, v in default.items():
+            data.setdefault(k, v)
         return data
     except Exception:
-        return {"channels": {}, "processed_video_ids": [], "processed_links": []}
+        return default
 
 
 def save_history(history: dict) -> None:
@@ -78,7 +88,11 @@ def _parse_iso8601_duration(dur: str) -> int:
     return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
 
 
-def _fetch_popular_via_youtube_api(channel_url: str) -> tuple[str, list[dict]]:
+def _fetch_popular_via_youtube_api(
+    channel_url: str,
+    require_cc: bool = False,
+    min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
+) -> tuple[str, list[dict]]:
     if not YOUTUBE_API_KEY:
         raise RuntimeError("YOUTUBE_API_KEY সেট করা নেই।")
 
@@ -112,7 +126,6 @@ def _fetch_popular_via_youtube_api(channel_url: str) -> tuple[str, list[dict]]:
     channel_title = items[0]["snippet"].get("title", norm_url)
     print(f"[Channel] চ্যানেল পাওয়া গেছে: '{channel_title}' ({channel_id})", flush=True)
 
-    # চ্যানেলের আপলোড তালিকা থেকে ভিডিও আইডি সংগ্রহ (সর্বোচ্চ CHANNEL_MAX_SCAN_VIDEOS পর্যন্ত)
     video_ids: list[str] = []
     next_page = None
     while len(video_ids) < CHANNEL_MAX_SCAN_VIDEOS:
@@ -134,22 +147,30 @@ def _fetch_popular_via_youtube_api(channel_url: str) -> tuple[str, list[dict]]:
         if not next_page:
             break
 
-    # প্রতিটি ভিডিওর viewCount ও duration সংগ্রহ
     popular_list: list[dict] = []
     for i in range(0, len(video_ids), 50):
         batch = video_ids[i : i + 50]
         v_resp = (
             youtube.videos()
-            .list(part="snippet,contentDetails,statistics", id=",".join(batch))
+            .list(part="snippet,contentDetails,statistics,status", id=",".join(batch))
             .execute()
         )
         for v in v_resp.get("items") or []:
             snippet = v.get("snippet") or {}
+            status = v.get("status") or {}
             if snippet.get("liveBroadcastContent", "none") != "none":
                 continue
-            dur_sec = _parse_iso8601_duration((v.get("contentDetails") or {}).get("duration", ""))
-            if dur_sec < CHANNEL_MIN_DURATION_SEC:
+            if status.get("privacyStatus") not in (None, "public"):
                 continue
+
+            license_val = str(status.get("license", "youtube"))
+            if require_cc and license_val != "creativeCommon":
+                continue
+
+            dur_sec = _parse_iso8601_duration((v.get("contentDetails") or {}).get("duration", ""))
+            if dur_sec < min_duration_sec:
+                continue
+
             views = int((v.get("statistics") or {}).get("viewCount", 0) or 0)
             vid = v["id"]
             popular_list.append(
@@ -159,6 +180,7 @@ def _fetch_popular_via_youtube_api(channel_url: str) -> tuple[str, list[dict]]:
                     "title": snippet.get("title", ""),
                     "view_count": views,
                     "duration_sec": dur_sec,
+                    "license": license_val,
                 }
             )
 
@@ -166,15 +188,20 @@ def _fetch_popular_via_youtube_api(channel_url: str) -> tuple[str, list[dict]]:
     for rank_idx, entry in enumerate(popular_list, start=1):
         entry["rank"] = rank_idx
 
-    print(f"[Channel] মোট {len(popular_list)}টি পপুলার লং ভিডিও সাজানো হয়েছে।", flush=True)
+    label = "Creative Commons" if require_cc else "Popular"
+    print(f"[Channel] '{channel_title}' থেকে মোট {len(popular_list)}টি {label} ভিডিও সাজানো হয়েছে।", flush=True)
     return channel_id, popular_list
 
 
-def _fetch_popular_via_yt_dlp(channel_url: str) -> tuple[str, list[dict]]:
+def _fetch_popular_via_yt_dlp(
+    channel_url: str,
+    min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
+) -> tuple[str, list[dict]]:
     norm_url = normalize_channel_key(channel_url)
     target_url = f"{norm_url}/videos" if not norm_url.endswith("/videos") else norm_url
 
     with tempfile.TemporaryDirectory() as tmpdir:
+        clients = "web,mweb,android" if YOUTUBE_COOKIES else "web"
         cmd = [
             "yt-dlp",
             "--no-warnings",
@@ -183,7 +210,7 @@ def _fetch_popular_via_yt_dlp(channel_url: str) -> tuple[str, list[dict]]:
             "--playlist-end",
             str(CHANNEL_MAX_SCAN_VIDEOS),
             "--extractor-args",
-            "youtube:player_client=web",
+            f"youtube:player_client={clients}",
         ]
         if shutil.which("node"):
             cmd.extend(["--js-runtimes", "node"])
@@ -199,7 +226,7 @@ def _fetch_popular_via_yt_dlp(channel_url: str) -> tuple[str, list[dict]]:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
         if proc.returncode != 0 or not proc.stdout.strip():
             raise RuntimeError(
-                f"yt-dlp দিয়ে চ্যানেল লিস্ট আনা যায়নি। সহজে সমাধানের জন্য YOUTUBE_API_KEY সিক্রেট যোগ করুন।\n"
+                f"yt-dlp দিয়ে চ্যানেল লিস্ট আনা যায়নি। YOUTUBE_API_KEY সিক্রেট যোগ করুন।\n"
                 f"বিস্তারিত: {proc.stderr[-800:]}"
             )
 
@@ -214,7 +241,7 @@ def _fetch_popular_via_yt_dlp(channel_url: str) -> tuple[str, list[dict]]:
             if not vid or len(vid) != 11:
                 continue
             dur_sec = int(e.get("duration") or 0)
-            if dur_sec and dur_sec < CHANNEL_MIN_DURATION_SEC:
+            if dur_sec and dur_sec < min_duration_sec:
                 continue
             views = int(e.get("view_count") or 0)
             popular_list.append(
@@ -224,10 +251,10 @@ def _fetch_popular_via_yt_dlp(channel_url: str) -> tuple[str, list[dict]]:
                     "title": str(e.get("title") or ""),
                     "view_count": views,
                     "duration_sec": dur_sec,
+                    "license": "unknown_flat",
                 }
             )
 
-        # view_count পাওয়া গেলে বড় থেকে ছোট ক্রমে সাজানো
         if any(x["view_count"] > 0 for x in popular_list):
             popular_list.sort(key=lambda x: x["view_count"], reverse=True)
 
@@ -238,14 +265,22 @@ def _fetch_popular_via_yt_dlp(channel_url: str) -> tuple[str, list[dict]]:
         return channel_id, popular_list
 
 
-def _fetch_channel_popular_videos(channel_url: str) -> tuple[str, list[dict]]:
+def _fetch_channel_popular_videos(
+    channel_url: str,
+    require_cc: bool = False,
+    min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
+) -> tuple[str, list[dict]]:
     if YOUTUBE_API_KEY:
         try:
-            return _fetch_popular_via_youtube_api(channel_url)
+            return _fetch_popular_via_youtube_api(
+                channel_url,
+                require_cc=require_cc,
+                min_duration_sec=min_duration_sec,
+            )
         except Exception as api_err:
             print(f"[Channel] YouTube Data API ব্যর্থ হয়েছে ({api_err}), yt-dlp চেষ্টা করা হচ্ছে...", flush=True)
 
-    return _fetch_popular_via_yt_dlp(channel_url)
+    return _fetch_popular_via_yt_dlp(channel_url, min_duration_sec=min_duration_sec)
 
 
 def _is_cache_fresh(cached_at_iso: str, max_days: int = 14) -> bool:
@@ -259,11 +294,10 @@ def _is_cache_fresh(cached_at_iso: str, max_days: int = 14) -> bool:
         return False
 
 
+# ==============================================================================
+# ১. হিন্দি সোর্স চ্যানেল থেকে স্ক্রিপ্টের জন্য Most Popular ভিডিও বাছাই
+# ==============================================================================
 def pick_next_popular_video_from_channel(channel_url: str, history: dict) -> dict | None:
-    """
-    history.json দেখে চ্যানেলের মোস্ট পপুলার ভিডিওর পরবর্তী (last_popular_rank + 1) ভিডিও নেয়
-    এবং আগে তৈরি হওয়া কোনো video_id থাকলে তা অটোমেটিক স্কিপ করে।
-    """
     ch_key = normalize_channel_key(channel_url)
     channels_map = history.setdefault("channels", {})
     ch_state = channels_map.get(ch_key) or {}
@@ -272,9 +306,8 @@ def pick_next_popular_video_from_channel(channel_url: str, history: dict) -> dic
     queue: list[dict] = ch_state.get("popular_queue") or []
     processed_ids = set(history.get("processed_video_ids") or [])
 
-    # ক্যাশ পুরোনো হলে বা খালি থাকলে চ্যানেল থেকে রিফ্রেশ করা
     if not queue or not _is_cache_fresh(str(ch_state.get("cached_at", ""))):
-        channel_id, queue = _fetch_channel_popular_videos(channel_url)
+        channel_id, queue = _fetch_channel_popular_videos(channel_url, require_cc=False)
         ch_state = {
             "channel_id": channel_id,
             "last_popular_rank": last_rank,
@@ -284,7 +317,6 @@ def pick_next_popular_video_from_channel(channel_url: str, history: dict) -> dic
         }
         channels_map[ch_key] = ch_state
 
-    # ১. প্রথমে গতবার যেই র‍্যাংক (last_popular_rank) পর্যন্ত নেওয়া হয়েছে তার পরেরগুলো থেকে খোঁজা
     for item in queue:
         rank = int(item.get("rank", 0))
         vid = str(item.get("video_id", ""))
@@ -299,7 +331,6 @@ def pick_next_popular_video_from_channel(channel_url: str, history: dict) -> dic
                 "history_ref": history,
             }
 
-    # ২. যদি last_popular_rank-এর পরে কিছু না থাকে, তাহলে পুরো কিউ থেকে আগে না বানানো ভিডিও খোঁজা
     for item in queue:
         vid = str(item.get("video_id", ""))
         if vid and vid not in processed_ids:
@@ -347,7 +378,172 @@ def record_video_in_history(
 
     save_history(history)
     print(
-        f"[History] history.json আপডেট হয়েছে -> Video: {video_id}"
+        f"[History] history.json আপডেট হয়েছে -> Script Source Video: {video_id}"
         + (f" (Popular Rank #{rank})" if rank else ""),
+        flush=True,
+    )
+
+
+# ==============================================================================
+# ২. ব্যাকগ্রাউন্ড ভিডিওর জন্য Creative Commons YouTube চ্যানেল & লাইভ লাইসেন্স চেক
+# ==============================================================================
+def verify_video_is_creative_commons(video_id: str) -> tuple[bool, str, int]:
+    """
+    প্রতিটি ব্যাকগ্রাউন্ড ভিডিও ব্যবহারের ঠিক আগে রিয়েল-টাইমে যাচাই করে যে
+    ভিডিওটি এখনো Creative Commons লাইসেন্সের অধীনে আছে কি না।
+    রিটার্ন করে: (is_cc, license_str, duration_sec)
+    """
+    if YOUTUBE_API_KEY:
+        try:
+            youtube = build("youtube", "v3", developerKey=YOUTUBE_API_KEY)
+            resp = youtube.videos().list(part="status,contentDetails", id=video_id).execute()
+            items = resp.get("items") or []
+            if not items:
+                return False, "not_found_or_private", 0
+            lic = str((items[0].get("status") or {}).get("license", "youtube"))
+            dur_sec = _parse_iso8601_duration(
+                (items[0].get("contentDetails") or {}).get("duration", "")
+            )
+            return (lic == "creativeCommon"), lic, dur_sec
+        except Exception as api_err:
+            print(f"[CC-Check] YouTube API লাইসেন্স চেক ব্যর্থ ({api_err}), yt-dlp দিয়ে চেক হচ্ছে...", flush=True)
+
+    # yt-dlp দিয়ে রিয়েল-টাইম লাইসেন্স চেক
+    with tempfile.TemporaryDirectory() as tmpdir:
+        clients = "web,mweb,android" if YOUTUBE_COOKIES else "android,ios,web"
+        cmd = [
+            "yt-dlp",
+            "--no-warnings",
+            "--dump-single-json",
+            "--skip-download",
+            "--extractor-args",
+            f"youtube:player_client={clients}",
+        ]
+        if shutil.which("node"):
+            cmd.extend(["--js-runtimes", "node"])
+        if PROXY_URL:
+            cmd.extend(["--proxy", PROXY_URL])
+        if YOUTUBE_COOKIES:
+            c_file = Path(tmpdir) / "cookies.txt"
+            c_file.write_text(YOUTUBE_COOKIES, encoding="utf-8")
+            cmd.extend(["--cookies", str(c_file)])
+
+        cmd.append(f"https://www.youtube.com/watch?v={video_id}")
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0 or not proc.stdout.strip():
+            return False, "yt_dlp_check_failed", 0
+
+        info = json.loads(proc.stdout)
+        lic = str(info.get("license") or "")
+        dur_sec = int(info.get("duration") or 0)
+        is_cc = "creative commons" in lic.lower() or lic == "creativeCommon"
+        return is_cc, (lic or "standard_youtube"), dur_sec
+
+
+def get_cc_popular_candidates(channel_urls: list[str], history: dict) -> list[dict]:
+    """
+    একাধিক Creative Commons চ্যানেল থেকে Most Popular ভিডিও সংগ্রহ করে,
+    আগে ব্যবহৃত বা রিজেক্ট হওয়া ভিডিও বাদ দিয়ে রাউন্ড-রবিন অর্ডারে ক্যান্ডিডেট তালিকা দেয়।
+    """
+    bg_channels_map = history.setdefault("bg_channels", {})
+    used_ids = set(history.get("used_bg_video_ids") or [])
+    rejected_ids = set(history.get("rejected_non_cc_ids") or [])
+    min_usable_dur = int(2 * BG_TRIM_EDGE_SEC + 5)
+
+    per_channel_lists: list[list[dict]] = []
+    shuffled_channels = list(channel_urls)
+    random.shuffle(shuffled_channels)
+
+    for ch_url in shuffled_channels:
+        ch_key = normalize_channel_key(ch_url)
+        ch_state = bg_channels_map.get(ch_key) or {}
+        last_rank = int(ch_state.get("last_popular_rank", 0) or 0)
+        queue: list[dict] = ch_state.get("popular_queue") or []
+
+        if not queue or not _is_cache_fresh(str(ch_state.get("cached_at", ""))):
+            channel_id, queue = _fetch_channel_popular_videos(
+                ch_url,
+                require_cc=bool(YOUTUBE_API_KEY),
+                min_duration_sec=min_usable_dur,
+            )
+            ch_state = {
+                "channel_id": channel_id,
+                "last_popular_rank": last_rank,
+                "total_popular_cached": len(queue),
+                "cached_at": datetime.now(timezone.utc).isoformat(),
+                "popular_queue": queue,
+            }
+            bg_channels_map[ch_key] = ch_state
+
+        # গতবার যে র‍্যাংক পর্যন্ত নেওয়া হয়েছে তার পরেরগুলো আগে, তারপর বাকি অব্যবহৃতগুলো
+        after_last = [
+            {**item, "channel_key": ch_key}
+            for item in queue
+            if int(item.get("rank", 0)) > last_rank
+            and item.get("video_id") not in used_ids
+            and item.get("video_id") not in rejected_ids
+        ]
+        before_last = [
+            {**item, "channel_key": ch_key}
+            for item in queue
+            if int(item.get("rank", 0)) <= last_rank
+            and item.get("video_id") not in used_ids
+            and item.get("video_id") not in rejected_ids
+        ]
+        combined = after_last + before_last
+        if combined:
+            per_channel_lists.append(combined)
+
+    # সব চ্যানেল থেকে পালাক্রমে Most Popular ভিডিও নেওয়া (Round-Robin)
+    interleaved: list[dict] = []
+    max_len = max((len(lst) for lst in per_channel_lists), default=0)
+    for i in range(max_len):
+        for lst in per_channel_lists:
+            if i < len(lst):
+                interleaved.append(lst[i])
+
+    return interleaved
+
+
+def mark_non_cc_video(history: dict, video_id: str, license_str: str) -> None:
+    rejected = history.setdefault("rejected_non_cc_ids", [])
+    if video_id not in rejected:
+        rejected.append(video_id)
+    print(f"[CC-Check] সতর্কতা: {video_id} Creative Commons নয় (license='{license_str}'), বাদ দেওয়া হলো!", flush=True)
+
+
+def record_used_bg_videos(history: dict, used_bg_items: list[dict]) -> None:
+    if not used_bg_items:
+        return
+    used_ids = history.setdefault("used_bg_video_ids", [])
+    used_list = history.setdefault("used_bg_videos", [])
+    bg_channels_map = history.setdefault("bg_channels", {})
+
+    for item in used_bg_items:
+        vid = item["video_id"]
+        if vid not in used_ids:
+            used_ids.append(vid)
+        used_list.append(
+            {
+                "video_id": vid,
+                "url": item["url"],
+                "title": item.get("title", ""),
+                "source_channel": item.get("channel_key", ""),
+                "rank": item.get("rank"),
+                "license": item.get("license", "creativeCommon"),
+                "used_sec": round(float(item.get("used_sec", 0.0)), 2),
+                "used_at": datetime.now(timezone.utc).isoformat(),
+            }
+        )
+        ch_key = item.get("channel_key")
+        rank = item.get("rank")
+        if ch_key and rank is not None:
+            ch_state = bg_channels_map.setdefault(ch_key, {})
+            prev_r = int(ch_state.get("last_popular_rank", 0) or 0)
+            ch_state["last_popular_rank"] = max(prev_r, int(rank))
+
+    save_history(history)
+    print(
+        f"[History] ব্যবহৃত {len(used_bg_items)}টি Creative Commons ব্যাকগ্রাউন্ড লিংক history.json-এ সেভ হয়েছে।",
         flush=True,
     )
