@@ -75,10 +75,6 @@ def load_supadata_keys() -> list[str]:
 
 
 def load_bg_channel_links() -> list[str]:
-    """
-    GitHub Secret 'BG_CHANNEL_LINKS' (একটার নিচে একটা বা কমা দিয়ে) থেকে
-    ব্যাকগ্রাউন্ড ভিডিও নেওয়ার জন্য YouTube চ্যানেলের লিংক লোড করে।
-    """
     raw = os.getenv("BG_CHANNEL_LINKS", "").strip()
     if not raw and BG_CHANNELS_FILE.exists():
         raw = BG_CHANNELS_FILE.read_text(encoding="utf-8")
@@ -93,6 +89,17 @@ def load_bg_channel_links() -> list[str]:
             if u and u not in links:
                 links.append(u)
     return links
+
+
+def load_bg_blocked_keywords() -> list[str]:
+    raw = env_str("BG_BLOCKED_TITLE_KEYWORDS", "gta")
+    kws: list[str] = []
+    for line in raw.splitlines():
+        for part in line.split(","):
+            k = part.strip().lower()
+            if k and k not in kws:
+                kws.append(k)
+    return kws
 
 
 DEFAULT_OPENROUTER_MODELS = [
@@ -145,7 +152,7 @@ MUSIC_VOLUME_PERCENT = env_float("MUSIC_VOLUME_PERCENT", 20.0)
 MUSIC_ALLOW_REPEAT = env_bool("MUSIC_ALLOW_REPEAT", False)
 
 # --- Video & Background Gameplay Config ---
-BG_VIDEO_SOURCE = env_str("BG_VIDEO_SOURCE", "gdrive").lower()  # "gdrive" অথবা "youtube"
+BG_VIDEO_SOURCE = env_str("BG_VIDEO_SOURCE", "gdrive").lower()
 VIDEO_WIDTH = env_int("VIDEO_WIDTH", 1920)
 VIDEO_HEIGHT = env_int("VIDEO_HEIGHT", 1080)
 VIDEO_FPS = env_int("VIDEO_FPS", 30)
