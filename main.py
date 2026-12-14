@@ -6,15 +6,18 @@ from src.channel_fetcher import (
     is_channel_url,
     load_history,
     pick_next_popular_video_from_channel,
+    record_used_bg_videos,
     record_video_in_history,
 )
 from src.config import (
+    BG_VIDEO_SOURCE,
     CLEANUP_AFTER_GDRIVE,
     LINK_FILE,
     OUTPUT_DIR,
     SKIP_UPLOAD,
     SOURCE_CHANNEL_URL,
     UPLOAD_TO_YOUTUBE,
+    load_bg_channel_links,
 )
 from src.gdrive_uploader import (
     list_bg_videos,
@@ -63,7 +66,6 @@ def _select_next_target(history: dict) -> dict | None:
         else:
             video_entries.append((idx, url))
 
-    # ১. Link.txt-এ আলাদা কোনো ভিডিও লিংক থাকলে আগে সেটি নেওয়া (ডুপ্লিকেট হলে স্কিপ)
     for idx, v_url in video_entries:
         try:
             vid = extract_video_id(v_url)
@@ -81,7 +83,6 @@ def _select_next_target(history: dict) -> dict | None:
             "rank": None,
         }
 
-    # ২. Link.txt-এ চ্যানেল লিংক অথবা SOURCE_CHANNEL_URL থাকলে সেখান থেকে মোস্ট পপুলার পরবর্তী ভিডিও নেওয়া
     channel_urls = [u for _, u in channel_entries]
     if SOURCE_CHANNEL_URL and SOURCE_CHANNEL_URL not in channel_urls:
         channel_urls.append(SOURCE_CHANNEL_URL)
@@ -98,7 +99,7 @@ def _select_next_target(history: dict) -> dict | None:
             return {
                 "mode": "channel_popular",
                 "url": picked["url"],
-                "link_line_idx": None,  # চ্যানেল লিংক Link.txt থেকে ডিলিট হবে না
+                "link_line_idx": None,
                 "channel_key": picked["channel_key"],
                 "rank": picked["rank"],
             }
@@ -115,10 +116,19 @@ def main() -> int:
         print("[Main] Link.txt বা চ্যানেলে প্রসেস করার মতো নতুন কোনো ভিডিও পাওয়া যায়নি। কাজ শেষ।", flush=True)
         return 0
 
-    bg_videos = list_bg_videos()
-    if not bg_videos:
-        print("[Main] Google Drive-এর গেমপ্লে ফোল্ডারে কোনো ভিডিও নেই। কাজ শেষ।", flush=True)
-        return 0
+    bg_mode = BG_VIDEO_SOURCE.lower()
+    if bg_mode in ("youtube", "youtube_cc", "channels", "channel"):
+        bg_channels = load_bg_channel_links()
+        if not bg_channels:
+            print("[Main] BG_VIDEO_SOURCE='youtube' কিন্তু BG_CHANNEL_LINKS-এ কোনো চ্যানেল দেওয়া নেই।", flush=True)
+            return 1
+        print(f"[Main] ব্যাকগ্রাউন্ড সোর্স: YouTube Creative Commons ({len(bg_channels)}টি চ্যানেল)", flush=True)
+    else:
+        bg_videos = list_bg_videos()
+        if not bg_videos:
+            print("[Main] Google Drive-এর গেমপ্লে ফোল্ডারে কোনো ভিডিও নেই। কাজ শেষ।", flush=True)
+            return 0
+        print("[Main] ব্যাকগ্রাউন্ড সোর্স: Google Drive", flush=True)
 
     target_url = target["url"]
     print(f"[Main] প্রসেস করা হচ্ছে: {target_url}", flush=True)
@@ -138,7 +148,7 @@ def main() -> int:
     audio_path = OUTPUT_DIR / f"{video_id}.wav"
     synthesize_speech(content["script"], audio_path)
 
-    # ৪. অডিও মাস্টারিং + Word-by-Word সাবটাইটেল + গেমপ্লে ভিডিও তৈরি
+    # ৪. অডিও মাস্টারিং + সাবটাইটেল + মিউজিক মিক্সিং + ব্যাকগ্রাউন্ড ভিডিও
     video_path = OUTPUT_DIR / f"{video_id}.mp4"
     bg_tmp_dir = OUTPUT_DIR / f"bg_{video_id}"
     bg_plan = create_gameplay_video(
@@ -146,6 +156,7 @@ def main() -> int:
         output_mp4=video_path,
         bg_tmp_dir=bg_tmp_dir,
         script_text=content["script"],
+        history=history,
     )
 
     # ৫. ৮০% ব্লার ডার্ক ব্যাকগ্রাউন্ড + রেনডম এক-কালার মডার্ন লাইট টেক্সট থাম্বনেইল তৈরি
@@ -188,7 +199,7 @@ def main() -> int:
         should_cleanup = CLEANUP_AFTER_GDRIVE
         print(f"[Main] Google Drive-এ আপলোড সফল! ফোল্ডার: {drive_folder}", flush=True)
 
-    # ৭. সফল আপলোডের পর history.json আপডেট এবং শর্ত অনুযায়ী ক্লিনআপ
+    # ৭. সফল আপলোডের পর history.json আপডেট ও ব্যাকগ্রাউন্ড সোর্স অনুযায়ী ক্লিনআপ
     if should_cleanup:
         record_video_in_history(
             history=history,
@@ -198,19 +209,22 @@ def main() -> int:
             channel_key=target["channel_key"],
             rank=target["rank"],
         )
-        for item in bg_plan["to_delete"]:
-            permanently_delete_bg_video(item["remote_name"])
-        for kept in bg_plan["to_keep"]:
-            print(
-                f"[Cleanup-GDrive] অক্ষত রাখা হলো (<= 60s ব্যবহৃত): {kept['remote_name']} "
-                f"({kept['used_sec']:.1f}s / {kept['full_sec']:.1f}s)",
-                flush=True,
-            )
+        if bg_plan.get("bg_source") == "youtube":
+            record_used_bg_videos(history, bg_plan.get("used_bg_youtube") or [])
+        else:
+            for item in bg_plan["to_delete"]:
+                permanently_delete_bg_video(item["remote_name"])
+            for kept in bg_plan["to_keep"]:
+                print(
+                    f"[Cleanup-GDrive] অক্ষত রাখা হলো (<= 60s ব্যবহৃত): {kept['remote_name']} "
+                    f"({kept['used_sec']:.1f}s / {kept['full_sec']:.1f}s)",
+                    flush=True,
+                )
         if target["link_line_idx"] is not None:
             _remove_line_from_link_file(target["link_line_idx"])
     else:
         print(
-            "[Cleanup] Google Drive টেস্ট মোড (UPLOAD_TO_YOUTUBE=false): Link.txt, history.json ও গেমপ্লে ভিডিও অক্ষত রাখা হলো।",
+            "[Cleanup] Google Drive টেস্ট মোড (UPLOAD_TO_YOUTUBE=false): Link.txt, history.json ও ব্যাকগ্রাউন্ড ভিডিও অক্ষত রাখা হলো।",
             flush=True,
         )
 
@@ -227,5 +241,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as exc:
-        print(f"[ERROR] অটোমেশন ব্যর্থ হয়েছে (কোনো লিংক, history বা Google Drive ভিডিও ডিলিট করা হয়নি): {exc}", flush=True)
+        print(f"[ERROR] অটোমেশন ব্যর্থ হয়েছে (কোনো লিংক, history বা ব্যাকগ্রাউন্ড ভিডিও ডিলিট করা হয়নি): {exc}", flush=True)
         sys.exit(1)
