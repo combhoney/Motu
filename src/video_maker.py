@@ -9,6 +9,7 @@ import soundfile as sf
 
 from src.channel_fetcher import (
     get_cc_popular_candidates,
+    is_blocked_bg_title,
     mark_non_cc_video,
     verify_video_is_creative_commons,
 )
@@ -319,7 +320,7 @@ def _select_and_download_youtube_cc_clips(
 
     candidates = get_cc_popular_candidates(channel_links, history)
     if not candidates:
-        raise RuntimeError("প্রদত্ত চ্যানেলগুলোতে অব্যবহৃত কোনো Creative Commons ব্যাকগ্রাউন্ড ভিডিও পাওয়া যায়নি!")
+        raise RuntimeError("প্রদত্ত চ্যানেলগুলোতে অব্যবহৃত ও উপযুক্ত কোনো Creative Commons ব্যাকগ্রাউন্ড ভিডিও পাওয়া যায়নি!")
 
     bg_tmp_dir.mkdir(parents=True, exist_ok=True)
     remaining = audio_duration
@@ -332,10 +333,21 @@ def _select_and_download_youtube_cc_clips(
 
         vid = cand["video_id"]
         v_url = cand["url"]
+        cached_title = str(cand.get("title", ""))
 
-        # প্রতিটি ভিডিও ব্যবহারের ঠিক আগে রিয়েল-টাইমে Creative Commons লাইসেন্স যাচাই করা
-        print(f"[CC-Check] লাইসেন্স যাচাই হচ্ছে: {vid} (Rank #{cand.get('rank')}) - {cand.get('title', '')[:50]}", flush=True)
-        is_cc, license_str, live_dur = verify_video_is_creative_commons(vid)
+        if is_blocked_bg_title(cached_title):
+            print(f"[CC-Filter] টাইটেলে 'GTA' থাকায় স্কিপ করা হলো: {cached_title}", flush=True)
+            continue
+
+        # প্রতিটি ভিডিও ব্যবহারের ঠিক আগে রিয়েল-টাইমে Creative Commons ও লাইভ টাইটেল যাচাই করা
+        print(f"[CC-Check] লাইসেন্স ও টাইটেল যাচাই হচ্ছে: {vid} (Rank #{cand.get('rank')}) - {cached_title[:50]}", flush=True)
+        is_cc, license_str, live_dur, live_title = verify_video_is_creative_commons(vid)
+        final_title = live_title or cached_title
+
+        if is_blocked_bg_title(final_title):
+            print(f"[CC-Filter] লাইভ টাইটেলে 'GTA' থাকায় স্কিপ করা হলো: {final_title}", flush=True)
+            continue
+
         if not is_cc:
             mark_non_cc_video(history, vid, license_str)
             continue
@@ -358,7 +370,6 @@ def _select_and_download_youtube_cc_clips(
 
         out_tmpl = bg_tmp_dir / f"ytbg_{idx:03d}_{vid}.%(ext)s"
         try:
-            # ১. প্রথমে শুধু নির্ধারিত সেকশন ডাউনলোডের চেষ্টা (১ ঘণ্টা+ ভিডিওতে সময় ও ডিস্ক বাঁচায়)
             local_path = _download_youtube_cc_clip(
                 v_url,
                 out_tmpl,
@@ -371,7 +382,6 @@ def _select_and_download_youtube_cc_clips(
             else:
                 raise RuntimeError("Section slice shorter than expected")
         except Exception:
-            # সেকশন ডাউনলোড না হলে পুরো ভিডিও ডাউনলোড ফলব্যাক
             for old in bg_tmp_dir.glob(f"ytbg_{idx:03d}_{vid}.*"):
                 old.unlink(missing_ok=True)
             try:
@@ -397,7 +407,7 @@ def _select_and_download_youtube_cc_clips(
         used_youtube_items[vid] = {
             "video_id": vid,
             "url": v_url,
-            "title": cand.get("title", ""),
+            "title": final_title,
             "channel_key": cand.get("channel_key", ""),
             "rank": cand.get("rank"),
             "license": "creativeCommon",
@@ -407,8 +417,7 @@ def _select_and_download_youtube_cc_clips(
 
     if not segments:
         raise RuntimeError(
-            "YouTube চ্যানেল থেকে কোনো Creative Commons ব্যাকগ্রাউন্ড ভিডিও ডাউনলোড করা যায়নি! "
-            "(YouTube bot check এলে YOUTUBE_COOKIES অথবা PROXY_URL সিক্রেট যোগ করুন)"
+            "YouTube চ্যানেল থেকে কোনো উপযুক্ত Creative Commons ব্যাকগ্রাউন্ড ভিডিও ডাউনলোড করা যায়নি!"
         )
 
     if remaining > 0.5:
@@ -452,11 +461,9 @@ def create_gameplay_video(
     bg_tmp_dir.mkdir(parents=True, exist_ok=True)
     w, h, fps = VIDEO_WIDTH, VIDEO_HEIGHT, VIDEO_FPS
 
-    # ১. বিশুদ্ধ ভয়েস মাস্টারিং ও স্পিড
     mastered_wav = bg_tmp_dir / "mastered_voiceover.wav"
     audio_dur = _prepare_mastered_audio(audio_wav, mastered_wav)
 
-    # ২. মিউজিক মেশানোর আগেই বিশুদ্ধ ভয়েস থেকে ±20ms নিখুঁত সাবটাইটেল তৈরি
     ass_file: Path | None = None
     sub_fonts_dir = bg_tmp_dir / "sub_fonts"
     if SUBTITLE_ENABLED and script_text.strip():
@@ -467,11 +474,9 @@ def create_gameplay_video(
             fonts_dir_out=sub_fonts_dir,
         )
 
-    # ৩. Music/ ফোল্ডার থেকে রেনডম আলাদা আলাদা মিউজিক যুক্ত করা (MUSIC_VOLUME_PERCENT অনুযায়ী)
     final_audio_wav = bg_tmp_dir / "final_mixed_audio.wav"
     final_audio_wav = mix_background_music(mastered_wav, final_audio_wav, bg_tmp_dir)
 
-    # ৪. ব্যাকগ্রাউন্ড সোর্স অনুযায়ী ভিডিও ক্লিপ সংগ্রহ (gdrive নাকি youtube CC)
     src_mode = BG_VIDEO_SOURCE.lower()
     if src_mode in ("youtube", "youtube_cc", "channels", "channel"):
         if history is None:
