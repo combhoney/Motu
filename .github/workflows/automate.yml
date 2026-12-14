@@ -63,6 +63,10 @@ jobs:
           SUPADATA_API_KEYS: ${{ secrets.SUPADATA_API_KEYS }}
           SOURCE_CHANNEL_URL: ${{ vars.SOURCE_CHANNEL_URL }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          MUSIC_VOLUME_PERCENT: ${{ secrets.MUSIC_VOLUME_PERCENT || vars.MUSIC_VOLUME_PERCENT || '20' }}
+          MUSIC_ALLOW_REPEAT: ${{ vars.MUSIC_ALLOW_REPEAT || 'false' }}
+          BG_VIDEO_SOURCE: ${{ secrets.BG_VIDEO_SOURCE || vars.BG_VIDEO_SOURCE || 'gdrive' }}
+          BG_CHANNEL_LINKS: ${{ secrets.BG_CHANNEL_LINKS || vars.BG_CHANNEL_LINKS }}
           TTS_ENGINE: ${{ vars.TTS_ENGINE || 'auto' }}
           AUDIO_SPEED: ${{ vars.AUDIO_SPEED || '1.05' }}
           MIRROR_BG_VIDEO: ${{ secrets.MIRROR_BG_VIDEO || vars.MIRROR_BG_VIDEO || 'false' }}
