@@ -4,6 +4,8 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 LINK_FILE = ROOT_DIR / "Link.txt"
 HISTORY_FILE = ROOT_DIR / "history.json"
+MUSIC_DIR = ROOT_DIR / "Music"
+BG_CHANNELS_FILE = ROOT_DIR / "BgChannels.txt"
 FONTS_DIR = ROOT_DIR / "fonts"
 OUTPUT_DIR = ROOT_DIR / "output"
 MODELS_DIR = ROOT_DIR / "models"
@@ -72,6 +74,27 @@ def load_supadata_keys() -> list[str]:
     return keys
 
 
+def load_bg_channel_links() -> list[str]:
+    """
+    GitHub Secret 'BG_CHANNEL_LINKS' (একটার নিচে একটা বা কমা দিয়ে) থেকে
+    ব্যাকগ্রাউন্ড ভিডিও নেওয়ার জন্য YouTube চ্যানেলের লিংক লোড করে।
+    """
+    raw = os.getenv("BG_CHANNEL_LINKS", "").strip()
+    if not raw and BG_CHANNELS_FILE.exists():
+        raw = BG_CHANNELS_FILE.read_text(encoding="utf-8")
+
+    links: list[str] = []
+    for line in raw.splitlines():
+        cleaned = line.strip()
+        if not cleaned or cleaned.startswith("#"):
+            continue
+        for part in cleaned.split(","):
+            u = part.strip()
+            if u and u not in links:
+                links.append(u)
+    return links
+
+
 DEFAULT_OPENROUTER_MODELS = [
     # --- Tier 1: Best Free Models (Ranked Best -> Fallback) ---
     "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -117,13 +140,18 @@ YOUTUBE_API_KEY = env_str("YOUTUBE_API_KEY", "")
 CHANNEL_MAX_SCAN_VIDEOS = env_int("CHANNEL_MAX_SCAN_VIDEOS", 500)
 CHANNEL_MIN_DURATION_SEC = env_int("CHANNEL_MIN_DURATION_SEC", 65)
 
+# --- Background Music Config ---
+MUSIC_VOLUME_PERCENT = env_float("MUSIC_VOLUME_PERCENT", 20.0)
+MUSIC_ALLOW_REPEAT = env_bool("MUSIC_ALLOW_REPEAT", False)
+
 # --- Video & Background Gameplay Config ---
+BG_VIDEO_SOURCE = env_str("BG_VIDEO_SOURCE", "gdrive").lower()  # "gdrive" অথবা "youtube"
 VIDEO_WIDTH = env_int("VIDEO_WIDTH", 1920)
 VIDEO_HEIGHT = env_int("VIDEO_HEIGHT", 1080)
 VIDEO_FPS = env_int("VIDEO_FPS", 30)
 FFMPEG_PRESET = env_str("FFMPEG_PRESET", "veryfast")
 FFMPEG_CRF = env_int("FFMPEG_CRF", 22)
-BG_TRIM_EDGE_SEC = env_float("BG_TRIM_EDGE_SEC", 10.0)       # প্রথম ও শেষ ১০ সেকেন্ড বাদ দেবে
+BG_TRIM_EDGE_SEC = env_float("BG_TRIM_EDGE_SEC", 10.0)
 BG_DELETE_THRESHOLD_SEC = env_float("BG_DELETE_THRESHOLD_SEC", 60.0)
 BG_LONG_VIDEO_MIN_SEC = env_float("BG_LONG_VIDEO_MIN_SEC", 3600.0)
 ALLOW_BG_LOOP = env_bool("ALLOW_BG_LOOP", True)
