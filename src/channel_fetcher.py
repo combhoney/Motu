@@ -18,7 +18,22 @@ from src.config import (
     PROXY_URL,
     YOUTUBE_API_KEY,
     YOUTUBE_COOKIES,
+    load_bg_blocked_keywords,
 )
+
+
+def is_blocked_bg_title(title: str) -> bool:
+    """
+    ব্যাকগ্রাউন্ড ভিডিওর টাইটেলে 'GTA' (অথবা কনফিগ করা ব্লকড কীওয়ার্ড) থাকলে True রিটার্ন করে।
+    """
+    if not title:
+        return False
+    low = title.lower()
+    for kw in load_bg_blocked_keywords():
+        pattern = r"(?<![a-z])" + re.escape(kw)
+        if re.search(pattern, low):
+            return True
+    return False
 
 
 def is_channel_url(url: str) -> bool:
@@ -92,6 +107,7 @@ def _fetch_popular_via_youtube_api(
     channel_url: str,
     require_cc: bool = False,
     min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
+    filter_blocked_titles: bool = False,
 ) -> tuple[str, list[dict]]:
     if not YOUTUBE_API_KEY:
         raise RuntimeError("YOUTUBE_API_KEY সেট করা নেই।")
@@ -148,6 +164,7 @@ def _fetch_popular_via_youtube_api(
             break
 
     popular_list: list[dict] = []
+    skipped_blocked = 0
     for i in range(0, len(video_ids), 50):
         batch = video_ids[i : i + 50]
         v_resp = (
@@ -161,6 +178,11 @@ def _fetch_popular_via_youtube_api(
             if snippet.get("liveBroadcastContent", "none") != "none":
                 continue
             if status.get("privacyStatus") not in (None, "public"):
+                continue
+
+            v_title = str(snippet.get("title", ""))
+            if filter_blocked_titles and is_blocked_bg_title(v_title):
+                skipped_blocked += 1
                 continue
 
             license_val = str(status.get("license", "youtube"))
@@ -177,7 +199,7 @@ def _fetch_popular_via_youtube_api(
                 {
                     "video_id": vid,
                     "url": f"https://www.youtube.com/watch?v={vid}",
-                    "title": snippet.get("title", ""),
+                    "title": v_title,
                     "view_count": views,
                     "duration_sec": dur_sec,
                     "license": license_val,
@@ -189,13 +211,15 @@ def _fetch_popular_via_youtube_api(
         entry["rank"] = rank_idx
 
     label = "Creative Commons" if require_cc else "Popular"
-    print(f"[Channel] '{channel_title}' থেকে মোট {len(popular_list)}টি {label} ভিডিও সাজানো হয়েছে।", flush=True)
+    extra_msg = f" (টাইটেলে 'GTA' থাকায় স্কিপ: {skipped_blocked}টি)" if skipped_blocked else ""
+    print(f"[Channel] '{channel_title}' থেকে মোট {len(popular_list)}টি {label} ভিডিও সাজানো হয়েছে{extra_msg}।", flush=True)
     return channel_id, popular_list
 
 
 def _fetch_popular_via_yt_dlp(
     channel_url: str,
     min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
+    filter_blocked_titles: bool = False,
 ) -> tuple[str, list[dict]]:
     norm_url = normalize_channel_key(channel_url)
     target_url = f"{norm_url}/videos" if not norm_url.endswith("/videos") else norm_url
@@ -240,6 +264,9 @@ def _fetch_popular_via_yt_dlp(
             vid = str(e.get("id", "")).strip()
             if not vid or len(vid) != 11:
                 continue
+            v_title = str(e.get("title") or "")
+            if filter_blocked_titles and is_blocked_bg_title(v_title):
+                continue
             dur_sec = int(e.get("duration") or 0)
             if dur_sec and dur_sec < min_duration_sec:
                 continue
@@ -248,7 +275,7 @@ def _fetch_popular_via_yt_dlp(
                 {
                     "video_id": vid,
                     "url": f"https://www.youtube.com/watch?v={vid}",
-                    "title": str(e.get("title") or ""),
+                    "title": v_title,
                     "view_count": views,
                     "duration_sec": dur_sec,
                     "license": "unknown_flat",
@@ -269,6 +296,7 @@ def _fetch_channel_popular_videos(
     channel_url: str,
     require_cc: bool = False,
     min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
+    filter_blocked_titles: bool = False,
 ) -> tuple[str, list[dict]]:
     if YOUTUBE_API_KEY:
         try:
@@ -276,11 +304,16 @@ def _fetch_channel_popular_videos(
                 channel_url,
                 require_cc=require_cc,
                 min_duration_sec=min_duration_sec,
+                filter_blocked_titles=filter_blocked_titles,
             )
         except Exception as api_err:
             print(f"[Channel] YouTube Data API ব্যর্থ হয়েছে ({api_err}), yt-dlp চেষ্টা করা হচ্ছে...", flush=True)
 
-    return _fetch_popular_via_yt_dlp(channel_url, min_duration_sec=min_duration_sec)
+    return _fetch_popular_via_yt_dlp(
+        channel_url,
+        min_duration_sec=min_duration_sec,
+        filter_blocked_titles=filter_blocked_titles,
+    )
 
 
 def _is_cache_fresh(cached_at_iso: str, max_days: int = 14) -> bool:
@@ -385,30 +418,29 @@ def record_video_in_history(
 
 
 # ==============================================================================
-# ২. ব্যাকগ্রাউন্ড ভিডিওর জন্য Creative Commons YouTube চ্যানেল & লাইভ লাইসেন্স চেক
+# ২. ব্যাকগ্রাউন্ড ভিডিওর জন্য Creative Commons YouTube চ্যানেল, GTA ফিল্টার & লাইভ চেক
 # ==============================================================================
-def verify_video_is_creative_commons(video_id: str) -> tuple[bool, str, int]:
+def verify_video_is_creative_commons(video_id: str) -> tuple[bool, str, int, str]:
     """
-    প্রতিটি ব্যাকগ্রাউন্ড ভিডিও ব্যবহারের ঠিক আগে রিয়েল-টাইমে যাচাই করে যে
-    ভিডিওটি এখনো Creative Commons লাইসেন্সের অধীনে আছে কি না।
-    রিটার্ন করে: (is_cc, license_str, duration_sec)
+    প্রতিটি ব্যাকগ্রাউন্ড ভিডিও ব্যবহারের ঠিক আগে রিয়েল-টাইমে যাচাই করে:
+    (is_cc, license_str, duration_sec, live_title)
     """
     if YOUTUBE_API_KEY:
         try:
             youtube = build("youtube", "v3", developerKey=YOUTUBE_API_KEY)
-            resp = youtube.videos().list(part="status,contentDetails", id=video_id).execute()
+            resp = youtube.videos().list(part="snippet,status,contentDetails", id=video_id).execute()
             items = resp.get("items") or []
             if not items:
-                return False, "not_found_or_private", 0
+                return False, "not_found_or_private", 0, ""
             lic = str((items[0].get("status") or {}).get("license", "youtube"))
             dur_sec = _parse_iso8601_duration(
                 (items[0].get("contentDetails") or {}).get("duration", "")
             )
-            return (lic == "creativeCommon"), lic, dur_sec
+            live_title = str((items[0].get("snippet") or {}).get("title", ""))
+            return (lic == "creativeCommon"), lic, dur_sec, live_title
         except Exception as api_err:
             print(f"[CC-Check] YouTube API লাইসেন্স চেক ব্যর্থ ({api_err}), yt-dlp দিয়ে চেক হচ্ছে...", flush=True)
 
-    # yt-dlp দিয়ে রিয়েল-টাইম লাইসেন্স চেক
     with tempfile.TemporaryDirectory() as tmpdir:
         clients = "web,mweb,android" if YOUTUBE_COOKIES else "android,ios,web"
         cmd = [
@@ -431,19 +463,20 @@ def verify_video_is_creative_commons(video_id: str) -> tuple[bool, str, int]:
         cmd.append(f"https://www.youtube.com/watch?v={video_id}")
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         if proc.returncode != 0 or not proc.stdout.strip():
-            return False, "yt_dlp_check_failed", 0
+            return False, "yt_dlp_check_failed", 0, ""
 
         info = json.loads(proc.stdout)
         lic = str(info.get("license") or "")
         dur_sec = int(info.get("duration") or 0)
+        live_title = str(info.get("title") or "")
         is_cc = "creative commons" in lic.lower() or lic == "creativeCommon"
-        return is_cc, (lic or "standard_youtube"), dur_sec
+        return is_cc, (lic or "standard_youtube"), dur_sec, live_title
 
 
 def get_cc_popular_candidates(channel_urls: list[str], history: dict) -> list[dict]:
     """
     একাধিক Creative Commons চ্যানেল থেকে Most Popular ভিডিও সংগ্রহ করে,
-    আগে ব্যবহৃত বা রিজেক্ট হওয়া ভিডিও বাদ দিয়ে রাউন্ড-রবিন অর্ডারে ক্যান্ডিডেট তালিকা দেয়।
+    টাইটেলে 'GTA' থাকা ভিডিও এবং আগে ব্যবহৃত/রিজেক্ট হওয়া ভিডিও বাদ দেয়।
     """
     bg_channels_map = history.setdefault("bg_channels", {})
     used_ids = set(history.get("used_bg_video_ids") or [])
@@ -465,6 +498,7 @@ def get_cc_popular_candidates(channel_urls: list[str], history: dict) -> list[di
                 ch_url,
                 require_cc=bool(YOUTUBE_API_KEY),
                 min_duration_sec=min_usable_dur,
+                filter_blocked_titles=True,
             )
             ch_state = {
                 "channel_id": channel_id,
@@ -475,13 +509,13 @@ def get_cc_popular_candidates(channel_urls: list[str], history: dict) -> list[di
             }
             bg_channels_map[ch_key] = ch_state
 
-        # গতবার যে র‍্যাংক পর্যন্ত নেওয়া হয়েছে তার পরেরগুলো আগে, তারপর বাকি অব্যবহৃতগুলো
         after_last = [
             {**item, "channel_key": ch_key}
             for item in queue
             if int(item.get("rank", 0)) > last_rank
             and item.get("video_id") not in used_ids
             and item.get("video_id") not in rejected_ids
+            and not is_blocked_bg_title(str(item.get("title", "")))
         ]
         before_last = [
             {**item, "channel_key": ch_key}
@@ -489,12 +523,12 @@ def get_cc_popular_candidates(channel_urls: list[str], history: dict) -> list[di
             if int(item.get("rank", 0)) <= last_rank
             and item.get("video_id") not in used_ids
             and item.get("video_id") not in rejected_ids
+            and not is_blocked_bg_title(str(item.get("title", "")))
         ]
         combined = after_last + before_last
         if combined:
             per_channel_lists.append(combined)
 
-    # সব চ্যানেল থেকে পালাক্রমে Most Popular ভিডিও নেওয়া (Round-Robin)
     interleaved: list[dict] = []
     max_len = max((len(lst) for lst in per_channel_lists), default=0)
     for i in range(max_len):
