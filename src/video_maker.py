@@ -1,29 +1,41 @@
 import json
 import random
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 import soundfile as sf
 
+from src.channel_fetcher import (
+    get_cc_popular_candidates,
+    mark_non_cc_video,
+    verify_video_is_creative_commons,
+)
 from src.config import (
     ALLOW_BG_LOOP,
     AUDIO_SPEED,
     BG_DELETE_THRESHOLD_SEC,
     BG_LONG_VIDEO_MIN_SEC,
     BG_TRIM_EDGE_SEC,
+    BG_VIDEO_SOURCE,
     FFMPEG_CRF,
     FFMPEG_PRESET,
     MIRROR_BG_VIDEO,
+    PROXY_URL,
     SUBTITLE_ENABLED,
     VIDEO_FPS,
     VIDEO_HEIGHT,
     VIDEO_WIDTH,
+    YOUTUBE_COOKIES,
+    load_bg_channel_links,
 )
 from src.gdrive_uploader import (
     download_bg_video,
     list_bg_videos,
     serve_bg_folder_http,
 )
+from src.music_maker import mix_background_music
 from src.subtitle_maker import generate_animated_ass_subtitles
 
 
@@ -86,11 +98,6 @@ def _prepare_mastered_audio(raw_wav: Path, mastered_wav: Path) -> float:
 
 
 def _choose_clip_window(full_dur: float, remaining_audio: float) -> tuple[float, float, float] | None:
-    """
-    যেকোনো দৈর্ঘ্যের ব্যাকগ্রাউন্ড ভিডিও থেকে প্রথম ১০ সেকেন্ড ও শেষ ১০ সেকেন্ড বাদ দিয়ে
-    (start_sec, use_dur, usable_dur) নির্ধারণ করে।
-    ১ ঘণ্টা+ ভিডিও হলে পুরো ব্যবহারযোগ্য অংশের মধ্য থেকে রেনডম সময় নেবে।
-    """
     edge = max(0.0, float(BG_TRIM_EDGE_SEC))
     usable_dur = full_dur - (2.0 * edge)
     if usable_dur <= 0.5:
@@ -142,7 +149,7 @@ def _slice_remote_video_segment(stream_url: str, start_sec: float, use_dur: floa
         return False
 
 
-def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path) -> dict:
+def _select_and_download_gdrive_clips(audio_duration: float, bg_tmp_dir: Path) -> dict:
     remote_videos = list_bg_videos()
     if not remote_videos:
         raise RuntimeError("Google Drive-এর গেমপ্লে ফোল্ডারে কোনো ভিডিও পাওয়া যায়নি!")
@@ -181,7 +188,7 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
                     continue
                 start_sec, use_dur, usable_dur = window
                 print(
-                    f"[Video] নির্বাচিত ক্লিপ '{remote_name}' | পূর্ণ দৈর্ঘ্য: {full_dur/60:.1f}m | "
+                    f"[Video] নির্বাচিত Drive ক্লিপ '{remote_name}' | পূর্ণ দৈর্ঘ্য: {full_dur/60:.1f}m | "
                     f"অংশ: {start_sec/60:.2f}m -> {(start_sec + use_dur)/60:.2f}m ({use_dur:.1f}s, শুরু/শেষ ১০s স্কিপ)...",
                     flush=True,
                 )
@@ -199,10 +206,6 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
                 full_dur = _get_media_duration(str(local_path))
                 window = _choose_clip_window(full_dur, remaining)
                 if window is None:
-                    print(
-                        f"[Video] প্রথম ও শেষ {BG_TRIM_EDGE_SEC:.0f}s বাদ দিলে ভিডিওটি খুব ছোট ({full_dur:.1f}s), স্কিপ করা হলো: {remote_name}",
-                        flush=True,
-                    )
                     continue
                 local_start, use_dur, usable_dur = window
 
@@ -221,69 +224,214 @@ def _select_and_download_gameplay_clips(audio_duration: float, bg_tmp_dir: Path)
             usage_totals[remote_name] = usage_totals.get(remote_name, 0.0) + use_dur
             remaining -= use_dur
 
-            print(
-                f"[Video] ক্লিপ প্রস্তুত: '{remote_name}' | ব্যবহৃত: {use_dur:.1f}s | "
-                f"বাকি অডিও: {max(0.0, remaining):.1f}s",
-                flush=True,
-            )
-
     if remaining > 0.5:
         if not ALLOW_BG_LOOP or not segments:
             raise RuntimeError(
                 f"অডিওর দৈর্ঘ্য ({audio_duration:.1f}s) অনুযায়ী পর্যাপ্ত গেমপ্লে ভিডিও নেই! "
                 f"আরও {remaining:.1f}s ভিডিও Google Drive ফোল্ডারে যোগ করুন।"
             )
-        print(
-            f"[Video] সতর্কতা: ফোল্ডারের সব ভিডিও মিলিয়েও {remaining:.1f}s কম পড়েছে। "
-            "ALLOW_BG_LOOP=true থাকায় বাছাইকৃত নিরাপদ ক্লিপ থেকে বাকি অংশ পূরণ করা হচ্ছে...",
-            flush=True,
-        )
         base_segments = list(segments)
         while remaining > 0.5:
             for seg in base_segments:
                 if remaining <= 0.05:
                     break
-                # লুপ করার সময়ও আগের স্লাইসকৃত/নিরাপদ অংশ (প্রথম ও শেষ ১০s বাদ দেওয়া) ব্যবহার হবে
                 use_dur = min(seg["used_duration"], remaining)
-                segments.append(
-                    {
-                        "remote_name": seg["remote_name"],
-                        "local_path": seg["local_path"],
-                        "start_sec": seg["start_sec"],
-                        "used_duration": use_dur,
-                        "full_duration": seg["full_duration"],
-                        "usable_duration": seg["usable_duration"],
-                    }
-                )
+                segments.append({**seg, "used_duration": use_dur})
                 usage_totals[seg["remote_name"]] += use_dur
                 remaining -= use_dur
 
     to_delete: list[dict] = []
     to_keep: list[dict] = []
-
     for r_name, used_sec in usage_totals.items():
         full_sec = full_duration_map[r_name]
         usable_sec = usable_duration_map[r_name]
-        is_fully_used = used_sec >= (usable_sec - 0.5)
-        is_over_one_min = used_sec > BG_DELETE_THRESHOLD_SEC
-
         entry = {"remote_name": r_name, "used_sec": used_sec, "full_sec": full_sec}
-        if is_fully_used or is_over_one_min:
+        if used_sec >= (usable_sec - 0.5) or used_sec > BG_DELETE_THRESHOLD_SEC:
             to_delete.append(entry)
         else:
             to_keep.append(entry)
 
-    print(
-        f"[Video] ডিলিট প্ল্যান (শুধু লাইভ আপলোডে প্রযোজ্য) -> ডিলিটযোগ্য: {[d['remote_name'] for d in to_delete]} | "
-        f"অক্ষত (<=1m ব্যবহৃত): {[k['remote_name'] for k in to_keep]}",
-        flush=True,
-    )
-
     first_seg = segments[0]
     return {
+        "bg_source": "gdrive",
         "segments": segments,
         "to_delete": to_delete,
         "to_keep": to_keep,
+        "used_bg_youtube": [],
+        "thumb_source_video": first_seg["local_path"],
+        "thumb_seek_sec": first_seg["start_sec"] + min(first_seg["used_duration"] * 0.25, 15.0),
+    }
+
+
+def _download_youtube_cc_clip(
+    video_url: str,
+    out_template: Path,
+    start_sec: float | None = None,
+    end_sec: float | None = None,
+) -> Path:
+    with tempfile.TemporaryDirectory() as tmpdir:
+        clients = "web,mweb,android" if YOUTUBE_COOKIES else "android,ios,web"
+        cmd = [
+            "yt-dlp",
+            "--no-warnings",
+            "-f",
+            "bv*[height<=1080][ext=mp4]/bv*[height<=1080]/best[height<=1080]/bv*",
+            "--extractor-args",
+            f"youtube:player_client={clients}",
+            "-o",
+            str(out_template),
+        ]
+        if start_sec is not None and end_sec is not None:
+            cmd.extend(["--download-sections", f"*{start_sec:.2f}-{end_sec:.2f}"])
+
+        if shutil.which("node"):
+            cmd.extend(["--js-runtimes", "node"])
+        if PROXY_URL:
+            cmd.extend(["--proxy", PROXY_URL])
+        if YOUTUBE_COOKIES:
+            c_file = Path(tmpdir) / "cookies.txt"
+            c_file.write_text(YOUTUBE_COOKIES, encoding="utf-8")
+            cmd.extend(["--cookies", str(c_file)])
+
+        cmd.append(video_url)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        if proc.returncode != 0:
+            raise RuntimeError(proc.stderr[-1000:])
+
+        parent = out_template.parent
+        prefix = out_template.name.split(".")[0]
+        matches = [p for p in parent.iterdir() if p.is_file() and p.name.startswith(prefix)]
+        if not matches:
+            raise RuntimeError("ডাউনলোড শেষে ভিডিও ফাইল পাওয়া যায়নি।")
+        return matches[0]
+
+
+def _select_and_download_youtube_cc_clips(
+    audio_duration: float,
+    bg_tmp_dir: Path,
+    history: dict,
+) -> dict:
+    channel_links = load_bg_channel_links()
+    if not channel_links:
+        raise ValueError(
+            "BG_VIDEO_SOURCE='youtube' সেট করা আছে, কিন্তু BG_CHANNEL_LINKS-এ কোনো চ্যানেলের লিংক দেওয়া হয়নি!"
+        )
+
+    candidates = get_cc_popular_candidates(channel_links, history)
+    if not candidates:
+        raise RuntimeError("প্রদত্ত চ্যানেলগুলোতে অব্যবহৃত কোনো Creative Commons ব্যাকগ্রাউন্ড ভিডিও পাওয়া যায়নি!")
+
+    bg_tmp_dir.mkdir(parents=True, exist_ok=True)
+    remaining = audio_duration
+    segments: list[dict] = []
+    used_youtube_items: dict[str, dict] = {}
+
+    for idx, cand in enumerate(candidates):
+        if remaining <= 0.05:
+            break
+
+        vid = cand["video_id"]
+        v_url = cand["url"]
+
+        # প্রতিটি ভিডিও ব্যবহারের ঠিক আগে রিয়েল-টাইমে Creative Commons লাইসেন্স যাচাই করা
+        print(f"[CC-Check] লাইসেন্স যাচাই হচ্ছে: {vid} (Rank #{cand.get('rank')}) - {cand.get('title', '')[:50]}", flush=True)
+        is_cc, license_str, live_dur = verify_video_is_creative_commons(vid)
+        if not is_cc:
+            mark_non_cc_video(history, vid, license_str)
+            continue
+
+        full_dur = float(live_dur or cand.get("duration_sec") or 0)
+        if full_dur <= 0:
+            continue
+
+        window = _choose_clip_window(full_dur, remaining)
+        if window is None:
+            print(f"[CC-BG] প্রথম ও শেষ {BG_TRIM_EDGE_SEC:.0f}s বাদ দিলে ভিডিওটি ছোট ({full_dur:.1f}s), স্কিপ: {vid}", flush=True)
+            continue
+
+        start_sec, use_dur, _ = window
+        print(
+            f"[CC-BG] নিশ্চিত Creative Commons! ডাউনলোড হচ্ছে: {vid} | দৈর্ঘ্য: {full_dur/60:.1f}m | "
+            f"অংশ: {start_sec/60:.2f}m -> {(start_sec + use_dur)/60:.2f}m ({use_dur:.1f}s)",
+            flush=True,
+        )
+
+        out_tmpl = bg_tmp_dir / f"ytbg_{idx:03d}_{vid}.%(ext)s"
+        try:
+            # ১. প্রথমে শুধু নির্ধারিত সেকশন ডাউনলোডের চেষ্টা (১ ঘণ্টা+ ভিডিওতে সময় ও ডিস্ক বাঁচায়)
+            local_path = _download_youtube_cc_clip(
+                v_url,
+                out_tmpl,
+                start_sec=start_sec,
+                end_sec=start_sec + use_dur + 4.0,
+            )
+            sliced_dur = _get_media_duration(str(local_path))
+            if sliced_dur >= use_dur * 0.88:
+                local_start = 0.0
+            else:
+                raise RuntimeError("Section slice shorter than expected")
+        except Exception:
+            # সেকশন ডাউনলোড না হলে পুরো ভিডিও ডাউনলোড ফলব্যাক
+            for old in bg_tmp_dir.glob(f"ytbg_{idx:03d}_{vid}.*"):
+                old.unlink(missing_ok=True)
+            try:
+                local_path = _download_youtube_cc_clip(v_url, out_tmpl)
+                local_start = start_sec
+            except Exception as dl_err:
+                print(
+                    f"[CC-BG] ভিডিওটি ডাউনলোড ব্যর্থ হয়েছে ({vid}): {dl_err}\n"
+                    "(YouTube বট-চেক এলে YOUTUBE_COOKIES বা PROXY_URL সিক্রেট দিন) — পরের ভিডিও দেখা হচ্ছে...",
+                    flush=True,
+                )
+                continue
+
+        segments.append(
+            {
+                "remote_name": vid,
+                "local_path": local_path,
+                "start_sec": local_start,
+                "used_duration": use_dur,
+                "full_duration": full_dur,
+            }
+        )
+        used_youtube_items[vid] = {
+            "video_id": vid,
+            "url": v_url,
+            "title": cand.get("title", ""),
+            "channel_key": cand.get("channel_key", ""),
+            "rank": cand.get("rank"),
+            "license": "creativeCommon",
+            "used_sec": used_youtube_items.get(vid, {}).get("used_sec", 0.0) + use_dur,
+        }
+        remaining -= use_dur
+
+    if not segments:
+        raise RuntimeError(
+            "YouTube চ্যানেল থেকে কোনো Creative Commons ব্যাকগ্রাউন্ড ভিডিও ডাউনলোড করা যায়নি! "
+            "(YouTube bot check এলে YOUTUBE_COOKIES অথবা PROXY_URL সিক্রেট যোগ করুন)"
+        )
+
+    if remaining > 0.5:
+        if not ALLOW_BG_LOOP:
+            raise RuntimeError(f"পর্যাপ্ত Creative Commons ব্যাকগ্রাউন্ড ভিডিও পাওয়া যায়নি (বাকি {remaining:.1f}s)।")
+        base_segments = list(segments)
+        while remaining > 0.5:
+            for seg in base_segments:
+                if remaining <= 0.05:
+                    break
+                use_dur = min(seg["used_duration"], remaining)
+                segments.append({**seg, "used_duration": use_dur})
+                vid = seg["remote_name"]
+                used_youtube_items[vid]["used_sec"] += use_dur
+                remaining -= use_dur
+
+    first_seg = segments[0]
+    return {
+        "bg_source": "youtube",
+        "segments": segments,
+        "to_delete": [],
+        "to_keep": [],
+        "used_bg_youtube": list(used_youtube_items.values()),
         "thumb_source_video": first_seg["local_path"],
         "thumb_seek_sec": first_seg["start_sec"] + min(first_seg["used_duration"] * 0.25, 15.0),
     }
@@ -298,14 +446,17 @@ def create_gameplay_video(
     output_mp4: Path,
     bg_tmp_dir: Path,
     script_text: str = "",
+    history: dict | None = None,
 ) -> dict:
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
     bg_tmp_dir.mkdir(parents=True, exist_ok=True)
     w, h, fps = VIDEO_WIDTH, VIDEO_HEIGHT, VIDEO_FPS
 
+    # ১. বিশুদ্ধ ভয়েস মাস্টারিং ও স্পিড
     mastered_wav = bg_tmp_dir / "mastered_voiceover.wav"
     audio_dur = _prepare_mastered_audio(audio_wav, mastered_wav)
 
+    # ২. মিউজিক মেশানোর আগেই বিশুদ্ধ ভয়েস থেকে ±20ms নিখুঁত সাবটাইটেল তৈরি
     ass_file: Path | None = None
     sub_fonts_dir = bg_tmp_dir / "sub_fonts"
     if SUBTITLE_ENABLED and script_text.strip():
@@ -316,11 +467,23 @@ def create_gameplay_video(
             fonts_dir_out=sub_fonts_dir,
         )
 
-    plan = _select_and_download_gameplay_clips(audio_dur, bg_tmp_dir)
+    # ৩. Music/ ফোল্ডার থেকে রেনডম আলাদা আলাদা মিউজিক যুক্ত করা (MUSIC_VOLUME_PERCENT অনুযায়ী)
+    final_audio_wav = bg_tmp_dir / "final_mixed_audio.wav"
+    final_audio_wav = mix_background_music(mastered_wav, final_audio_wav, bg_tmp_dir)
+
+    # ৪. ব্যাকগ্রাউন্ড সোর্স অনুযায়ী ভিডিও ক্লিপ সংগ্রহ (gdrive নাকি youtube CC)
+    src_mode = BG_VIDEO_SOURCE.lower()
+    if src_mode in ("youtube", "youtube_cc", "channels", "channel"):
+        if history is None:
+            history = {}
+        plan = _select_and_download_youtube_cc_clips(audio_dur, bg_tmp_dir, history)
+    else:
+        plan = _select_and_download_gdrive_clips(audio_dur, bg_tmp_dir)
+
     segments = plan["segments"]
 
     print(
-        f"[Video] FFmpeg দিয়ে ভিডিও তৈরি হচ্ছে: {w}x{h} @ {fps}fps "
+        f"[Video] FFmpeg দিয়ে ভিডিও তৈরি হচ্ছে ({plan['bg_source']}): {w}x{h} @ {fps}fps "
         f"(preset={FFMPEG_PRESET}, crf={FFMPEG_CRF}, mirror={'ON' if MIRROR_BG_VIDEO else 'OFF'}, "
         f"subtitles={'ON' if ass_file else 'OFF'})",
         flush=True,
@@ -346,7 +509,7 @@ def create_gameplay_video(
         concat_inputs.append(f"[v{idx}]")
 
     audio_idx = len(segments)
-    cmd.extend(["-i", str(mastered_wav)])
+    cmd.extend(["-i", str(final_audio_wav)])
 
     if ass_file is not None:
         esc_ass = _escape_ffmpeg_path(ass_file)
