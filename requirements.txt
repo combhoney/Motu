@@ -1,6 +1,7 @@
 requests[socks]>=2.32.0
 youtube-transcript-api>=1.2.5
 yt-dlp[default]>=2025.1.1
+bgutil-ytdlp-pot-provider>=2.0.0
 kaggle>=1.6.17
 six>=1.16.0
 torch>=2.4.0
