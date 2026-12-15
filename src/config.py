@@ -103,7 +103,6 @@ def load_bg_blocked_keywords() -> list[str]:
 
 
 DEFAULT_OPENROUTER_MODELS = [
-    # --- Tier 1: Best Free Models (Ranked Best -> Fallback) ---
     "nvidia/nemotron-3-ultra-550b-a55b:free",
     "google/gemma-4-31b-it:free",
     "google/gemma-4-26b-a4b-it:free",
@@ -115,7 +114,6 @@ DEFAULT_OPENROUTER_MODELS = [
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "recursive/flint-v1.0:free",
     "openrouter/free",
-    # --- Tier 2: Emergency Paid Fallback ---
     "deepseek/deepseek-v3.2",
     "google/gemini-2.5-pro",
     "anthropic/claude-sonnet-4.6",
@@ -153,6 +151,7 @@ MUSIC_ALLOW_REPEAT = env_bool("MUSIC_ALLOW_REPEAT", False)
 
 # --- Video & Background Gameplay Config ---
 BG_VIDEO_SOURCE = env_str("BG_VIDEO_SOURCE", "gdrive").lower()
+BG_MIN_DURATION_SEC = env_int("BG_MIN_DURATION_SEC", 185)  # ৩ মিনিটের কম (#shorts এড়াতে) ব্যাকগ্রাউন্ড নেবে না
 VIDEO_WIDTH = env_int("VIDEO_WIDTH", 1920)
 VIDEO_HEIGHT = env_int("VIDEO_HEIGHT", 1080)
 VIDEO_FPS = env_int("VIDEO_FPS", 30)
