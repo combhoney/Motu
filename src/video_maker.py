@@ -18,6 +18,7 @@ from src.config import (
     AUDIO_SPEED,
     BG_DELETE_THRESHOLD_SEC,
     BG_LONG_VIDEO_MIN_SEC,
+    BG_MIN_DURATION_SEC,
     BG_TRIM_EDGE_SEC,
     BG_VIDEO_SOURCE,
     FFMPEG_CRF,
@@ -271,7 +272,7 @@ def _download_youtube_cc_clip(
     end_sec: float | None = None,
 ) -> Path:
     with tempfile.TemporaryDirectory() as tmpdir:
-        clients = "web,mweb,android" if YOUTUBE_COOKIES else "android,ios,web"
+        clients = "web,mweb" if YOUTUBE_COOKIES else "android_vr,web,mweb"
         cmd = [
             "yt-dlp",
             "--no-warnings",
@@ -326,6 +327,7 @@ def _select_and_download_youtube_cc_clips(
     remaining = audio_duration
     segments: list[dict] = []
     used_youtube_items: dict[str, dict] = {}
+    consecutive_bot_blocks = 0
 
     for idx, cand in enumerate(candidates):
         if remaining <= 0.05:
@@ -336,16 +338,15 @@ def _select_and_download_youtube_cc_clips(
         cached_title = str(cand.get("title", ""))
 
         if is_blocked_bg_title(cached_title):
-            print(f"[CC-Filter] টাইটেলে 'GTA' থাকায় স্কিপ করা হলো: {cached_title}", flush=True)
+            print(f"[CC-Filter] টাইটেলে 'GTA' বা '#shorts' থাকায় স্কিপ করা হলো: {cached_title}", flush=True)
             continue
 
-        # প্রতিটি ভিডিও ব্যবহারের ঠিক আগে রিয়েল-টাইমে Creative Commons ও লাইভ টাইটেল যাচাই করা
         print(f"[CC-Check] লাইসেন্স ও টাইটেল যাচাই হচ্ছে: {vid} (Rank #{cand.get('rank')}) - {cached_title[:50]}", flush=True)
         is_cc, license_str, live_dur, live_title = verify_video_is_creative_commons(vid)
         final_title = live_title or cached_title
 
         if is_blocked_bg_title(final_title):
-            print(f"[CC-Filter] লাইভ টাইটেলে 'GTA' থাকায় স্কিপ করা হলো: {final_title}", flush=True)
+            print(f"[CC-Filter] লাইভ টাইটেলে 'GTA' বা '#shorts' থাকায় স্কিপ করা হলো: {final_title}", flush=True)
             continue
 
         if not is_cc:
@@ -353,12 +354,12 @@ def _select_and_download_youtube_cc_clips(
             continue
 
         full_dur = float(live_dur or cand.get("duration_sec") or 0)
-        if full_dur <= 0:
+        if full_dur < BG_MIN_DURATION_SEC:
+            print(f"[CC-BG] ভিডিওটি {BG_MIN_DURATION_SEC}s-এর কম ({full_dur:.0f}s), স্কিপ করা হলো: {vid}", flush=True)
             continue
 
         window = _choose_clip_window(full_dur, remaining)
         if window is None:
-            print(f"[CC-BG] প্রথম ও শেষ {BG_TRIM_EDGE_SEC:.0f}s বাদ দিলে ভিডিওটি ছোট ({full_dur:.1f}s), স্কিপ: {vid}", flush=True)
             continue
 
         start_sec, use_dur, _ = window
@@ -369,32 +370,52 @@ def _select_and_download_youtube_cc_clips(
         )
 
         out_tmpl = bg_tmp_dir / f"ytbg_{idx:03d}_{vid}.%(ext)s"
-        try:
-            local_path = _download_youtube_cc_clip(
-                v_url,
-                out_tmpl,
-                start_sec=start_sec,
-                end_sec=start_sec + use_dur + 4.0,
-            )
-            sliced_dur = _get_media_duration(str(local_path))
-            if sliced_dur >= use_dur * 0.88:
-                local_start = 0.0
-            else:
-                raise RuntimeError("Section slice shorter than expected")
-        except Exception:
-            for old in bg_tmp_dir.glob(f"ytbg_{idx:03d}_{vid}.*"):
-                old.unlink(missing_ok=True)
+        local_path = None
+        local_start = start_sec
+        last_err_text = ""
+
+        # ২০+ মিনিটের বড় ভিডিও হলে শুধু নির্ধারিত সেকশন ডাউনলোডের চেষ্টা
+        if full_dur >= 1200.0:
+            try:
+                local_path = _download_youtube_cc_clip(
+                    v_url,
+                    out_tmpl,
+                    start_sec=start_sec,
+                    end_sec=start_sec + use_dur + 4.0,
+                )
+                sliced_dur = _get_media_duration(str(local_path))
+                if sliced_dur >= use_dur * 0.88:
+                    local_start = 0.0
+                else:
+                    local_path = None
+            except Exception as slice_err:
+                last_err_text = str(slice_err)
+                for old in bg_tmp_dir.glob(f"ytbg_{idx:03d}_{vid}.*"):
+                    old.unlink(missing_ok=True)
+                local_path = None
+
+        if local_path is None:
             try:
                 local_path = _download_youtube_cc_clip(v_url, out_tmpl)
                 local_start = start_sec
+                consecutive_bot_blocks = 0
             except Exception as dl_err:
+                err_msg = f"{last_err_text} {dl_err}".strip()
                 print(
-                    f"[CC-BG] ভিডিওটি ডাউনলোড ব্যর্থ হয়েছে ({vid}): {dl_err}\n"
-                    "(YouTube বট-চেক এলে YOUTUBE_COOKIES বা PROXY_URL সিক্রেট দিন) — পরের ভিডিও দেখা হচ্ছে...",
+                    f"[CC-BG] ভিডিওটি ডাউনলোড ব্যর্থ হয়েছে ({vid}): {dl_err}",
                     flush=True,
                 )
+                if "confirm you" in err_msg.lower() or "not a bot" in err_msg.lower() or "403" in err_msg:
+                    consecutive_bot_blocks += 1
+                    if consecutive_bot_blocks >= 3:
+                        raise RuntimeError(
+                            "GitHub Actions আইপিকে YouTube বট হিসেবে ব্লক করছে ('Sign in to confirm you're not a bot')। "
+                            "সমাধানের জন্য অবশ্যই YOUTUBE_COOKIES (ডামি Gmail-এর Incognito cookies.txt) "
+                            "অথবা PROXY_URL (Residential Proxy) সিক্রেট যোগ করুন।"
+                        )
                 continue
 
+        consecutive_bot_blocks = 0
         segments.append(
             {
                 "remote_name": vid,
@@ -417,7 +438,8 @@ def _select_and_download_youtube_cc_clips(
 
     if not segments:
         raise RuntimeError(
-            "YouTube চ্যানেল থেকে কোনো উপযুক্ত Creative Commons ব্যাকগ্রাউন্ড ভিডিও ডাউনলোড করা যায়নি!"
+            "YouTube চ্যানেল থেকে কোনো উপযুক্ত Creative Commons ব্যাকগ্রাউন্ড ভিডিও ডাউনলোড করা যায়নি! "
+            "YOUTUBE_COOKIES অথবা PROXY_URL সিক্রেট যোগ করে আবার চেষ্টা করুন।"
         )
 
     if remaining > 0.5:
