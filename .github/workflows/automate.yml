@@ -46,6 +46,12 @@ jobs:
           pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio
           pip install -r requirements.txt
 
+      - name: Start yt-dlp PO Token Provider (fixes HTTP 403 on YouTube downloads)
+        if: github.event.inputs.setup_cache_only != 'true'
+        run: |
+          docker run --name bgutil-provider -d --init -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest
+          sleep 3
+
       - name: Pre-install Qwen3-TTS into Kaggle Account (One-Time Setup)
         if: github.event.inputs.setup_cache_only == 'true'
         env:
