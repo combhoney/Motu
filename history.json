@@ -1,9 +1,4120 @@
 {
-  "channels": {},
-  "processed_video_ids": [],
-  "processed_links": [],
-  "bg_channels": {},
-  "used_bg_video_ids": [],
-  "used_bg_videos": [],
-  "rejected_non_cc_ids": []
+  "channels": {
+    "https://www.youtube.com/@ytRajneeshyt": {
+      "channel_id": "UChW-08vTv4XmGZ1lTdoVTbQ",
+      "last_popular_rank": 1,
+      "total_popular_cached": 218,
+      "cached_at": "2026-12-16T18:48:01.835319+00:00",
+      "popular_queue": [
+        {
+          "video_id": "ZmNo95oUfZE",
+          "url": "https://www.youtube.com/watch?v=ZmNo95oUfZE",
+          "title": "🔥 DO YOU LIVE YOUR LIFE LIKE A WOMAN? 🤔 #personality #relationshipadvice",
+          "view_count": 153891,
+          "duration_sec": 656,
+          "license": "youtube",
+          "rank": 1
+        },
+        {
+          "video_id": "GtJBvqdHXKo",
+          "url": "https://www.youtube.com/watch?v=GtJBvqdHXKo",
+          "title": "The Psychology of Attracting Women and Money #personality #motivation #relationshipadvice",
+          "view_count": 125255,
+          "duration_sec": 695,
+          "license": "youtube",
+          "rank": 2
+        },
+        {
+          "video_id": "suJKNghjV1E",
+          "url": "https://www.youtube.com/watch?v=suJKNghjV1E",
+          "title": "Do You Really Want to Marry a Girl Like This? Think Before You Say YES! #personality #relationship",
+          "view_count": 120444,
+          "duration_sec": 496,
+          "license": "youtube",
+          "rank": 3
+        },
+        {
+          "video_id": "KbE_tGvu5us",
+          "url": "https://www.youtube.com/watch?v=KbE_tGvu5us",
+          "title": "Women & Money: Two Things You Must Learn to Handle #personality #motivation #relationshipadvice",
+          "view_count": 110176,
+          "duration_sec": 868,
+          "license": "youtube",
+          "rank": 4
+        },
+        {
+          "video_id": "grYoV377n0Y",
+          "url": "https://www.youtube.com/watch?v=grYoV377n0Y",
+          "title": "How to Deal with a Leftover Female? #relationshipadvice #couplegoal #personality",
+          "view_count": 109500,
+          "duration_sec": 714,
+          "license": "youtube",
+          "rank": 5
+        },
+        {
+          "video_id": "0MEwKWjpowQ",
+          "url": "https://www.youtube.com/watch?v=0MEwKWjpowQ",
+          "title": "Before You Get Married, Watch This First! | Essential Marriage Advice #personality #motivation",
+          "view_count": 65989,
+          "duration_sec": 1350,
+          "license": "youtube",
+          "rank": 6
+        },
+        {
+          "video_id": "IgRTllzo2qs",
+          "url": "https://www.youtube.com/watch?v=IgRTllzo2qs",
+          "title": "Stop seeking her approval and start seeking your own potential.👑 #motivation #personality #relation",
+          "view_count": 62323,
+          "duration_sec": 741,
+          "license": "youtube",
+          "rank": 7
+        },
+        {
+          "video_id": "LtzayegPf1U",
+          "url": "https://www.youtube.com/watch?v=LtzayegPf1U",
+          "title": "How to Understand Women Better | Communication & Emotional Intelligence Guide",
+          "view_count": 53333,
+          "duration_sec": 500,
+          "license": "youtube",
+          "rank": 8
+        },
+        {
+          "video_id": "auQcEjqE5k4",
+          "url": "https://www.youtube.com/watch?v=auQcEjqE5k4",
+          "title": "✨ Want to Live an Amazing Life? Follow These 4 Basic Principles! #personalgrowth #personality",
+          "view_count": 50493,
+          "duration_sec": 848,
+          "license": "youtube",
+          "rank": 9
+        },
+        {
+          "video_id": "8VpQWMDyW90",
+          "url": "https://www.youtube.com/watch?v=8VpQWMDyW90",
+          "title": "Kyu koi lady aapko pasand nhi karti...💔💔#motivation  #personality #relationshipadvice",
+          "view_count": 44939,
+          "duration_sec": 434,
+          "license": "youtube",
+          "rank": 10
+        },
+        {
+          "video_id": "OIWO5SvSml0",
+          "url": "https://www.youtube.com/watch?v=OIWO5SvSml0",
+          "title": "Lust Se Love Tak: Female Psychology Explained #motivation #personality #relationshipadvice",
+          "view_count": 43349,
+          "duration_sec": 582,
+          "license": "youtube",
+          "rank": 11
+        },
+        {
+          "video_id": "WhqsWhL-dh8",
+          "url": "https://www.youtube.com/watch?v=WhqsWhL-dh8",
+          "title": "The more you understand women, the stronger you become. 💯 #personality #relationshipadvice #couple",
+          "view_count": 40120,
+          "duration_sec": 981,
+          "license": "youtube",
+          "rank": 12
+        },
+        {
+          "video_id": "bKpOoEVueyI",
+          "url": "https://www.youtube.com/watch?v=bKpOoEVueyI",
+          "title": "Kill That Boy Inside You. Become A Man. 🧠 #motivation #personality #relationshipadvice",
+          "view_count": 39413,
+          "duration_sec": 703,
+          "license": "youtube",
+          "rank": 13
+        },
+        {
+          "video_id": "XhzRT1Y88VI",
+          "url": "https://www.youtube.com/watch?v=XhzRT1Y88VI",
+          "title": "Foolish or Over-Smart? Avoid This Mistake Around Women #relationshipadvice #personality",
+          "view_count": 39395,
+          "duration_sec": 879,
+          "license": "youtube",
+          "rank": 14
+        },
+        {
+          "video_id": "ttOZp4XIOvw",
+          "url": "https://www.youtube.com/watch?v=ttOZp4XIOvw",
+          "title": "The More You Understand Women, The Stronger You Become #relationshipadvice #motivation",
+          "view_count": 37141,
+          "duration_sec": 981,
+          "license": "youtube",
+          "rank": 15
+        },
+        {
+          "video_id": "PWRqiGbKi4U",
+          "url": "https://www.youtube.com/watch?v=PWRqiGbKi4U",
+          "title": "The Ultimate Guide to Understanding Women (What Men Get Wrong) #personality #relationshipadvice",
+          "view_count": 37069,
+          "duration_sec": 567,
+          "license": "youtube",
+          "rank": 16
+        },
+        {
+          "video_id": "IWgoGoR-_2Y",
+          "url": "https://www.youtube.com/watch?v=IWgoGoR-_2Y",
+          "title": "लड़की और पैसा – सिर्फ कमाना नहीं, उसे संभालकर रखना भी एक कला है! #relationshipadvice #personality",
+          "view_count": 35170,
+          "duration_sec": 1026,
+          "license": "youtube",
+          "rank": 17
+        },
+        {
+          "video_id": "NdmgheLD2T0",
+          "url": "https://www.youtube.com/watch?v=NdmgheLD2T0",
+          "title": "Before You Get Married, Watch This First! | Marriage Advice #relationshipadvice #personality",
+          "view_count": 34573,
+          "duration_sec": 1350,
+          "license": "youtube",
+          "rank": 18
+        },
+        {
+          "video_id": "uxws2wDPUVA",
+          "url": "https://www.youtube.com/watch?v=uxws2wDPUVA",
+          "title": "Lust Se Love Tak: Female Psychology Explained #motivation #personality #relationshipadvice",
+          "view_count": 34357,
+          "duration_sec": 582,
+          "license": "youtube",
+          "rank": 19
+        },
+        {
+          "video_id": "_ig_v_kBaic",
+          "url": "https://www.youtube.com/watch?v=_ig_v_kBaic",
+          "title": "Things About Women Men Still Don’t Understand#motivation #personality #relationship ",
+          "view_count": 33940,
+          "duration_sec": 669,
+          "license": "youtube",
+          "rank": 20
+        },
+        {
+          "video_id": "4vCagM0e73I",
+          "url": "https://www.youtube.com/watch?v=4vCagM0e73I",
+          "title": "Strength is not muscles. Strength is mindset. ⚔️ #motivation #personality #relationshipadvice",
+          "view_count": 32681,
+          "duration_sec": 566,
+          "license": "youtube",
+          "rank": 21
+        },
+        {
+          "video_id": "wEOHP_TZVL4",
+          "url": "https://www.youtube.com/watch?v=wEOHP_TZVL4",
+          "title": "Discover a Female’s Personality Through These 3 Things – Know Them Today! #femalepsychology",
+          "view_count": 32041,
+          "duration_sec": 851,
+          "license": "youtube",
+          "rank": 22
+        },
+        {
+          "video_id": "PH9B1ivd7iY",
+          "url": "https://www.youtube.com/watch?v=PH9B1ivd7iY",
+          "title": "Never Compromise Your Self-Respect for a Woman | Harsh Truth #relationshipadvice #relationshipgoals",
+          "view_count": 31233,
+          "duration_sec": 541,
+          "license": "youtube",
+          "rank": 23
+        },
+        {
+          "video_id": "vm6OGEE9U9Y",
+          "url": "https://www.youtube.com/watch?v=vm6OGEE9U9Y",
+          "title": "If You’re Weak, Girls Will always Use You 😳 | Reality Check #motivation #personality #relationship",
+          "view_count": 31061,
+          "duration_sec": 745,
+          "license": "youtube",
+          "rank": 24
+        },
+        {
+          "video_id": "our34q-uMFk",
+          "url": "https://www.youtube.com/watch?v=our34q-uMFk",
+          "title": "The Death of Modern Masculinity — And How to Reclaim It #relationshipadvice #personality",
+          "view_count": 30767,
+          "duration_sec": 831,
+          "license": "youtube",
+          "rank": 25
+        },
+        {
+          "video_id": "-J5mBv4Ve4A",
+          "url": "https://www.youtube.com/watch?v=-J5mBv4Ve4A",
+          "title": "Marriage Success Starts With Choosing the Right Woman #motivation #relationshipadvice #personality",
+          "view_count": 29825,
+          "duration_sec": 535,
+          "license": "youtube",
+          "rank": 26
+        },
+        {
+          "video_id": "-c-68JRK8v0",
+          "url": "https://www.youtube.com/watch?v=-c-68JRK8v0",
+          "title": "Dangerous Truth About Men :  #personality #relationshipadvice #motivation #motivationalvideo",
+          "view_count": 27862,
+          "duration_sec": 672,
+          "license": "youtube",
+          "rank": 27
+        },
+        {
+          "video_id": "3B2ijrxvCbg",
+          "url": "https://www.youtube.com/watch?v=3B2ijrxvCbg",
+          "title": "Stop Seeking Attention, Start Building Strength #personality #relationshipadvice #motivation",
+          "view_count": 25980,
+          "duration_sec": 502,
+          "license": "youtube",
+          "rank": 28
+        },
+        {
+          "video_id": "Z40Ub2Ume0E",
+          "url": "https://www.youtube.com/watch?v=Z40Ub2Ume0E",
+          "title": "STOP CONTROLLING YOUR LIFE! IT WILL ONLY FRUSTRATE YOU #personality #relationshipadvice",
+          "view_count": 25553,
+          "duration_sec": 637,
+          "license": "youtube",
+          "rank": 29
+        },
+        {
+          "video_id": "viLzUU4unHU",
+          "url": "https://www.youtube.com/watch?v=viLzUU4unHU",
+          "title": "Ultimate life lesson for a fantastic life….#relationship #personality #motivation",
+          "view_count": 24882,
+          "duration_sec": 1265,
+          "license": "youtube",
+          "rank": 30
+        },
+        {
+          "video_id": "qm9qpEthyvU",
+          "url": "https://www.youtube.com/watch?v=qm9qpEthyvU",
+          "title": "3 UNBREAKABLE RULES EVERY MAN MUST FOLLOW 💯 #personality",
+          "view_count": 24668,
+          "duration_sec": 525,
+          "license": "youtube",
+          "rank": 31
+        },
+        {
+          "video_id": "_sHFgsf1Bzw",
+          "url": "https://www.youtube.com/watch?v=_sHFgsf1Bzw",
+          "title": "Never Compromise Your Self-Respect for a Woman! | Know Your Worth #personality #relationshipadvice",
+          "view_count": 22542,
+          "duration_sec": 541,
+          "license": "youtube",
+          "rank": 32
+        },
+        {
+          "video_id": "v_106k6R8h4",
+          "url": "https://www.youtube.com/watch?v=v_106k6R8h4",
+          "title": "Never Compromise Your Self-Respect for a Woman | Harsh Truth #relationshipadvice #relationshipgoals",
+          "view_count": 22273,
+          "duration_sec": 541,
+          "license": "youtube",
+          "rank": 33
+        },
+        {
+          "video_id": "Ez-a1LbThqM",
+          "url": "https://www.youtube.com/watch?v=Ez-a1LbThqM",
+          "title": "Money & Women: The Hidden Connection Nobody Talks About #personality #relationshipadvice #motivation",
+          "view_count": 21636,
+          "duration_sec": 846,
+          "license": "youtube",
+          "rank": 34
+        },
+        {
+          "video_id": "NwFjXs1RW3Y",
+          "url": "https://www.youtube.com/watch?v=NwFjXs1RW3Y",
+          "title": "STOP CONTROLLING YOUR LIFE! IT WILL ONLY FRUSTRATE YOU #personality #relationshipadvice",
+          "view_count": 21633,
+          "duration_sec": 637,
+          "license": "youtube",
+          "rank": 35
+        },
+        {
+          "video_id": "eW1p1fH6-OI",
+          "url": "https://www.youtube.com/watch?v=eW1p1fH6-OI",
+          "title": "What Separates Successful Men From Average Men? #personality #relationshipadvice #motivation",
+          "view_count": 21631,
+          "duration_sec": 700,
+          "license": "youtube",
+          "rank": 36
+        },
+        {
+          "video_id": "wVsTHRmmeKA",
+          "url": "https://www.youtube.com/watch?v=wVsTHRmmeKA",
+          "title": "Know your worth. Make all your decisions yourself. #motivation #relationshipadvice #personality",
+          "view_count": 21616,
+          "duration_sec": 822,
+          "license": "youtube",
+          "rank": 37
+        },
+        {
+          "video_id": "Rm9nAkcHZ2A",
+          "url": "https://www.youtube.com/watch?v=Rm9nAkcHZ2A",
+          "title": "ऐसी **** लड़कियों 🚫🚫 से कैसे बचें 💔💔💔  BY - RAJNEESH #motivation #relationship #breakup #youtube ",
+          "view_count": 21468,
+          "duration_sec": 592,
+          "license": "youtube",
+          "rank": 38
+        },
+        {
+          "video_id": "y0HvlhZY8TE",
+          "url": "https://www.youtube.com/watch?v=y0HvlhZY8TE",
+          "title": "Master Your Life, Not Your Relationship #motivation #personality #relationshipadvice #growthmindset",
+          "view_count": 21419,
+          "duration_sec": 754,
+          "license": "youtube",
+          "rank": 39
+        },
+        {
+          "video_id": "amTMICT7H_w",
+          "url": "https://www.youtube.com/watch?v=amTMICT7H_w",
+          "title": "Stop Seeking Attention, Start Building Strength #personality #relationshipadvice #motivation",
+          "view_count": 21074,
+          "duration_sec": 502,
+          "license": "youtube",
+          "rank": 40
+        },
+        {
+          "video_id": "_hY9xHkEYDQ",
+          "url": "https://www.youtube.com/watch?v=_hY9xHkEYDQ",
+          "title": "This Technique Will Turn You Into a Mentally Strong Man 💪 #motivation #personality #relationships",
+          "view_count": 20977,
+          "duration_sec": 595,
+          "license": "youtube",
+          "rank": 41
+        },
+        {
+          "video_id": "RCjaE3n6TbM",
+          "url": "https://www.youtube.com/watch?v=RCjaE3n6TbM",
+          "title": "YOUR DESPERATION REVEALS YOUR WEAKNESS. #personality #relationshipadvice",
+          "view_count": 20686,
+          "duration_sec": 763,
+          "license": "youtube",
+          "rank": 42
+        },
+        {
+          "video_id": "JQ_j_qnMfUE",
+          "url": "https://www.youtube.com/watch?v=JQ_j_qnMfUE",
+          "title": "🔥 DANGEROUSLY MASCULINE 🔥 #masculine #masculinity #personality",
+          "view_count": 20558,
+          "duration_sec": 772,
+          "license": "youtube",
+          "rank": 43
+        },
+        {
+          "video_id": "TanBUJuQFzc",
+          "url": "https://www.youtube.com/watch?v=TanBUJuQFzc",
+          "title": "How to Handle Relationship Conflicts Like a Pro #personality #relationshipadvice #motivation",
+          "view_count": 20489,
+          "duration_sec": 616,
+          "license": "youtube",
+          "rank": 44
+        },
+        {
+          "video_id": "KgxBWv6z1Ts",
+          "url": "https://www.youtube.com/watch?v=KgxBWv6z1Ts",
+          "title": "What Does a Woman Truly Desire? The Real Truth! #relationshipadvice #couplegoal #motivation",
+          "view_count": 20486,
+          "duration_sec": 471,
+          "license": "youtube",
+          "rank": 45
+        },
+        {
+          "video_id": "kIzbMzOBoBw",
+          "url": "https://www.youtube.com/watch?v=kIzbMzOBoBw",
+          "title": "Things About Women Men Still Don’t Understand#motivation #personality #relationship",
+          "view_count": 20454,
+          "duration_sec": 669,
+          "license": "youtube",
+          "rank": 46
+        },
+        {
+          "video_id": "Wz1qV45jwqw",
+          "url": "https://www.youtube.com/watch?v=Wz1qV45jwqw",
+          "title": "“Stop Being Afraid: How to Handle a yelling Woman” #personality #relationshipadvice #motivation",
+          "view_count": 20388,
+          "duration_sec": 485,
+          "license": "youtube",
+          "rank": 47
+        },
+        {
+          "video_id": "eJqYtp1K95Q",
+          "url": "https://www.youtube.com/watch?v=eJqYtp1K95Q",
+          "title": "Stop Seeking Her Approval & Unlock Your True Potential #personality #relationshipadvice #motivation",
+          "view_count": 19996,
+          "duration_sec": 741,
+          "license": "youtube",
+          "rank": 48
+        },
+        {
+          "video_id": "CrjNaJQMuy0",
+          "url": "https://www.youtube.com/watch?v=CrjNaJQMuy0",
+          "title": " 💔The Real Reason Today’s Couples Can’t Stay Together...#relationship #personality #motivation ",
+          "view_count": 19710,
+          "duration_sec": 832,
+          "license": "youtube",
+          "rank": 49
+        },
+        {
+          "video_id": "FCjzJXl4sus",
+          "url": "https://www.youtube.com/watch?v=FCjzJXl4sus",
+          "title": "Strong Man vs Normal Man Brutal truth, you need to know before 30. 🔥#motivation #personality ",
+          "view_count": 19678,
+          "duration_sec": 472,
+          "license": "youtube",
+          "rank": 50
+        },
+        {
+          "video_id": "yOblbYzHbOk",
+          "url": "https://www.youtube.com/watch?v=yOblbYzHbOk",
+          "title": "Technique Will Turn You Into a Mentally Strong Man #personality #relationshipadvice",
+          "view_count": 19625,
+          "duration_sec": 595,
+          "license": "youtube",
+          "rank": 51
+        },
+        {
+          "video_id": "tbHmC0O6hTQ",
+          "url": "https://www.youtube.com/watch?v=tbHmC0O6hTQ",
+          "title": "🚫💔 LOVE OR ONLY USE...💔🚭🚫⚠️ #personality #motivation #relationshipadvice #love",
+          "view_count": 19355,
+          "duration_sec": 686,
+          "license": "youtube",
+          "rank": 52
+        },
+        {
+          "video_id": "7siT8QzixI4",
+          "url": "https://www.youtube.com/watch?v=7siT8QzixI4",
+          "title": "The Ultimate Guide to Understanding Women (What Men Get Wrong) #personality #relationshipadvice",
+          "view_count": 19219,
+          "duration_sec": 567,
+          "license": "youtube",
+          "rank": 53
+        },
+        {
+          "video_id": "9tbS7zMleGQ",
+          "url": "https://www.youtube.com/watch?v=9tbS7zMleGQ",
+          "title": "🚫💔लड़किया कैसे तुम्हारा EMOTIONS के साथ खेलती हैं 💔💔💔💔 #personality #motivation #love",
+          "view_count": 19106,
+          "duration_sec": 789,
+          "license": "youtube",
+          "rank": 54
+        },
+        {
+          "video_id": "Jm6Js-twW98",
+          "url": "https://www.youtube.com/watch?v=Jm6Js-twW98",
+          "title": "Fear of females ! Watch this... #personalgrowth #personality #motivation",
+          "view_count": 18938,
+          "duration_sec": 488,
+          "license": "youtube",
+          "rank": 55
+        },
+        {
+          "video_id": "vWsAeibYdgI",
+          "url": "https://www.youtube.com/watch?v=vWsAeibYdgI",
+          "title": "🔥 WOMEN LIKE MEN WHO BEHAVE LIKE MEN! 🔥 #personality #relationhshipadvice",
+          "view_count": 18833,
+          "duration_sec": 460,
+          "license": "youtube",
+          "rank": 56
+        },
+        {
+          "video_id": "1ojcKODYQNc",
+          "url": "https://www.youtube.com/watch?v=1ojcKODYQNc",
+          "title": "“Focus on these three things, and live a king-sized life!” #personality #mindset",
+          "view_count": 18630,
+          "duration_sec": 666,
+          "license": "youtube",
+          "rank": 57
+        },
+        {
+          "video_id": "Hnzurbe8zHU",
+          "url": "https://www.youtube.com/watch?v=Hnzurbe8zHU",
+          "title": "Yhi Difference Decide Karta Hai Relationship Ka Future #personality #relationshipadvice #motivation",
+          "view_count": 18603,
+          "duration_sec": 702,
+          "license": "youtube",
+          "rank": 58
+        },
+        {
+          "video_id": "pwpUxIL_9cA",
+          "url": "https://www.youtube.com/watch?v=pwpUxIL_9cA",
+          "title": "🚫सिर्फ ये करो कोई भी लड़की आपको कभी नहीं छोड़ पायेगी⚠️🚫#personality #relationship #mo#love #youtube ",
+          "view_count": 17993,
+          "duration_sec": 272,
+          "license": "youtube",
+          "rank": 59
+        },
+        {
+          "video_id": "dPdGGRguo8Q",
+          "url": "https://www.youtube.com/watch?v=dPdGGRguo8Q",
+          "title": "The 2 Circles of Life: Which One Are You In? #motivation #personality #growthmindset",
+          "view_count": 17782,
+          "duration_sec": 943,
+          "license": "youtube",
+          "rank": 60
+        },
+        {
+          "video_id": "L6QPjDqoMa4",
+          "url": "https://www.youtube.com/watch?v=L6QPjDqoMa4",
+          "title": "Why do you suffer in your life without any fault? #motivation #personality #relationshipadvice",
+          "view_count": 17752,
+          "duration_sec": 805,
+          "license": "youtube",
+          "rank": 61
+        },
+        {
+          "video_id": "sRMgCSwvUuA",
+          "url": "https://www.youtube.com/watch?v=sRMgCSwvUuA",
+          "title": "Foolish or Over-Smart? Avoid This Mistake Around Women #relationshipadvice #personality",
+          "view_count": 17695,
+          "duration_sec": 879,
+          "license": "youtube",
+          "rank": 62
+        },
+        {
+          "video_id": "iBooP4znK4o",
+          "url": "https://www.youtube.com/watch?v=iBooP4znK4o",
+          "title": "Are You Also Dealing With a Woman Like This? #relationshipadvice #relationshipgoals #motivation",
+          "view_count": 17503,
+          "duration_sec": 793,
+          "license": "youtube",
+          "rank": 63
+        },
+        {
+          "video_id": "mVkCUZo2lm0",
+          "url": "https://www.youtube.com/watch?v=mVkCUZo2lm0",
+          "title": "The Death of Modern Masculinity — And How to Reclaim It #personality #motivation #relationshipadvice",
+          "view_count": 17380,
+          "duration_sec": 831,
+          "license": "youtube",
+          "rank": 64
+        },
+        {
+          "video_id": "AVkZacm5CFQ",
+          "url": "https://www.youtube.com/watch?v=AVkZacm5CFQ",
+          "title": "Ultimate Universal Secret for Men. #personality #relationshipadvice #masculinity",
+          "view_count": 16686,
+          "duration_sec": 519,
+          "license": "youtube",
+          "rank": 65
+        },
+        {
+          "video_id": "4UEISg5CFGA",
+          "url": "https://www.youtube.com/watch?v=4UEISg5CFGA",
+          "title": "Female Psychology: Why Respect Matters More Than Love #personality #relationshipadvice #motivation",
+          "view_count": 16601,
+          "duration_sec": 677,
+          "license": "youtube",
+          "rank": 66
+        },
+        {
+          "video_id": "IuErl9PuGs4",
+          "url": "https://www.youtube.com/watch?v=IuErl9PuGs4",
+          "title": "Adopt This Player Mindset and Win at Life #motivation #advice #relationshipadvice #player",
+          "view_count": 16452,
+          "duration_sec": 830,
+          "license": "youtube",
+          "rank": 67
+        },
+        {
+          "video_id": "oATzRdpSELA",
+          "url": "https://www.youtube.com/watch?v=oATzRdpSELA",
+          "title": "Become STRONG & POWERFUL 🔥 Transform Your Life & Command Respect!",
+          "view_count": 16382,
+          "duration_sec": 352,
+          "license": "youtube",
+          "rank": 68
+        },
+        {
+          "video_id": "pc6-msICMA8",
+          "url": "https://www.youtube.com/watch?v=pc6-msICMA8",
+          "title": "Transform Your Personality in 30 Days | Change Your Lifestyle Now! #personality #motivation",
+          "view_count": 16116,
+          "duration_sec": 529,
+          "license": "youtube",
+          "rank": 69
+        },
+        {
+          "video_id": "Ezip10hW9KI",
+          "url": "https://www.youtube.com/watch?v=Ezip10hW9KI",
+          "title": "Business of Life    When life doesnot reciprocate your way, despite your best efforts, You need this",
+          "view_count": 15892,
+          "duration_sec": 779,
+          "license": "youtube",
+          "rank": 70
+        },
+        {
+          "video_id": "QHDvpbYmZ6Y",
+          "url": "https://www.youtube.com/watch?v=QHDvpbYmZ6Y",
+          "title": "When she threatens you to leave? 💔 #relationship #personality",
+          "view_count": 15698,
+          "duration_sec": 545,
+          "license": "youtube",
+          "rank": 71
+        },
+        {
+          "video_id": "-h2LVGWgcDY",
+          "url": "https://www.youtube.com/watch?v=-h2LVGWgcDY",
+          "title": "💔 Is Your Partner Unhappy With You? #personality #relationshipadvice #relationship",
+          "view_count": 15614,
+          "duration_sec": 951,
+          "license": "youtube",
+          "rank": 72
+        },
+        {
+          "video_id": "0KC8G4kl9j8",
+          "url": "https://www.youtube.com/watch?v=0KC8G4kl9j8",
+          "title": "Should You Really Change Your Personality? #personality #motivational",
+          "view_count": 15024,
+          "duration_sec": 473,
+          "license": "youtube",
+          "rank": 73
+        },
+        {
+          "video_id": "E5P2T5hxgAo",
+          "url": "https://www.youtube.com/watch?v=E5P2T5hxgAo",
+          "title": "🖕😎💪☠️ असली मर्द के 5 गुण…😎👽☠️ways to Become Unbreakable🦾 #personality #motivation #relationship",
+          "view_count": 14836,
+          "duration_sec": 619,
+          "license": "youtube",
+          "rank": 74
+        },
+        {
+          "video_id": "yhygi5a7_0M",
+          "url": "https://www.youtube.com/watch?v=yhygi5a7_0M",
+          "title": "Want to Live an AMAZING Life? Follow These 4 Basic Principles! | #personality #careergrowth",
+          "view_count": 14809,
+          "duration_sec": 848,
+          "license": "youtube",
+          "rank": 75
+        },
+        {
+          "video_id": "TbC1DVkLv10",
+          "url": "https://www.youtube.com/watch?v=TbC1DVkLv10",
+          "title": "Why can't she see you happy ? — Be Careful! #personality #relationshipadvice",
+          "view_count": 14585,
+          "duration_sec": 650,
+          "license": "youtube",
+          "rank": 76
+        },
+        {
+          "video_id": "qumiju0q26U",
+          "url": "https://www.youtube.com/watch?v=qumiju0q26U",
+          "title": "The Psychology of Attracting Women and Money #personality #motivation #relationshipadvice",
+          "view_count": 14399,
+          "duration_sec": 695,
+          "license": "youtube",
+          "rank": 77
+        },
+        {
+          "video_id": "W6DFi-BoExI",
+          "url": "https://www.youtube.com/watch?v=W6DFi-BoExI",
+          "title": "Why Women Ignore You | Stop Chasing, Build Your Value #motivation #personality #relationshipadvice",
+          "view_count": 14387,
+          "duration_sec": 434,
+          "license": "youtube",
+          "rank": 78
+        },
+        {
+          "video_id": "5msnT0wfjdA",
+          "url": "https://www.youtube.com/watch?v=5msnT0wfjdA",
+          "title": "Why Showing Too Much Emotion Makes You Weak . #personality #motivation #relationshipadvice",
+          "view_count": 14370,
+          "duration_sec": 486,
+          "license": "youtube",
+          "rank": 79
+        },
+        {
+          "video_id": "TEuE08pWbeQ",
+          "url": "https://www.youtube.com/watch?v=TEuE08pWbeQ",
+          "title": "Don’t Blame Yourself! Understand Her Emotional Patterns | #relationshipadvice  #personality",
+          "view_count": 14293,
+          "duration_sec": 678,
+          "license": "youtube",
+          "rank": 80
+        },
+        {
+          "video_id": "yj7nSSWUBKA",
+          "url": "https://www.youtube.com/watch?v=yj7nSSWUBKA",
+          "title": "If You’re Weak, Girls Will always Use You 😳 | Reality Check #motivation #personality #relationship",
+          "view_count": 14275,
+          "duration_sec": 745,
+          "license": "youtube",
+          "rank": 81
+        },
+        {
+          "video_id": "6la5A37k5XM",
+          "url": "https://www.youtube.com/watch?v=6la5A37k5XM",
+          "title": "The Ultimate Guide to Understanding Women (What Men Get Wrong) #personality #relationshipadvice",
+          "view_count": 14244,
+          "duration_sec": 567,
+          "license": "youtube",
+          "rank": 82
+        },
+        {
+          "video_id": "B4UpjBN1bm4",
+          "url": "https://www.youtube.com/watch?v=B4UpjBN1bm4",
+          "title": "What Do Your Habits Say About You? #relationshipadvice #relationshipgoals #motivation #personality",
+          "view_count": 13975,
+          "duration_sec": 1311,
+          "license": "youtube",
+          "rank": 83
+        },
+        {
+          "video_id": "5MQr8EV_QSE",
+          "url": "https://www.youtube.com/watch?v=5MQr8EV_QSE",
+          "title": "Different Roles of Females in your Life #relationshipadvice #motivation #relationshiptips",
+          "view_count": 13681,
+          "duration_sec": 573,
+          "license": "youtube",
+          "rank": 84
+        },
+        {
+          "video_id": "8x5la9bWHQQ",
+          "url": "https://www.youtube.com/watch?v=8x5la9bWHQQ",
+          "title": "Lust Se Love Tak: Female Psychology Explained #personality #relationshipadvice #relationshiptips",
+          "view_count": 13573,
+          "duration_sec": 582,
+          "license": "youtube",
+          "rank": 85
+        },
+        {
+          "video_id": "6zlklvO4YKo",
+          "url": "https://www.youtube.com/watch?v=6zlklvO4YKo",
+          "title": "If You’re Weak, Girls Will always Use You 😳 | Reality Check #motivation #personality #relationship",
+          "view_count": 12696,
+          "duration_sec": 745,
+          "license": "youtube",
+          "rank": 86
+        },
+        {
+          "video_id": "oyJgrpu12RI",
+          "url": "https://www.youtube.com/watch?v=oyJgrpu12RI",
+          "title": "The Truth About Confidence and Success ⚡#personality #motivation #growthmindset #successmindset",
+          "view_count": 12694,
+          "duration_sec": 705,
+          "license": "youtube",
+          "rank": 87
+        },
+        {
+          "video_id": "kQ1AM_c7VF8",
+          "url": "https://www.youtube.com/watch?v=kQ1AM_c7VF8",
+          "title": "Focus on Yourself Until You Become Unstoppable #relationshipgoals #relationshipadvice #motivation",
+          "view_count": 12493,
+          "duration_sec": 825,
+          "license": "youtube",
+          "rank": 88
+        },
+        {
+          "video_id": "doIKa87YBsI",
+          "url": "https://www.youtube.com/watch?v=doIKa87YBsI",
+          "title": "I Left my Brilliant Boyfriend For Our domestic Servant #relationshipadvice #relationship #truestory",
+          "view_count": 12359,
+          "duration_sec": 447,
+          "license": "youtube",
+          "rank": 89
+        },
+        {
+          "video_id": "coXNwUFXV38",
+          "url": "https://www.youtube.com/watch?v=coXNwUFXV38",
+          "title": "Women aren’t the problem they mirror who you are. Level up yourself first. #personality #motivation",
+          "view_count": 12308,
+          "duration_sec": 289,
+          "license": "youtube",
+          "rank": 90
+        },
+        {
+          "video_id": "827brLWGEno",
+          "url": "https://www.youtube.com/watch?v=827brLWGEno",
+          "title": "बचपन के अनकहे ज़ख्म: जब एक बड़ा हो चुका लड़का प्यार में पड़ता है... 💔🧠 #personalgrowth #personality",
+          "view_count": 12273,
+          "duration_sec": 556,
+          "license": "youtube",
+          "rank": 91
+        },
+        {
+          "video_id": "KgbeIak_i78",
+          "url": "https://www.youtube.com/watch?v=KgbeIak_i78",
+          "title": "The Psychology of Attracting Women and Money #personality #motivation #relationshipadvice",
+          "view_count": 12123,
+          "duration_sec": 695,
+          "license": "youtube",
+          "rank": 92
+        },
+        {
+          "video_id": "gcCwGDFj5tY",
+          "url": "https://www.youtube.com/watch?v=gcCwGDFj5tY",
+          "title": "Rust or Rise ; choice is yours ✨ #personality #motivation #mindset ",
+          "view_count": 12036,
+          "duration_sec": 576,
+          "license": "youtube",
+          "rank": 93
+        },
+        {
+          "video_id": "Kh6RJl7uAxA",
+          "url": "https://www.youtube.com/watch?v=Kh6RJl7uAxA",
+          "title": "Stop Following People Blindly | Understand Life’s Basic Principles #personality #motivation",
+          "view_count": 12016,
+          "duration_sec": 632,
+          "license": "youtube",
+          "rank": 94
+        },
+        {
+          "video_id": "C0_GSR1BzGM",
+          "url": "https://www.youtube.com/watch?v=C0_GSR1BzGM",
+          "title": "💔आखिर क्या गलती थी मेरी....??😂😭💔#personality #motivation #relationshipadvice",
+          "view_count": 11911,
+          "duration_sec": 500,
+          "license": "youtube",
+          "rank": 95
+        },
+        {
+          "video_id": "7YTO684PvBg",
+          "url": "https://www.youtube.com/watch?v=7YTO684PvBg",
+          "title": " Usko  सोच-सोच कर पागल हो जाओगे। 4 rules, Men must follow,when she exits 💔#personality #relationship",
+          "view_count": 11814,
+          "duration_sec": 702,
+          "license": "youtube",
+          "rank": 96
+        },
+        {
+          "video_id": "GE8frdY_wco",
+          "url": "https://www.youtube.com/watch?v=GE8frdY_wco",
+          "title": "Is Your Female Partner Avoidant? | Signs of an Avoidant Partner #relationshipadvice #motivation",
+          "view_count": 11746,
+          "duration_sec": 532,
+          "license": "youtube",
+          "rank": 97
+        },
+        {
+          "video_id": "U6BaD4wfXao",
+          "url": "https://www.youtube.com/watch?v=U6BaD4wfXao",
+          "title": "If She Really Loves You, She Will Never Do This Again! #relationshipadvice #personality",
+          "view_count": 11650,
+          "duration_sec": 340,
+          "license": "youtube",
+          "rank": 98
+        },
+        {
+          "video_id": "WZUJ_OOwNjE",
+          "url": "https://www.youtube.com/watch?v=WZUJ_OOwNjE",
+          "title": "Master Your Mind-Body Connection(Change Your Life Today)#motivation #personality #relationshipadvice",
+          "view_count": 11451,
+          "duration_sec": 600,
+          "license": "youtube",
+          "rank": 99
+        },
+        {
+          "video_id": "am-OZhnOk8I",
+          "url": "https://www.youtube.com/watch?v=am-OZhnOk8I",
+          "title": "Food & Female Psychology: Kya Hai Connection? #relationshipadvice #relationshipgoals #motivation",
+          "view_count": 11393,
+          "duration_sec": 884,
+          "license": "youtube",
+          "rank": 100
+        },
+        {
+          "video_id": "GtluNvifZEw",
+          "url": "https://www.youtube.com/watch?v=GtluNvifZEw",
+          "title": "Three Options for Narcissist partner. Your choice & implementation #relationship #love",
+          "view_count": 11313,
+          "duration_sec": 982,
+          "license": "youtube",
+          "rank": 101
+        },
+        {
+          "video_id": "5NiILl-vs9Y",
+          "url": "https://www.youtube.com/watch?v=5NiILl-vs9Y",
+          "title": "🧠📶दुनिया जीतना है तो पहले मन को जीतना होगा”💲📶 #motivation #personality #relationshipadvice",
+          "view_count": 11311,
+          "duration_sec": 417,
+          "license": "youtube",
+          "rank": 102
+        },
+        {
+          "video_id": "mDYk0HMFG_M",
+          "url": "https://www.youtube.com/watch?v=mDYk0HMFG_M",
+          "title": "🎯🔥Golden Life Lessons.The ultimate solution of your each and every problem 🔥🎯 #motivation #youtube ",
+          "view_count": 11171,
+          "duration_sec": 513,
+          "license": "youtube",
+          "rank": 103
+        },
+        {
+          "video_id": "5G1ObyXwxT4",
+          "url": "https://www.youtube.com/watch?v=5G1ObyXwxT4",
+          "title": "“These lessons will teach you how to stay strong in every situation 💪🔥” #motivation #personality",
+          "view_count": 11018,
+          "duration_sec": 337,
+          "license": "youtube",
+          "rank": 104
+        },
+        {
+          "video_id": "w7YeKrnbRNw",
+          "url": "https://www.youtube.com/watch?v=w7YeKrnbRNw",
+          "title": "The 3 Traits That Make a Man Truly Magnetic. #masculine #relationship #personality#motivation ",
+          "view_count": 11016,
+          "duration_sec": 587,
+          "license": "youtube",
+          "rank": 105
+        },
+        {
+          "video_id": "ES8ndxmbqpw",
+          "url": "https://www.youtube.com/watch?v=ES8ndxmbqpw",
+          "title": "Before Getting Into a Relationship, Do Your Research! #relationshipadvice #itsyourlife #motivation",
+          "view_count": 10890,
+          "duration_sec": 623,
+          "license": "youtube",
+          "rank": 106
+        },
+        {
+          "video_id": "OTYGxX1W4u8",
+          "url": "https://www.youtube.com/watch?v=OTYGxX1W4u8",
+          "title": "Is Your Partner Pulling Away? Avoidant or Uncomfortable? #relationshipadvice #relationship",
+          "view_count": 10800,
+          "duration_sec": 599,
+          "license": "youtube",
+          "rank": 107
+        },
+        {
+          "video_id": "gwwQlt3SkMs",
+          "url": "https://www.youtube.com/watch?v=gwwQlt3SkMs",
+          "title": "“Don’t Get Played by Emotions | Think Like a Strong Man#personality #relationshipadvice #motivation",
+          "view_count": 10673,
+          "duration_sec": 399,
+          "license": "youtube",
+          "rank": 108
+        },
+        {
+          "video_id": "sEjSIXKlflU",
+          "url": "https://www.youtube.com/watch?v=sEjSIXKlflU",
+          "title": "The Secret to Real Confidence: Stop Needing Attention #relationshipadvice #motivation",
+          "view_count": 10666,
+          "duration_sec": 502,
+          "license": "youtube",
+          "rank": 109
+        },
+        {
+          "video_id": "7sFeLSGEql4",
+          "url": "https://www.youtube.com/watch?v=7sFeLSGEql4",
+          "title": "Aapke Relationship Ka Future Kya Ye Difference Decide Kar Raha Hai? #motivation #relationshipadvice",
+          "view_count": 10417,
+          "duration_sec": 702,
+          "license": "youtube",
+          "rank": 110
+        },
+        {
+          "video_id": "Ugc2qN0EJmc",
+          "url": "https://www.youtube.com/watch?v=Ugc2qN0EJmc",
+          "title": "How to Destroy  Childhood Fears | Become a Strong Man #relationshipadvice #personality #motivation ",
+          "view_count": 10176,
+          "duration_sec": 1104,
+          "license": "youtube",
+          "rank": 111
+        },
+        {
+          "video_id": "UI6NAlnArXM",
+          "url": "https://www.youtube.com/watch?v=UI6NAlnArXM",
+          "title": "Love vs Money: Kya Aapki Wife Ka Pyaar Saccha Hai? #relationshipadvice #relationshiptips",
+          "view_count": 10115,
+          "duration_sec": 572,
+          "license": "youtube",
+          "rank": 112
+        },
+        {
+          "video_id": "1U5VAzvSRko",
+          "url": "https://www.youtube.com/watch?v=1U5VAzvSRko",
+          "title": "👉 “Aap overthink nahi kar rahe… aapka dimaag aapko barbaad kar raha hai ” #overthinking #depression",
+          "view_count": 10012,
+          "duration_sec": 475,
+          "license": "youtube",
+          "rank": 113
+        },
+        {
+          "video_id": "MISr4zSnSV4",
+          "url": "https://www.youtube.com/watch?v=MISr4zSnSV4",
+          "title": "Stop seeking her approval and start focusing on your own potential #personality #relationshipadvice",
+          "view_count": 10005,
+          "duration_sec": 741,
+          "license": "youtube",
+          "rank": 114
+        },
+        {
+          "video_id": "kvCVuLj3Qrs",
+          "url": "https://www.youtube.com/watch?v=kvCVuLj3Qrs",
+          "title": "One Wrong Decision Can Destroy Your Future! क्या आपका भविष्य भी खतरे में है? #relationshipadvice",
+          "view_count": 9988,
+          "duration_sec": 643,
+          "license": "youtube",
+          "rank": 115
+        },
+        {
+          "video_id": "6MIfK34jyNg",
+          "url": "https://www.youtube.com/watch?v=6MIfK34jyNg",
+          "title": "☠️❤बस खुद से प्यार करो ❤🔥☠️😎: sirf ekbar kar ke dekho.#personality#relationshipadvice #relationship",
+          "view_count": 9986,
+          "duration_sec": 412,
+          "license": "youtube",
+          "rank": 116
+        },
+        {
+          "video_id": "m4SRqT6dhrI",
+          "url": "https://www.youtube.com/watch?v=m4SRqT6dhrI",
+          "title": "Real Man? | The Truth About Masculinity Every Man Should Know #masculinity #motivation",
+          "view_count": 9978,
+          "duration_sec": 632,
+          "license": "youtube",
+          "rank": 117
+        },
+        {
+          "video_id": "LFoz672tRJ4",
+          "url": "https://www.youtube.com/watch?v=LFoz672tRJ4",
+          "title": "“You’re Doing Everything Right… So Why Isn’t It Working?” #personality #relationshipadvice",
+          "view_count": 9965,
+          "duration_sec": 779,
+          "license": "youtube",
+          "rank": 118
+        },
+        {
+          "video_id": "1RAlzo4fA44",
+          "url": "https://www.youtube.com/watch?v=1RAlzo4fA44",
+          "title": "Men, understand her intentions before you commit. #personalgrowth #personality #relationshipadvice",
+          "view_count": 9964,
+          "duration_sec": 491,
+          "license": "youtube",
+          "rank": 119
+        },
+        {
+          "video_id": "HLJ7zTHrYfA",
+          "url": "https://www.youtube.com/watch?v=HLJ7zTHrYfA",
+          "title": "Are You Also Dealing With a Woman Like This? 😳 #relationshipadvice #personality #women",
+          "view_count": 9887,
+          "duration_sec": 563,
+          "license": "youtube",
+          "rank": 120
+        },
+        {
+          "video_id": "_hNyZOSGbOI",
+          "url": "https://www.youtube.com/watch?v=_hNyZOSGbOI",
+          "title": "How to Handle a Narcissistic & Toxic Woman the Smart Way #relationshipadvice #relationshipgoals",
+          "view_count": 9820,
+          "duration_sec": 472,
+          "license": "youtube",
+          "rank": 121
+        },
+        {
+          "video_id": "upRjMgFyNm8",
+          "url": "https://www.youtube.com/watch?v=upRjMgFyNm8",
+          "title": "When the going gets tough, the tough get going. You need this #personality #motivation #mentalhealth",
+          "view_count": 9698,
+          "duration_sec": 755,
+          "license": "youtube",
+          "rank": 122
+        },
+        {
+          "video_id": "cNBjom7Jv08",
+          "url": "https://www.youtube.com/watch?v=cNBjom7Jv08",
+          "title": "Don’t Blame Yourself: Understand Her Emotional Patterns #relationshipadvice #personality #motivation",
+          "view_count": 9690,
+          "duration_sec": 678,
+          "license": "youtube",
+          "rank": 123
+        },
+        {
+          "video_id": "RTwF7ChzHGI",
+          "url": "https://www.youtube.com/watch?v=RTwF7ChzHGI",
+          "title": "Personality Secrets That Make You Stand Out #personality #motivation #growthmindset",
+          "view_count": 9681,
+          "duration_sec": 377,
+          "license": "youtube",
+          "rank": 124
+        },
+        {
+          "video_id": "IVTb9CT-DaA",
+          "url": "https://www.youtube.com/watch?v=IVTb9CT-DaA",
+          "title": "The 3 Ws of a First-Class Life: Wine, Women & Wealth. #relationshipadvice #motivation #personality",
+          "view_count": 9644,
+          "duration_sec": 580,
+          "license": "youtube",
+          "rank": 125
+        },
+        {
+          "video_id": "oHf88qY_uhI",
+          "url": "https://www.youtube.com/watch?v=oHf88qY_uhI",
+          "title": "Improve Yourself Before It’s Too Late Important Tips about How to improve yourself #personality",
+          "view_count": 9607,
+          "duration_sec": 495,
+          "license": "youtube",
+          "rank": 126
+        },
+        {
+          "video_id": "h4KSFzBVNQs",
+          "url": "https://www.youtube.com/watch?v=h4KSFzBVNQs",
+          "title": "Master your mind 🧠 Master your life 😇 just 2 mins exercise...",
+          "view_count": 9600,
+          "duration_sec": 315,
+          "license": "youtube",
+          "rank": 127
+        },
+        {
+          "video_id": "tjTCHN7XUB4",
+          "url": "https://www.youtube.com/watch?v=tjTCHN7XUB4",
+          "title": "Keep Going: Your Tough Time Won’t Last Forever #motivation #personalgrowth #personaldevelopment",
+          "view_count": 9538,
+          "duration_sec": 697,
+          "license": "youtube",
+          "rank": 128
+        },
+        {
+          "video_id": "BT5Opvj-t58",
+          "url": "https://www.youtube.com/watch?v=BT5Opvj-t58",
+          "title": "Modern Dating Is Changing Relationships Forever | What You Need to Know #relationshipadvice",
+          "view_count": 9518,
+          "duration_sec": 858,
+          "license": "youtube",
+          "rank": 129
+        },
+        {
+          "video_id": "Jx8rRWuDQhg",
+          "url": "https://www.youtube.com/watch?v=Jx8rRWuDQhg",
+          "title": "“How can we inculcate internal discipline in our lives?” #personality #relationshipadvice",
+          "view_count": 9454,
+          "duration_sec": 692,
+          "license": "youtube",
+          "rank": 130
+        },
+        {
+          "video_id": "nWo_IdrIHXo",
+          "url": "https://www.youtube.com/watch?v=nWo_IdrIHXo",
+          "title": "99% of People Fail Because of This Mindset #personality #relationshipadvice #growthmindset",
+          "view_count": 9418,
+          "duration_sec": 731,
+          "license": "youtube",
+          "rank": 131
+        },
+        {
+          "video_id": "1wTWbGWtvMQ",
+          "url": "https://www.youtube.com/watch?v=1wTWbGWtvMQ",
+          "title": "The Death of Modern Masculinity — And How to Reclaim It #relationshipadvice #personality",
+          "view_count": 9391,
+          "duration_sec": 831,
+          "license": "youtube",
+          "rank": 132
+        },
+        {
+          "video_id": "LUvf7LqERr0",
+          "url": "https://www.youtube.com/watch?v=LUvf7LqERr0",
+          "title": "You Are Living With  Enemy Spy ! ALERT  #personality #relationshipadvice #motivation #selfgrowth",
+          "view_count": 9212,
+          "duration_sec": 496,
+          "license": "youtube",
+          "rank": 133
+        },
+        {
+          "video_id": "t3aSYen3XKw",
+          "url": "https://www.youtube.com/watch?v=t3aSYen3XKw",
+          "title": "Ultimate mindset to dissolve your problems #motivation #attitude #mindset #relationshipadvice",
+          "view_count": 8876,
+          "duration_sec": 775,
+          "license": "youtube",
+          "rank": 134
+        },
+        {
+          "video_id": "TG0qmkBhPP8",
+          "url": "https://www.youtube.com/watch?v=TG0qmkBhPP8",
+          "title": "Dating an Ambitious Woman? Do This Instead #personality #relationshipadvice #motivation",
+          "view_count": 8865,
+          "duration_sec": 619,
+          "license": "youtube",
+          "rank": 135
+        },
+        {
+          "video_id": "jYBVXJ5DHNE",
+          "url": "https://www.youtube.com/watch?v=jYBVXJ5DHNE",
+          "title": "What options you have with Your \"Empty Mind\" Your Idle Time Rules Your Life #motivation#personality ",
+          "view_count": 8766,
+          "duration_sec": 794,
+          "license": "youtube",
+          "rank": 136
+        },
+        {
+          "video_id": "YFWPfw_BNxg",
+          "url": "https://www.youtube.com/watch?v=YFWPfw_BNxg",
+          "title": "Never Compromise Your Self-Respect for a Woman | Harsh Truth #relationshipadvice #relationshipgoals",
+          "view_count": 8749,
+          "duration_sec": 541,
+          "license": "youtube",
+          "rank": 137
+        },
+        {
+          "video_id": "g2wKChQpURc",
+          "url": "https://www.youtube.com/watch?v=g2wKChQpURc",
+          "title": "शादी से पहले ये 7 बातें जरूर जान लें! कैसी है आपकी होने वाली Partner? ⚠️ | Marriage Warning Signs",
+          "view_count": 8741,
+          "duration_sec": 496,
+          "license": "youtube",
+          "rank": 138
+        },
+        {
+          "video_id": "QycYi6pqwPA",
+          "url": "https://www.youtube.com/watch?v=QycYi6pqwPA",
+          "title": "Real case study. Why Men must understand Female Psychology? #personality #relationship#motivation ",
+          "view_count": 8713,
+          "duration_sec": 481,
+          "license": "youtube",
+          "rank": 139
+        },
+        {
+          "video_id": "F76DAgoj7fE",
+          "url": "https://www.youtube.com/watch?v=F76DAgoj7fE",
+          "title": "How Women Can Influence Your Life Without You Realising #motivation #personality #personalgrowth",
+          "view_count": 8699,
+          "duration_sec": 534,
+          "license": "youtube",
+          "rank": 140
+        },
+        {
+          "video_id": "CGKY7ByPd1E",
+          "url": "https://www.youtube.com/watch?v=CGKY7ByPd1E",
+          "title": "Why Things Never Happen the Way We Expect #motivation #growthmindset #personality",
+          "view_count": 8589,
+          "duration_sec": 596,
+          "license": "youtube",
+          "rank": 141
+        },
+        {
+          "video_id": "Fjc8bS8hFbk",
+          "url": "https://www.youtube.com/watch?v=Fjc8bS8hFbk",
+          "title": "Winners Never Stop Moving Forward #personality #relationshipadvice #successmindset #motivation",
+          "view_count": 8553,
+          "duration_sec": 800,
+          "license": "youtube",
+          "rank": 142
+        },
+        {
+          "video_id": "lX-wEgK9amA",
+          "url": "https://www.youtube.com/watch?v=lX-wEgK9amA",
+          "title": "Know your worth. Make all your decisions yourself. #motivation #relationshipadvice #personality",
+          "view_count": 8332,
+          "duration_sec": 822,
+          "license": "youtube",
+          "rank": 143
+        },
+        {
+          "video_id": "ijQhnZ_jMLs",
+          "url": "https://www.youtube.com/watch?v=ijQhnZ_jMLs",
+          "title": "Who Should You Marry Based on Your Personality? #marriageadvice #relationshipadvice #relationship",
+          "view_count": 8317,
+          "duration_sec": 550,
+          "license": "youtube",
+          "rank": 144
+        },
+        {
+          "video_id": "xQ35MH0ce8s",
+          "url": "https://www.youtube.com/watch?v=xQ35MH0ce8s",
+          "title": "Take control of your relationship if you want it to survive. #relationshipadvice #relationshipgoals",
+          "view_count": 8145,
+          "duration_sec": 679,
+          "license": "youtube",
+          "rank": 145
+        },
+        {
+          "video_id": "Tstm9yuY6UM",
+          "url": "https://www.youtube.com/watch?v=Tstm9yuY6UM",
+          "title": "क्या आपकी पार्टनर सच में आपके लिए खास है या सिर्फ मन का भ्रम? #personalgrowth #relationshipadvice",
+          "view_count": 8130,
+          "duration_sec": 589,
+          "license": "youtube",
+          "rank": 146
+        },
+        {
+          "video_id": "mSZQsGKICM8",
+          "url": "https://www.youtube.com/watch?v=mSZQsGKICM8",
+          "title": "Career Chasing vs Professional Growth – Which Matters More? #personality #growthmindset #mindset",
+          "view_count": 8083,
+          "duration_sec": 1081,
+          "license": "youtube",
+          "rank": 147
+        },
+        {
+          "video_id": "Ry1P7OKe080",
+          "url": "https://www.youtube.com/watch?v=Ry1P7OKe080",
+          "title": "Low self esteem deteriorates your mental health. Watch this to neutralize your childhood issues.👍",
+          "view_count": 8075,
+          "duration_sec": 614,
+          "license": "youtube",
+          "rank": 148
+        },
+        {
+          "video_id": "E1yWZAYwId8",
+          "url": "https://www.youtube.com/watch?v=E1yWZAYwId8",
+          "title": "The Power of Self-Respect in Relationships #personality #relationshipadvice #motivation",
+          "view_count": 7901,
+          "duration_sec": 380,
+          "license": "youtube",
+          "rank": 149
+        },
+        {
+          "video_id": "rb_EMhEUgTg",
+          "url": "https://www.youtube.com/watch?v=rb_EMhEUgTg",
+          "title": "Business of Life    When life doesnot reciprocate your way, despite your best efforts, You need this",
+          "view_count": 7751,
+          "duration_sec": 548,
+          "license": "youtube",
+          "rank": 150
+        },
+        {
+          "video_id": "O9yWoQLsLlY",
+          "url": "https://www.youtube.com/watch?v=O9yWoQLsLlY",
+          "title": "STOP CONTROLLING YOUR LIFE! IT WILL ONLY FRUSTRATE YOU #personality #relationshipadvice",
+          "view_count": 7688,
+          "duration_sec": 637,
+          "license": "youtube",
+          "rank": 151
+        },
+        {
+          "video_id": "WyjP0b7QmiQ",
+          "url": "https://www.youtube.com/watch?v=WyjP0b7QmiQ",
+          "title": "दाल में नमक और ज़िंदगी में झूठ — दोनों की सीमा ज़रूरी है #personality #motivation #growthmindset",
+          "view_count": 7650,
+          "duration_sec": 569,
+          "license": "youtube",
+          "rank": 152
+        },
+        {
+          "video_id": "zWLOso6gR9c",
+          "url": "https://www.youtube.com/watch?v=zWLOso6gR9c",
+          "title": "You can either resist or rule your life. Ultimate cheat code of life. #motivation",
+          "view_count": 7611,
+          "duration_sec": 667,
+          "license": "youtube",
+          "rank": 153
+        },
+        {
+          "video_id": "sZmq4SUwjYs",
+          "url": "https://www.youtube.com/watch?v=sZmq4SUwjYs",
+          "title": "How to Stop Constant Suspicion in a Relationship #motivation #relationshipadvice #personality",
+          "view_count": 7557,
+          "duration_sec": 541,
+          "license": "youtube",
+          "rank": 154
+        },
+        {
+          "video_id": "rDOjVlZu7h0",
+          "url": "https://www.youtube.com/watch?v=rDOjVlZu7h0",
+          "title": "Is She Genuine or a Parasite? The Truth About Your Relationship. #relationshipadvice #motivation",
+          "view_count": 7553,
+          "duration_sec": 651,
+          "license": "youtube",
+          "rank": 155
+        },
+        {
+          "video_id": "1iG4sGsuQgk",
+          "url": "https://www.youtube.com/watch?v=1iG4sGsuQgk",
+          "title": "💔 क्या आप अपना रिश्ता बचाना चाहते हैं? #relationshipadvice #relationship #personality",
+          "view_count": 7478,
+          "duration_sec": 806,
+          "license": "youtube",
+          "rank": 156
+        },
+        {
+          "video_id": "zcOiwr6J-gI",
+          "url": "https://www.youtube.com/watch?v=zcOiwr6J-gI",
+          "title": "A Man’s Silent Battle: Pressure, Pain & Responsibility #relationship #motivation #relationshipadvice",
+          "view_count": 7400,
+          "duration_sec": 805,
+          "license": "youtube",
+          "rank": 157
+        },
+        {
+          "video_id": "Bns82bnecNc",
+          "url": "https://www.youtube.com/watch?v=Bns82bnecNc",
+          "title": "2 Mistakes That Push Your Partner Away #relationshipadvice #relationshiptips #motivation",
+          "view_count": 7191,
+          "duration_sec": 624,
+          "license": "youtube",
+          "rank": 158
+        },
+        {
+          "video_id": "nemMn4oH3j0",
+          "url": "https://www.youtube.com/watch?v=nemMn4oH3j0",
+          "title": "Wait for Your Time — Then Rise So High That Everyone Is Left Amazed! #relationshipadvice #motivation",
+          "view_count": 6963,
+          "duration_sec": 589,
+          "license": "youtube",
+          "rank": 159
+        },
+        {
+          "video_id": "A_tDvnkhbio",
+          "url": "https://www.youtube.com/watch?v=A_tDvnkhbio",
+          "title": "The Biggest Mistake in Your First Relationship #love #relationshipadvice #personality #motivation",
+          "view_count": 6934,
+          "duration_sec": 586,
+          "license": "youtube",
+          "rank": 160
+        },
+        {
+          "video_id": "pmWQ4084R3U",
+          "url": "https://www.youtube.com/watch?v=pmWQ4084R3U",
+          "title": " Kya ye sach m pyar hai...??? The Truth About Controlling Men...#love #motivation  #youtube ",
+          "view_count": 6905,
+          "duration_sec": 360,
+          "license": "youtube",
+          "rank": 161
+        },
+        {
+          "video_id": "xdG0YDEoqNA",
+          "url": "https://www.youtube.com/watch?v=xdG0YDEoqNA",
+          "title": "Life Knocks You Down ? Here is Your Comeback Blueprint.  #motivation #life  #motivationalvideo",
+          "view_count": 6771,
+          "duration_sec": 666,
+          "license": "youtube",
+          "rank": 162
+        },
+        {
+          "video_id": "f5BCYoXLjGo",
+          "url": "https://www.youtube.com/watch?v=f5BCYoXLjGo",
+          "title": "Stop Seeking Attention, Start Building Strength #personality #relationshipadvice #motivation",
+          "view_count": 6769,
+          "duration_sec": 502,
+          "license": "youtube",
+          "rank": 163
+        },
+        {
+          "video_id": "LSn-MW2jNSk",
+          "url": "https://www.youtube.com/watch?v=LSn-MW2jNSk",
+          "title": "The Hidden Emotional Prison of Relationships #relationshipadvice #motivation #relationshiptips",
+          "view_count": 6751,
+          "duration_sec": 789,
+          "license": "youtube",
+          "rank": 164
+        },
+        {
+          "video_id": "dMwO21SjHeE",
+          "url": "https://www.youtube.com/watch?v=dMwO21SjHeE",
+          "title": "Simple Solution for Low Core Strength #personality #relationshipadvice #motivation #growthmindset",
+          "view_count": 6626,
+          "duration_sec": 610,
+          "license": "youtube",
+          "rank": 165
+        },
+        {
+          "video_id": "YeyB6otPKBQ",
+          "url": "https://www.youtube.com/watch?v=YeyB6otPKBQ",
+          "title": "Home remedy  to handle  a Narcissist at home ? #personality #relationshipadvice #motivation ",
+          "view_count": 6587,
+          "duration_sec": 754,
+          "license": "youtube",
+          "rank": 166
+        },
+        {
+          "video_id": "OIek-eTHgBw",
+          "url": "https://www.youtube.com/watch?v=OIek-eTHgBw",
+          "title": "A Must for all women. Watch prior to committing in any relationship.🤍 #personality #relationshiptips",
+          "view_count": 6585,
+          "duration_sec": 526,
+          "license": "youtube",
+          "rank": 167
+        },
+        {
+          "video_id": "QXA6so9JjpM",
+          "url": "https://www.youtube.com/watch?v=QXA6so9JjpM",
+          "title": "Master Your Mind Change Your Thinking, Change Your Destiny #personality # #relationshipadvice",
+          "view_count": 6551,
+          "duration_sec": 315,
+          "license": "youtube",
+          "rank": 168
+        },
+        {
+          "video_id": "7Vc77-xBNLs",
+          "url": "https://www.youtube.com/watch?v=7Vc77-xBNLs",
+          "title": "Obsessive Love: The Silent Cause of Suffering #motivation #relationshipadvice #personality #love",
+          "view_count": 6443,
+          "duration_sec": 415,
+          "license": "youtube",
+          "rank": 169
+        },
+        {
+          "video_id": "tCHl2vVqdko",
+          "url": "https://www.youtube.com/watch?v=tCHl2vVqdko",
+          "title": "Hard Work Always Pays Off | Real Success Story That Will Inspire You #personality #motivation",
+          "view_count": 6358,
+          "duration_sec": 354,
+          "license": "youtube",
+          "rank": 170
+        },
+        {
+          "video_id": "uA5ylX-7ua0",
+          "url": "https://www.youtube.com/watch?v=uA5ylX-7ua0",
+          "title": "Money, Status & Female Attraction Explained #motivation #relationshipadvice #personality",
+          "view_count": 6306,
+          "duration_sec": 846,
+          "license": "youtube",
+          "rank": 171
+        },
+        {
+          "video_id": "wbh6gEq8Db8",
+          "url": "https://www.youtube.com/watch?v=wbh6gEq8Db8",
+          "title": "Love Fades, But Respect Holds Relationships Together #relationship #motivation #personality",
+          "view_count": 6281,
+          "duration_sec": 677,
+          "license": "youtube",
+          "rank": 172
+        },
+        {
+          "video_id": "GoG8teeFC40",
+          "url": "https://www.youtube.com/watch?v=GoG8teeFC40",
+          "title": "Success Isn’t Luck. It’s a Code. Here’s How to Crack It.",
+          "view_count": 6222,
+          "duration_sec": 291,
+          "license": "youtube",
+          "rank": 173
+        },
+        {
+          "video_id": "umQWDrNgzUk",
+          "url": "https://www.youtube.com/watch?v=umQWDrNgzUk",
+          "title": "The Simple Formula Behind Financial Freedom #motivation #moneymindset #personality #moneytips",
+          "view_count": 6184,
+          "duration_sec": 683,
+          "license": "youtube",
+          "rank": 174
+        },
+        {
+          "video_id": "uNMw58GDuNI",
+          "url": "https://www.youtube.com/watch?v=uNMw58GDuNI",
+          "title": "सफलता के 2 नियम जो आपकी जिंदगी बदल देंगे l Success चाहिए? ये 2 Rules आज ही Follow करो #motivation",
+          "view_count": 6006,
+          "duration_sec": 312,
+          "license": "youtube",
+          "rank": 175
+        },
+        {
+          "video_id": "rbt8MOB4nKQ",
+          "url": "https://www.youtube.com/watch?v=rbt8MOB4nKQ",
+          "title": "Hold On to Faith, Every Problem Has an Answer #personality #motivation #growthmindset",
+          "view_count": 6002,
+          "duration_sec": 711,
+          "license": "youtube",
+          "rank": 176
+        },
+        {
+          "video_id": "0qQ9CKBe_Xk",
+          "url": "https://www.youtube.com/watch?v=0qQ9CKBe_Xk",
+          "title": "Change Your Mindset, Live Like a Strong Man #motivation #relationshipadvice #relationship",
+          "view_count": 5850,
+          "duration_sec": 573,
+          "license": "youtube",
+          "rank": 177
+        },
+        {
+          "video_id": "JOULV79tqMU",
+          "url": "https://www.youtube.com/watch?v=JOULV79tqMU",
+          "title": "Success Is Closer Than You Think | Keep Pushing Forward #personality #growthmindset #motivation",
+          "view_count": 5816,
+          "duration_sec": 702,
+          "license": "youtube",
+          "rank": 178
+        },
+        {
+          "video_id": "ZAUbNQs_X9o",
+          "url": "https://www.youtube.com/watch?v=ZAUbNQs_X9o",
+          "title": "2026 Me Wahi Aage Badhega Jo Yeh Jaanta Hoga 💡#personality #motivation #growthmindset #selfgrowth",
+          "view_count": 5794,
+          "duration_sec": 665,
+          "license": "youtube",
+          "rank": 179
+        },
+        {
+          "video_id": "NP_FFkMrk7k",
+          "url": "https://www.youtube.com/watch?v=NP_FFkMrk7k",
+          "title": "Financial Freedom Formula Nobody Talks About 🔥#personality #relationshipadvice #motivation",
+          "view_count": 5751,
+          "duration_sec": 683,
+          "license": "youtube",
+          "rank": 180
+        },
+        {
+          "video_id": "7_Wpddn3dm4",
+          "url": "https://www.youtube.com/watch?v=7_Wpddn3dm4",
+          "title": "How to Deal With Women & Wealth 💰✨ #relationshipadvice #motivation #personality #masculinity",
+          "view_count": 5638,
+          "duration_sec": 579,
+          "license": "youtube",
+          "rank": 181
+        },
+        {
+          "video_id": "z87_ANncPpE",
+          "url": "https://www.youtube.com/watch?v=z87_ANncPpE",
+          "title": "पढ़ाई तो सब करते हैं… Success सिर्फ Smart Technique वालों को मिलती है! 🔥",
+          "view_count": 5597,
+          "duration_sec": 398,
+          "license": "youtube",
+          "rank": 182
+        },
+        {
+          "video_id": "spkGOTyRl2k",
+          "url": "https://www.youtube.com/watch?v=spkGOTyRl2k",
+          "title": "Men, know this secret of emotional healing #personality #relationshipadvice #motivation",
+          "view_count": 5463,
+          "duration_sec": 571,
+          "license": "youtube",
+          "rank": 183
+        },
+        {
+          "video_id": "JQ_PeSiqBZA",
+          "url": "https://www.youtube.com/watch?v=JQ_PeSiqBZA",
+          "title": "💭💔बस ये करो कभी USE 🚫🚫 नही होगे....💔💔🔞🌿 #motivation #personality",
+          "view_count": 5351,
+          "duration_sec": 238,
+          "license": "youtube",
+          "rank": 184
+        },
+        {
+          "video_id": "VDuFJdh_JQ0",
+          "url": "https://www.youtube.com/watch?v=VDuFJdh_JQ0",
+          "title": "The Comeback Formula After Losing Relationship, Life & Money #motivation #relationshipadvice #love",
+          "view_count": 5348,
+          "duration_sec": 495,
+          "license": "youtube",
+          "rank": 185
+        },
+        {
+          "video_id": "txIpRp-6qTA",
+          "url": "https://www.youtube.com/watch?v=txIpRp-6qTA",
+          "title": "🚫🚭💔 बुरी आदते को कैसे छोड़े.??🚭💔🚫 This one correction would help | Powerful Life Lesson #personality",
+          "view_count": 5236,
+          "duration_sec": 532,
+          "license": "youtube",
+          "rank": 186
+        },
+        {
+          "video_id": "4OMfzXW8I7c",
+          "url": "https://www.youtube.com/watch?v=4OMfzXW8I7c",
+          "title": "Why Showing Too Much Emotion Makes You Weak .  #relationshipadvice #relationshipgoals",
+          "view_count": 5224,
+          "duration_sec": 486,
+          "license": "youtube",
+          "rank": 187
+        },
+        {
+          "video_id": "VzzmFJBnaew",
+          "url": "https://www.youtube.com/watch?v=VzzmFJBnaew",
+          "title": "Two people sinned. An innocent soul bore the cross. #ketan agarwal #relationshipadvice #lohgarh fort",
+          "view_count": 5133,
+          "duration_sec": 728,
+          "license": "youtube",
+          "rank": 188
+        },
+        {
+          "video_id": "16yc9-OBtdI",
+          "url": "https://www.youtube.com/watch?v=16yc9-OBtdI",
+          "title": "Master your life first—not your relationships. #personality #relationship #masculinity #motivation",
+          "view_count": 4889,
+          "duration_sec": 754,
+          "license": "youtube",
+          "rank": 189
+        },
+        {
+          "video_id": "vWgTbPYwgus",
+          "url": "https://www.youtube.com/watch?v=vWgTbPYwgus",
+          "title": "What Does a Woman Truly Desire? The Real Truth! #relationshipadvice #couplegoal #motivation",
+          "view_count": 4840,
+          "duration_sec": 471,
+          "license": "youtube",
+          "rank": 190
+        },
+        {
+          "video_id": "AOEs_ZPvtVE",
+          "url": "https://www.youtube.com/watch?v=AOEs_ZPvtVE",
+          "title": "Kya Aapki Partner Aapse Sach Mein Pyaar Karti Hai? ❤️ 7 Clear Signs! #relationshipadvice #motivation",
+          "view_count": 4708,
+          "duration_sec": 612,
+          "license": "youtube",
+          "rank": 191
+        },
+        {
+          "video_id": "c8seD636N2s",
+          "url": "https://www.youtube.com/watch?v=c8seD636N2s",
+          "title": "Jb aap sab har jaye to kya kare...???know”#motivation#personality #relationship",
+          "view_count": 4677,
+          "duration_sec": 495,
+          "license": "youtube",
+          "rank": 192
+        },
+        {
+          "video_id": "4dLXcwI6zMI",
+          "url": "https://www.youtube.com/watch?v=4dLXcwI6zMI",
+          "title": "The More You Resist, The More It Controls You #motivation #femalepsychology #relationshipadvice",
+          "view_count": 4579,
+          "duration_sec": 582,
+          "license": "youtube",
+          "rank": 193
+        },
+        {
+          "video_id": "TppoXKFLiuU",
+          "url": "https://www.youtube.com/watch?v=TppoXKFLiuU",
+          "title": "Stop Making These Relationship Mistakes –Use This Strategy Instead #relationshipadvice #personality",
+          "view_count": 4491,
+          "duration_sec": 235,
+          "license": "youtube",
+          "rank": 194
+        },
+        {
+          "video_id": "7RiFrM63h20",
+          "url": "https://www.youtube.com/watch?v=7RiFrM63h20",
+          "title": "The Biggest Productivity Mistake: Doing Everything Together #motivation #mindsetmatters #working",
+          "view_count": 4425,
+          "duration_sec": 824,
+          "license": "youtube",
+          "rank": 195
+        },
+        {
+          "video_id": "p-38mrcsE50",
+          "url": "https://www.youtube.com/watch?v=p-38mrcsE50",
+          "title": "The Simple Trick to Improve Your Focus #personality #motivation #growthmindset",
+          "view_count": 4384,
+          "duration_sec": 504,
+          "license": "youtube",
+          "rank": 196
+        },
+        {
+          "video_id": "_ks1jBN8r-s",
+          "url": "https://www.youtube.com/watch?v=_ks1jBN8r-s",
+          "title": "When Love Becomes Obsession, Life Starts Falling apart. The Truth About Attachment Nobody Tells You",
+          "view_count": 4193,
+          "duration_sec": 415,
+          "license": "youtube",
+          "rank": 197
+        },
+        {
+          "video_id": "heBxpbjmwE4",
+          "url": "https://www.youtube.com/watch?v=heBxpbjmwE4",
+          "title": "Driven by Passion, Destined for Success | The Mindset of Winners #motivation #personality",
+          "view_count": 4187,
+          "duration_sec": 624,
+          "license": "youtube",
+          "rank": 198
+        },
+        {
+          "video_id": "HHBxZPa-4lI",
+          "url": "https://www.youtube.com/watch?v=HHBxZPa-4lI",
+          "title": "Stop Using Logic while Appreciating Her #motivation #relationshipadvice #personality",
+          "view_count": 4143,
+          "duration_sec": 493,
+          "license": "youtube",
+          "rank": 199
+        },
+        {
+          "video_id": "oxRQcc_h8BE",
+          "url": "https://www.youtube.com/watch?v=oxRQcc_h8BE",
+          "title": "Don’t Get So Lost in Love That You Forget Your Family & Friends” #relationship #relationshipadvice",
+          "view_count": 3852,
+          "duration_sec": 730,
+          "license": "youtube",
+          "rank": 200
+        },
+        {
+          "video_id": "AzlMnNf-VVg",
+          "url": "https://www.youtube.com/watch?v=AzlMnNf-VVg",
+          "title": "Relationship Problems? Use These Psychological Hacks to Solve Them",
+          "view_count": 3835,
+          "duration_sec": 236,
+          "license": "youtube",
+          "rank": 201
+        },
+        {
+          "video_id": "kxEFZpVze2s",
+          "url": "https://www.youtube.com/watch?v=kxEFZpVze2s",
+          "title": "समय रहते समझ लो वरना ज़िंदगी सिखाएगी 🔥 Success Motivation Hindi #success  #motivation #successtips",
+          "view_count": 3678,
+          "duration_sec": 435,
+          "license": "youtube",
+          "rank": 202
+        },
+        {
+          "video_id": "-Zgm151NRhs",
+          "url": "https://www.youtube.com/watch?v=-Zgm151NRhs",
+          "title": "The Execution Trap: When Planning Becomes the Problem #motivation #personality #growthmindset",
+          "view_count": 3556,
+          "duration_sec": 616,
+          "license": "youtube",
+          "rank": 203
+        },
+        {
+          "video_id": "_lb2FSrlpt8",
+          "url": "https://www.youtube.com/watch?v=_lb2FSrlpt8",
+          "title": "Kya Aap Shaadi Karne Ke Liye Taiyar Hain? | 7 Signs You're Marriage Ready #relationshipadvice",
+          "view_count": 3533,
+          "duration_sec": 583,
+          "license": "youtube",
+          "rank": 204
+        },
+        {
+          "video_id": "_agTuNcsqfM",
+          "url": "https://www.youtube.com/watch?v=_agTuNcsqfM",
+          "title": "When Passion Meets Hard Work, Success Is Inevitable #motivation #hardwork #success #successmindset",
+          "view_count": 3452,
+          "duration_sec": 542,
+          "license": "youtube",
+          "rank": 205
+        },
+        {
+          "video_id": "XXe7xGPaUco",
+          "url": "https://www.youtube.com/watch?v=XXe7xGPaUco",
+          "title": "Business of Life    When life doesnot reciprocate your way, despite your best efforts, You need this",
+          "view_count": 3419,
+          "duration_sec": 529,
+          "license": "youtube",
+          "rank": 206
+        },
+        {
+          "video_id": "AB9MmKTLLuA",
+          "url": "https://www.youtube.com/watch?v=AB9MmKTLLuA",
+          "title": "Monetize Your Mind: The Ultimate Guide. You need this.#personlity #motivation #interest #money ",
+          "view_count": 3336,
+          "duration_sec": 560,
+          "license": "youtube",
+          "rank": 207
+        },
+        {
+          "video_id": "I1QbTwt_HQU",
+          "url": "https://www.youtube.com/watch?v=I1QbTwt_HQU",
+          "title": "The Father–Son Bond ❤️ | Powerful Tips to Build Trust, Respect & Lifelong Connection",
+          "view_count": 3277,
+          "duration_sec": 476,
+          "license": "youtube",
+          "rank": 208
+        },
+        {
+          "video_id": "akgGS7v2uJA",
+          "url": "https://www.youtube.com/watch?v=akgGS7v2uJA",
+          "title": "Stop Believing Your Thoughts | See The Real Truth  #motivation #changeyourmindsetchangeyourlife",
+          "view_count": 3182,
+          "duration_sec": 249,
+          "license": "youtube",
+          "rank": 209
+        },
+        {
+          "video_id": "akWV_rrA69E",
+          "url": "https://www.youtube.com/watch?v=akWV_rrA69E",
+          "title": "Child Love vs Adult Love ❤️ | Aapka Relationship Kis Type Ka Hai?",
+          "view_count": 3107,
+          "duration_sec": 702,
+          "license": "youtube",
+          "rank": 210
+        },
+        {
+          "video_id": "_TOEvuMjVNQ",
+          "url": "https://www.youtube.com/watch?v=_TOEvuMjVNQ",
+          "title": "Marriage Anxiety: What's Holding You Back? #relationshipadvice #marriageadvice #motivation",
+          "view_count": 2941,
+          "duration_sec": 579,
+          "license": "youtube",
+          "rank": 211
+        },
+        {
+          "video_id": "f352JerC76g",
+          "url": "https://www.youtube.com/watch?v=f352JerC76g",
+          "title": "How to Deal with a Leftover Female? #relationshipadvice #couplegoal #personality",
+          "view_count": 2928,
+          "duration_sec": 714,
+          "license": "youtube",
+          "rank": 212
+        },
+        {
+          "video_id": "WJgzWIPoToE",
+          "url": "https://www.youtube.com/watch?v=WJgzWIPoToE",
+          "title": "क्या आप सही career decision नहीं ले पा रहे? 🤔Confusion छोड़ो — आज ही अपना Aptitude Test कराओ!",
+          "view_count": 2748,
+          "duration_sec": 567,
+          "license": "youtube",
+          "rank": 213
+        },
+        {
+          "video_id": "fmeAtKZPN28",
+          "url": "https://www.youtube.com/watch?v=fmeAtKZPN28",
+          "title": "Don't Let Someone Else Ruin Your Family #motivation #growthmindset #relationshipadvice #relationship",
+          "view_count": 2339,
+          "duration_sec": 247,
+          "license": "youtube",
+          "rank": 214
+        },
+        {
+          "video_id": "0SoCtrdhicY",
+          "url": "https://www.youtube.com/watch?v=0SoCtrdhicY",
+          "title": "Romantic digital arrest : An extra Phone always on Only For Her… #relationship #mentalhealth",
+          "view_count": 2290,
+          "duration_sec": 556,
+          "license": "youtube",
+          "rank": 215
+        },
+        {
+          "video_id": "kZSAHMwBuiQ",
+          "url": "https://www.youtube.com/watch?v=kZSAHMwBuiQ",
+          "title": "Only way to Build Great Women #motivation #relationshipadvice #growthmindset #personality",
+          "view_count": 2180,
+          "duration_sec": 601,
+          "license": "youtube",
+          "rank": 216
+        },
+        {
+          "video_id": "Zmy4NWYIwQk",
+          "url": "https://www.youtube.com/watch?v=Zmy4NWYIwQk",
+          "title": "This parenting mistake can cripple growth of your child #motivation #personality #relationshipadvice",
+          "view_count": 1764,
+          "duration_sec": 488,
+          "license": "youtube",
+          "rank": 217
+        },
+        {
+          "video_id": "EAUWVrtHj1k",
+          "url": "https://www.youtube.com/watch?v=EAUWVrtHj1k",
+          "title": "Exam Leaks Are Ruining Millions of Futures – Here's the Only Real Fix #paperleak #sonamwangchuk",
+          "view_count": 1341,
+          "duration_sec": 594,
+          "license": "youtube",
+          "rank": 218
+        }
+      ]
+    }
+  },
+  "processed_video_ids": [
+    "ZmNo95oUfZE"
+  ],
+  "processed_links": [
+    {
+      "rank": 1,
+      "source_channel": "https://www.youtube.com/@ytRajneeshyt",
+      "video_id": "ZmNo95oUfZE",
+      "url": "https://www.youtube.com/watch?v=ZmNo95oUfZE",
+      "title": "Why Modern Men Get Used & Discarded (And How to Fix It)",
+      "processed_at": "2026-12-16T19:48:09.206262+00:00"
+    }
+  ],
+  "bg_channels": {
+    "https://www.youtube.com/@ImmersiveRealisticGameplay": {
+      "channel_id": "UCzuJPSxhW8CHDETfwWFK2ag",
+      "last_popular_rank": 1,
+      "total_popular_cached": 234,
+      "cached_at": "2026-12-16T19:35:04.496850+00:00",
+      "popular_queue": [
+        {
+          "video_id": "zpmYTxQXRDM",
+          "url": "https://www.youtube.com/watch?v=zpmYTxQXRDM",
+          "title": "BODYCAM: Ultra Realistic Graphics & Combat Showcase in 4K (RTX 5090)",
+          "view_count": 2502506,
+          "duration_sec": 961,
+          "license": "creativeCommon",
+          "rank": 1
+        },
+        {
+          "video_id": "QlJKjW3Nd2M",
+          "url": "https://www.youtube.com/watch?v=QlJKjW3Nd2M",
+          "title": "This Felt Like a Real Ambush...",
+          "view_count": 634113,
+          "duration_sec": 474,
+          "license": "creativeCommon",
+          "rank": 2
+        },
+        {
+          "video_id": "Twgz-SYVEfs",
+          "url": "https://www.youtube.com/watch?v=Twgz-SYVEfs",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #39",
+          "view_count": 297813,
+          "duration_sec": 5523,
+          "license": "creativeCommon",
+          "rank": 3
+        },
+        {
+          "video_id": "EZh9eCiGnEg",
+          "url": "https://www.youtube.com/watch?v=EZh9eCiGnEg",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Immersive Realistic Gameplay - 4K60FPS - #5",
+          "view_count": 207681,
+          "duration_sec": 3493,
+          "license": "creativeCommon",
+          "rank": 4
+        },
+        {
+          "video_id": "AQgkfd6fXr4",
+          "url": "https://www.youtube.com/watch?v=AQgkfd6fXr4",
+          "title": "This Bodycam Zombie Game Is Absolutely Terrifying...",
+          "view_count": 203384,
+          "duration_sec": 2029,
+          "license": "creativeCommon",
+          "rank": 5
+        },
+        {
+          "video_id": "rh66uu3S9gQ",
+          "url": "https://www.youtube.com/watch?v=rh66uu3S9gQ",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Immersive Realistic Gameplay - 4K60FPS - #7",
+          "view_count": 165422,
+          "duration_sec": 3618,
+          "license": "creativeCommon",
+          "rank": 6
+        },
+        {
+          "video_id": "SKaNrJ5YI40",
+          "url": "https://www.youtube.com/watch?v=SKaNrJ5YI40",
+          "title": "Raiding the Chemical Plant in STALKER 2 Is Absolute Chaos...",
+          "view_count": 134425,
+          "duration_sec": 1422,
+          "license": "creativeCommon",
+          "rank": 7
+        },
+        {
+          "video_id": "i-sjyV0Xsvw",
+          "url": "https://www.youtube.com/watch?v=i-sjyV0Xsvw",
+          "title": "STALKER GAMMA in 4K with DLSS on RTX 5090  – Immersive 4K Gameplay",
+          "view_count": 85643,
+          "duration_sec": 4028,
+          "license": "creativeCommon",
+          "rank": 8
+        },
+        {
+          "video_id": "HwoUaNcT37o",
+          "url": "https://www.youtube.com/watch?v=HwoUaNcT37o",
+          "title": "STALKER 2: Duga Looks Absolutely AMAZING - Ultra Realistic Graphics 4K60FPS",
+          "view_count": 81775,
+          "duration_sec": 1495,
+          "license": "creativeCommon",
+          "rank": 9
+        },
+        {
+          "video_id": "i604IRCQIp0",
+          "url": "https://www.youtube.com/watch?v=i604IRCQIp0",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #17",
+          "view_count": 48608,
+          "duration_sec": 3430,
+          "license": "creativeCommon",
+          "rank": 10
+        },
+        {
+          "video_id": "sjbBtY7SRRU",
+          "url": "https://www.youtube.com/watch?v=sjbBtY7SRRU",
+          "title": "Rain and Gunfights Is Peak STALKER 2 Vibes...",
+          "view_count": 47802,
+          "duration_sec": 2025,
+          "license": "creativeCommon",
+          "rank": 11
+        },
+        {
+          "video_id": "q3LdGRXTq78",
+          "url": "https://www.youtube.com/watch?v=q3LdGRXTq78",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #40",
+          "view_count": 45904,
+          "duration_sec": 5368,
+          "license": "creativeCommon",
+          "rank": 12
+        },
+        {
+          "video_id": "to-xvtVOBqs",
+          "url": "https://www.youtube.com/watch?v=to-xvtVOBqs",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Immersive Realistic Gameplay - 4K60FPS - #1",
+          "view_count": 45455,
+          "duration_sec": 3333,
+          "license": "creativeCommon",
+          "rank": 13
+        },
+        {
+          "video_id": "MjVSWzmDsKc",
+          "url": "https://www.youtube.com/watch?v=MjVSWzmDsKc",
+          "title": "STALKER 2 - Exploring in the Exclusion Zone - Immersive Realistic Gameplay - 4K60FPS",
+          "view_count": 41016,
+          "duration_sec": 1837,
+          "license": "creativeCommon",
+          "rank": 14
+        },
+        {
+          "video_id": "G4hFLQ9y-qQ",
+          "url": "https://www.youtube.com/watch?v=G4hFLQ9y-qQ",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS - #10",
+          "view_count": 36542,
+          "duration_sec": 3826,
+          "license": "creativeCommon",
+          "rank": 15
+        },
+        {
+          "video_id": "ksy3KlULQIQ",
+          "url": "https://www.youtube.com/watch?v=ksy3KlULQIQ",
+          "title": "Gunfights In This Game Are Incredibly Immersive...",
+          "view_count": 35095,
+          "duration_sec": 1719,
+          "license": "creativeCommon",
+          "rank": 16
+        },
+        {
+          "video_id": "IY9tkEbEcP4",
+          "url": "https://www.youtube.com/watch?v=IY9tkEbEcP4",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #9",
+          "view_count": 30817,
+          "duration_sec": 3918,
+          "license": "creativeCommon",
+          "rank": 17
+        },
+        {
+          "video_id": "7B6ixwyaIEA",
+          "url": "https://www.youtube.com/watch?v=7B6ixwyaIEA",
+          "title": "S.T.A.L.K.E.R. 2: Exploring the Lab X-18 - Realistic Ultra Graphics Gameplay",
+          "view_count": 29834,
+          "duration_sec": 2990,
+          "license": "creativeCommon",
+          "rank": 18
+        },
+        {
+          "video_id": "shgHSivGeZY",
+          "url": "https://www.youtube.com/watch?v=shgHSivGeZY",
+          "title": "Exploring in the Wild Island Region | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 29551,
+          "duration_sec": 2525,
+          "license": "creativeCommon",
+          "rank": 19
+        },
+        {
+          "video_id": "8-QHxdtC9Y8",
+          "url": "https://www.youtube.com/watch?v=8-QHxdtC9Y8",
+          "title": "These Mods Make STALKER 2 Insanely MORE Hardcore",
+          "view_count": 29354,
+          "duration_sec": 1503,
+          "license": "creativeCommon",
+          "rank": 20
+        },
+        {
+          "video_id": "TSN7dhjbejI",
+          "url": "https://www.youtube.com/watch?v=TSN7dhjbejI",
+          "title": "Metro Exodus Looks AMAZING (RTX 5090) RAY TRACING Realistic Ultra Graphics #5",
+          "view_count": 29227,
+          "duration_sec": 4657,
+          "license": "creativeCommon",
+          "rank": 21
+        },
+        {
+          "video_id": "uabIPj_7eU4",
+          "url": "https://www.youtube.com/watch?v=uabIPj_7eU4",
+          "title": "Solo Exploring the Concrete Forest | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 27982,
+          "duration_sec": 2209,
+          "license": "creativeCommon",
+          "rank": 22
+        },
+        {
+          "video_id": "-B3NiRDooFA",
+          "url": "https://www.youtube.com/watch?v=-B3NiRDooFA",
+          "title": "Snow And Fog Make Gunfights In Burnt Forest Absolutely Brutal...",
+          "view_count": 27931,
+          "duration_sec": 819,
+          "license": "creativeCommon",
+          "rank": 23
+        },
+        {
+          "video_id": "_FCMYzcmRmw",
+          "url": "https://www.youtube.com/watch?v=_FCMYzcmRmw",
+          "title": "STALKER 2 Looks INSANE on RTX 5090 – Master Difficulty Gameplay #36",
+          "view_count": 27122,
+          "duration_sec": 6108,
+          "license": "creativeCommon",
+          "rank": 24
+        },
+        {
+          "video_id": "9-WzO8BRx_Y",
+          "url": "https://www.youtube.com/watch?v=9-WzO8BRx_Y",
+          "title": "Insanely Good Combat in STALKER 2...",
+          "view_count": 26861,
+          "duration_sec": 1077,
+          "license": "creativeCommon",
+          "rank": 25
+        },
+        {
+          "video_id": "R87bkp3yR2w",
+          "url": "https://www.youtube.com/watch?v=R87bkp3yR2w",
+          "title": "STALKER 2 Looks INSANE with DLSS 5 + Bodycam Mod",
+          "view_count": 25897,
+          "duration_sec": 1794,
+          "license": "creativeCommon",
+          "rank": 26
+        },
+        {
+          "video_id": "0C4TN6Hn7A4",
+          "url": "https://www.youtube.com/watch?v=0C4TN6Hn7A4",
+          "title": "METRO EXODUS Looks INSANE with DLSS 5 & Ray Tracing (RTX 5090)",
+          "view_count": 25882,
+          "duration_sec": 2126,
+          "license": "creativeCommon",
+          "rank": 27
+        },
+        {
+          "video_id": "nKfzUm7lVGM",
+          "url": "https://www.youtube.com/watch?v=nKfzUm7lVGM",
+          "title": "Exploring the Port Cranes - Immersive Realistic Gameplay - STALKER 2 [4K 60FPS]",
+          "view_count": 25468,
+          "duration_sec": 1738,
+          "license": "creativeCommon",
+          "rank": 28
+        },
+        {
+          "video_id": "2cyMMbPn5I0",
+          "url": "https://www.youtube.com/watch?v=2cyMMbPn5I0",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Graphics #46",
+          "view_count": 24536,
+          "duration_sec": 4752,
+          "license": "creativeCommon",
+          "rank": 29
+        },
+        {
+          "video_id": "XdfI51m7y3s",
+          "url": "https://www.youtube.com/watch?v=XdfI51m7y3s",
+          "title": "STALKER GAMMA Looks AMAZING (RTX 5090) – Immersive 4K Gameplay #8",
+          "view_count": 24458,
+          "duration_sec": 2825,
+          "license": "creativeCommon",
+          "rank": 30
+        },
+        {
+          "video_id": "tZgARB7vYFM",
+          "url": "https://www.youtube.com/watch?v=tZgARB7vYFM",
+          "title": "BODYCAM: Ultra-Realistic Gameplay in 4K (RTX 5090)",
+          "view_count": 24421,
+          "duration_sec": 1144,
+          "license": "creativeCommon",
+          "rank": 31
+        },
+        {
+          "video_id": "qj2ZdJPI2O4",
+          "url": "https://www.youtube.com/watch?v=qj2ZdJPI2O4",
+          "title": "S.T.A.L.K.E.R. GAMMA - One Day in the Exclusion Zone - RTX 5090 Max Settings Gameplay - 4K60FPS",
+          "view_count": 22399,
+          "duration_sec": 3663,
+          "license": "creativeCommon",
+          "rank": 32
+        },
+        {
+          "video_id": "EuXWo5qAYHA",
+          "url": "https://www.youtube.com/watch?v=EuXWo5qAYHA",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Immersive Realistic Gameplay - 4K60FPS - #6",
+          "view_count": 21130,
+          "duration_sec": 3418,
+          "license": "creativeCommon",
+          "rank": 33
+        },
+        {
+          "video_id": "OOoCOv8pkIs",
+          "url": "https://www.youtube.com/watch?v=OOoCOv8pkIs",
+          "title": "STALKER 2 Gunfights in Pripyat Feel Insanely Good...",
+          "view_count": 21094,
+          "duration_sec": 1369,
+          "license": "creativeCommon",
+          "rank": 34
+        },
+        {
+          "video_id": "sukAVGZcd_s",
+          "url": "https://www.youtube.com/watch?v=sukAVGZcd_s",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Graphics #56",
+          "view_count": 21010,
+          "duration_sec": 2908,
+          "license": "creativeCommon",
+          "rank": 35
+        },
+        {
+          "video_id": "FqRVrFWkjEc",
+          "url": "https://www.youtube.com/watch?v=FqRVrFWkjEc",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #34",
+          "view_count": 20844,
+          "duration_sec": 3968,
+          "license": "creativeCommon",
+          "rank": 36
+        },
+        {
+          "video_id": "iA7_0IYmAMk",
+          "url": "https://www.youtube.com/watch?v=iA7_0IYmAMk",
+          "title": "First Snow Gunfights in STALKER 2",
+          "view_count": 20745,
+          "duration_sec": 1523,
+          "license": "creativeCommon",
+          "rank": 37
+        },
+        {
+          "video_id": "hEgf16olsSg",
+          "url": "https://www.youtube.com/watch?v=hEgf16olsSg",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS - #8",
+          "view_count": 20184,
+          "duration_sec": 3626,
+          "license": "creativeCommon",
+          "rank": 38
+        },
+        {
+          "video_id": "lW6iL1gU-U4",
+          "url": "https://www.youtube.com/watch?v=lW6iL1gU-U4",
+          "title": "STALKER 2: Exploring the Abandoned Bread Factory - Ultra Realistic Graphics 4K60FPS",
+          "view_count": 19448,
+          "duration_sec": 1310,
+          "license": "creativeCommon",
+          "rank": 39
+        },
+        {
+          "video_id": "PLekG3RHtyY",
+          "url": "https://www.youtube.com/watch?v=PLekG3RHtyY",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS #17",
+          "view_count": 19109,
+          "duration_sec": 4252,
+          "license": "creativeCommon",
+          "rank": 40
+        },
+        {
+          "video_id": "pl1S7-Vm6KY",
+          "url": "https://www.youtube.com/watch?v=pl1S7-Vm6KY",
+          "title": "The Swamps of S.T.A.L.K.E.R. 2 Are TERRIFYING...",
+          "view_count": 19055,
+          "duration_sec": 8245,
+          "license": "creativeCommon",
+          "rank": 41
+        },
+        {
+          "video_id": "t5fWHbCcfgw",
+          "url": "https://www.youtube.com/watch?v=t5fWHbCcfgw",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Immersive Realistic Gameplay - 4K60FPS - #4",
+          "view_count": 18809,
+          "duration_sec": 3600,
+          "license": "creativeCommon",
+          "rank": 42
+        },
+        {
+          "video_id": "Kkq1Fvaan6A",
+          "url": "https://www.youtube.com/watch?v=Kkq1Fvaan6A",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics - 4K60FPS #23",
+          "view_count": 18805,
+          "duration_sec": 5738,
+          "license": "creativeCommon",
+          "rank": 43
+        },
+        {
+          "video_id": "gUP8srJnD7k",
+          "url": "https://www.youtube.com/watch?v=gUP8srJnD7k",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS #14",
+          "view_count": 18700,
+          "duration_sec": 3967,
+          "license": "creativeCommon",
+          "rank": 44
+        },
+        {
+          "video_id": "oZunqIZGYHM",
+          "url": "https://www.youtube.com/watch?v=oZunqIZGYHM",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Graphics #57",
+          "view_count": 18696,
+          "duration_sec": 3483,
+          "license": "creativeCommon",
+          "rank": 45
+        },
+        {
+          "video_id": "2BsSSxqbrdo",
+          "url": "https://www.youtube.com/watch?v=2BsSSxqbrdo",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #43",
+          "view_count": 18474,
+          "duration_sec": 4645,
+          "license": "creativeCommon",
+          "rank": 46
+        },
+        {
+          "video_id": "rj1iv178O0c",
+          "url": "https://www.youtube.com/watch?v=rj1iv178O0c",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #27",
+          "view_count": 18128,
+          "duration_sec": 3048,
+          "license": "creativeCommon",
+          "rank": 47
+        },
+        {
+          "video_id": "yaPCXrxXvLo",
+          "url": "https://www.youtube.com/watch?v=yaPCXrxXvLo",
+          "title": "Foggy Gunfights Are Unbelievably Atmospheric in STALKER 2",
+          "view_count": 17670,
+          "duration_sec": 1790,
+          "license": "creativeCommon",
+          "rank": 48
+        },
+        {
+          "video_id": "kGHvtTM1liU",
+          "url": "https://www.youtube.com/watch?v=kGHvtTM1liU",
+          "title": "This Is What Getting Ambushed Looks Like in STALKER 2",
+          "view_count": 17542,
+          "duration_sec": 536,
+          "license": "creativeCommon",
+          "rank": 49
+        },
+        {
+          "video_id": "mzbsjohlXDQ",
+          "url": "https://www.youtube.com/watch?v=mzbsjohlXDQ",
+          "title": "Solo Exploring the Hydrodynamics Lab - Immersive Realistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 17521,
+          "duration_sec": 3693,
+          "license": "creativeCommon",
+          "rank": 50
+        },
+        {
+          "video_id": "RHmUA081Wb8",
+          "url": "https://www.youtube.com/watch?v=RHmUA081Wb8",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #41",
+          "view_count": 17456,
+          "duration_sec": 2837,
+          "license": "creativeCommon",
+          "rank": 51
+        },
+        {
+          "video_id": "t4VVw08PuQQ",
+          "url": "https://www.youtube.com/watch?v=t4VVw08PuQQ",
+          "title": "Exploring the Icarus Base - Immersive Realistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 17430,
+          "duration_sec": 2592,
+          "license": "creativeCommon",
+          "rank": 52
+        },
+        {
+          "video_id": "Y1Hn3AbK6Lw",
+          "url": "https://www.youtube.com/watch?v=Y1Hn3AbK6Lw",
+          "title": "Solo Exploring in the Cordon Region | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 17381,
+          "duration_sec": 2330,
+          "license": "creativeCommon",
+          "rank": 53
+        },
+        {
+          "video_id": "Di1227A85RE",
+          "url": "https://www.youtube.com/watch?v=Di1227A85RE",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS #16",
+          "view_count": 17129,
+          "duration_sec": 3634,
+          "license": "creativeCommon",
+          "rank": 54
+        },
+        {
+          "video_id": "dgfa7FImMpM",
+          "url": "https://www.youtube.com/watch?v=dgfa7FImMpM",
+          "title": "A Minor Incident - Immersive Realistic Ultra Graphics Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 16977,
+          "duration_sec": 1993,
+          "license": "creativeCommon",
+          "rank": 55
+        },
+        {
+          "video_id": "QMREKquPwE0",
+          "url": "https://www.youtube.com/watch?v=QMREKquPwE0",
+          "title": "This Abandoned School in STALKER 2 Almost Killed Me...",
+          "view_count": 16645,
+          "duration_sec": 2007,
+          "license": "creativeCommon",
+          "rank": 56
+        },
+        {
+          "video_id": "K3XJ_XIFuBc",
+          "url": "https://www.youtube.com/watch?v=K3XJ_XIFuBc",
+          "title": "STALKER 2’s Gunfights Can Get Really Intense in Foggy Pripyat",
+          "view_count": 16334,
+          "duration_sec": 1424,
+          "license": "creativeCommon",
+          "rank": 57
+        },
+        {
+          "video_id": "xtTC16JN48A",
+          "url": "https://www.youtube.com/watch?v=xtTC16JN48A",
+          "title": "METRO 2033 REDUX Gameplay Walkthrough FULL GAME - No Commentary [4K60FPS]",
+          "view_count": 15617,
+          "duration_sec": 21898,
+          "license": "creativeCommon",
+          "rank": 58
+        },
+        {
+          "video_id": "JyKphLsZ2xY",
+          "url": "https://www.youtube.com/watch?v=JyKphLsZ2xY",
+          "title": "Exploring the Tunnel Under Lake - Immersive Photorealistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 15485,
+          "duration_sec": 1161,
+          "license": "creativeCommon",
+          "rank": 59
+        },
+        {
+          "video_id": "9um6N4V5oyQ",
+          "url": "https://www.youtube.com/watch?v=9um6N4V5oyQ",
+          "title": "Exploring the Old Mine - Immersive Ultra Graphics Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 15291,
+          "duration_sec": 1790,
+          "license": "creativeCommon",
+          "rank": 60
+        },
+        {
+          "video_id": "a8wWBS5G6FM",
+          "url": "https://www.youtube.com/watch?v=a8wWBS5G6FM",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #35",
+          "view_count": 15220,
+          "duration_sec": 3758,
+          "license": "creativeCommon",
+          "rank": 61
+        },
+        {
+          "video_id": "I0I5PbHqWE4",
+          "url": "https://www.youtube.com/watch?v=I0I5PbHqWE4",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #18",
+          "view_count": 15131,
+          "duration_sec": 4163,
+          "license": "creativeCommon",
+          "rank": 62
+        },
+        {
+          "video_id": "yObPVfdAG_o",
+          "url": "https://www.youtube.com/watch?v=yObPVfdAG_o",
+          "title": "MODERN WARFARE 4 Looks INSANE with 2X DLSS 5 on RTX 5090",
+          "view_count": 15058,
+          "duration_sec": 778,
+          "license": "creativeCommon",
+          "rank": 63
+        },
+        {
+          "video_id": "yxBh1w2bPYU",
+          "url": "https://www.youtube.com/watch?v=yxBh1w2bPYU",
+          "title": "S.T.A.L.K.E.R. 2’s Pripyat Is Beautiful... and Dangerous",
+          "view_count": 15053,
+          "duration_sec": 2648,
+          "license": "creativeCommon",
+          "rank": 64
+        },
+        {
+          "video_id": "-om4j7wkzd8",
+          "url": "https://www.youtube.com/watch?v=-om4j7wkzd8",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay",
+          "view_count": 15018,
+          "duration_sec": 3600,
+          "license": "creativeCommon",
+          "rank": 65
+        },
+        {
+          "video_id": "2e8fP9I8nIk",
+          "url": "https://www.youtube.com/watch?v=2e8fP9I8nIk",
+          "title": "Exploring in the Chemical Plant Region - Immersive Realistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 14921,
+          "duration_sec": 2541,
+          "license": "creativeCommon",
+          "rank": 66
+        },
+        {
+          "video_id": "53wK3srAiPk",
+          "url": "https://www.youtube.com/watch?v=53wK3srAiPk",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #7",
+          "view_count": 14765,
+          "duration_sec": 2504,
+          "license": "creativeCommon",
+          "rank": 67
+        },
+        {
+          "video_id": "KQs0jBxPcho",
+          "url": "https://www.youtube.com/watch?v=KQs0jBxPcho",
+          "title": "STALKER GAMMA with DLSS on RTX 5090 – Immersive 4K Gameplay #1",
+          "view_count": 14545,
+          "duration_sec": 3600,
+          "license": "creativeCommon",
+          "rank": 68
+        },
+        {
+          "video_id": "5lacayy0yYI",
+          "url": "https://www.youtube.com/watch?v=5lacayy0yYI",
+          "title": "S.T.A.L.K.E.R. 2 Photorealistic Graphics Mod & Gas Mask Gameplay - RTX 5090 4K MAX Settings",
+          "view_count": 14511,
+          "duration_sec": 1155,
+          "license": "creativeCommon",
+          "rank": 69
+        },
+        {
+          "video_id": "NChUl8zT05Q",
+          "url": "https://www.youtube.com/watch?v=NChUl8zT05Q",
+          "title": "STALKER GAMMA in 4K with DLSS on RTX 5090  – Immersive 4K Gameplay #11",
+          "view_count": 14501,
+          "duration_sec": 4812,
+          "license": "creativeCommon",
+          "rank": 70
+        },
+        {
+          "video_id": "TwvykmUMHXw",
+          "url": "https://www.youtube.com/watch?v=TwvykmUMHXw",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Graphics #53",
+          "view_count": 14356,
+          "duration_sec": 3810,
+          "license": "creativeCommon",
+          "rank": 71
+        },
+        {
+          "video_id": "ovPtd2e8tgw",
+          "url": "https://www.youtube.com/watch?v=ovPtd2e8tgw",
+          "title": "STALKER 2: Exploring the Abandoned Market - Ultra Realistic Graphics 4K60FPS",
+          "view_count": 14261,
+          "duration_sec": 1642,
+          "license": "creativeCommon",
+          "rank": 72
+        },
+        {
+          "video_id": "X10_V2XOQD0",
+          "url": "https://www.youtube.com/watch?v=X10_V2XOQD0",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #45",
+          "view_count": 14205,
+          "duration_sec": 5014,
+          "license": "creativeCommon",
+          "rank": 73
+        },
+        {
+          "video_id": "cLrLaS35_Ao",
+          "url": "https://www.youtube.com/watch?v=cLrLaS35_Ao",
+          "title": "Gunfights in Pripyat Never Disappoint...",
+          "view_count": 13683,
+          "duration_sec": 921,
+          "license": "creativeCommon",
+          "rank": 74
+        },
+        {
+          "video_id": "Mw1KTYSbSeg",
+          "url": "https://www.youtube.com/watch?v=Mw1KTYSbSeg",
+          "title": "BODYCAM: Hyper-Realistic Combat That Looks Real in 4K",
+          "view_count": 13562,
+          "duration_sec": 740,
+          "license": "creativeCommon",
+          "rank": 75
+        },
+        {
+          "video_id": "FRxa-38Z35E",
+          "url": "https://www.youtube.com/watch?v=FRxa-38Z35E",
+          "title": "STALKER 2: Exploring the Ghost City of Pripyat - Ultra Realistic 4K Gameplay",
+          "view_count": 13374,
+          "duration_sec": 1964,
+          "license": "creativeCommon",
+          "rank": 76
+        },
+        {
+          "video_id": "6NpbNiQdtyU",
+          "url": "https://www.youtube.com/watch?v=6NpbNiQdtyU",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Immersive Realistic Gameplay - 4K60FPS - #2",
+          "view_count": 13315,
+          "duration_sec": 3600,
+          "license": "creativeCommon",
+          "rank": 77
+        },
+        {
+          "video_id": "kxr0y4ZLBYU",
+          "url": "https://www.youtube.com/watch?v=kxr0y4ZLBYU",
+          "title": "Solo Exploring the Chornobyl Exclusion Zone - Boiler House",
+          "view_count": 13161,
+          "duration_sec": 1269,
+          "license": "creativeCommon",
+          "rank": 78
+        },
+        {
+          "video_id": "YanSQ2DrGds",
+          "url": "https://www.youtube.com/watch?v=YanSQ2DrGds",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #42",
+          "view_count": 13128,
+          "duration_sec": 3483,
+          "license": "creativeCommon",
+          "rank": 79
+        },
+        {
+          "video_id": "thbMYmoO7gc",
+          "url": "https://www.youtube.com/watch?v=thbMYmoO7gc",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS #15",
+          "view_count": 13078,
+          "duration_sec": 3699,
+          "license": "creativeCommon",
+          "rank": 80
+        },
+        {
+          "video_id": "gTfY2sycnMo",
+          "url": "https://www.youtube.com/watch?v=gTfY2sycnMo",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #19",
+          "view_count": 13052,
+          "duration_sec": 4228,
+          "license": "creativeCommon",
+          "rank": 81
+        },
+        {
+          "video_id": "oblsXaPio3A",
+          "url": "https://www.youtube.com/watch?v=oblsXaPio3A",
+          "title": "Exploring The Plant - Immersive Realistic Gameplay - STALKER 2 [4K 60FPS]",
+          "view_count": 12932,
+          "duration_sec": 3745,
+          "license": "creativeCommon",
+          "rank": 82
+        },
+        {
+          "video_id": "ArM2Dm20lCs",
+          "url": "https://www.youtube.com/watch?v=ArM2Dm20lCs",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Immersive Realistic Gameplay - 4K60FPS - #3",
+          "view_count": 12501,
+          "duration_sec": 3660,
+          "license": "creativeCommon",
+          "rank": 83
+        },
+        {
+          "video_id": "CzFr_mdjznM",
+          "url": "https://www.youtube.com/watch?v=CzFr_mdjznM",
+          "title": "S.T.A.L.K.E.R. 2 Gameplay with DLSS 5 (RTX 5090) - Cost of Hope DLC #5",
+          "view_count": 12418,
+          "duration_sec": 5227,
+          "license": "creativeCommon",
+          "rank": 84
+        },
+        {
+          "video_id": "Gbx0fIBi0Lo",
+          "url": "https://www.youtube.com/watch?v=Gbx0fIBi0Lo",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #22",
+          "view_count": 12341,
+          "duration_sec": 2982,
+          "license": "creativeCommon",
+          "rank": 85
+        },
+        {
+          "video_id": "9296e92wNDw",
+          "url": "https://www.youtube.com/watch?v=9296e92wNDw",
+          "title": "STALKER 2 Nightvision Looks AMAZING...",
+          "view_count": 12304,
+          "duration_sec": 901,
+          "license": "creativeCommon",
+          "rank": 86
+        },
+        {
+          "video_id": "mfs2DGhhcFg",
+          "url": "https://www.youtube.com/watch?v=mfs2DGhhcFg",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #37",
+          "view_count": 12218,
+          "duration_sec": 5701,
+          "license": "creativeCommon",
+          "rank": 87
+        },
+        {
+          "video_id": "EyecC_CsOoA",
+          "url": "https://www.youtube.com/watch?v=EyecC_CsOoA",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Graphics #47",
+          "view_count": 12138,
+          "duration_sec": 4165,
+          "license": "creativeCommon",
+          "rank": 88
+        },
+        {
+          "video_id": "VvVsZS0vaJ4",
+          "url": "https://www.youtube.com/watch?v=VvVsZS0vaJ4",
+          "title": "Metro Exodus Looks AMAZING (RTX 5090) RAY TRACING Realistic Ultra Graphics #6",
+          "view_count": 12129,
+          "duration_sec": 7912,
+          "license": "creativeCommon",
+          "rank": 89
+        },
+        {
+          "video_id": "H8Wn6GyE7P0",
+          "url": "https://www.youtube.com/watch?v=H8Wn6GyE7P0",
+          "title": "STALKER GAMMA in 4K with DLSS on RTX 5090 – Immersive 4K Gameplay #2",
+          "view_count": 11994,
+          "duration_sec": 2775,
+          "license": "creativeCommon",
+          "rank": 90
+        },
+        {
+          "video_id": "v3j1L5VtLGo",
+          "url": "https://www.youtube.com/watch?v=v3j1L5VtLGo",
+          "title": "BODYCAM: Hyper Realistic Combat Showcase in 4K (RTX 5090)",
+          "view_count": 11831,
+          "duration_sec": 952,
+          "license": "creativeCommon",
+          "rank": 91
+        },
+        {
+          "video_id": "YmxCc4oClZ0",
+          "url": "https://www.youtube.com/watch?v=YmxCc4oClZ0",
+          "title": "Intense Gunfights in Yantar Production Complex - Immersive Realistic Gameplay - S.T.A.L.K.E.R. 2",
+          "view_count": 11815,
+          "duration_sec": 1394,
+          "license": "creativeCommon",
+          "rank": 92
+        },
+        {
+          "video_id": "S3ToNHL2y2c",
+          "url": "https://www.youtube.com/watch?v=S3ToNHL2y2c",
+          "title": "Just Like The Good Old Days - Immersive Realistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 11806,
+          "duration_sec": 1814,
+          "license": "creativeCommon",
+          "rank": 93
+        },
+        {
+          "video_id": "3whDc0ZvseU",
+          "url": "https://www.youtube.com/watch?v=3whDc0ZvseU",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics",
+          "view_count": 11740,
+          "duration_sec": 6007,
+          "license": "creativeCommon",
+          "rank": 94
+        },
+        {
+          "video_id": "wisG8-BRJgk",
+          "url": "https://www.youtube.com/watch?v=wisG8-BRJgk",
+          "title": "Solo Exploring the Waste Processing Station | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 11726,
+          "duration_sec": 3498,
+          "license": "creativeCommon",
+          "rank": 95
+        },
+        {
+          "video_id": "FkZQWvts4Yg",
+          "url": "https://www.youtube.com/watch?v=FkZQWvts4Yg",
+          "title": "This Is How Good STALKER 2 Can Actually Look...",
+          "view_count": 11696,
+          "duration_sec": 1643,
+          "license": "creativeCommon",
+          "rank": 96
+        },
+        {
+          "video_id": "yvfneOSMyyM",
+          "url": "https://www.youtube.com/watch?v=yvfneOSMyyM",
+          "title": "Limansk Looks AMAZING in STALKER 2 (RTX 5090) - Cost of Hope DLC Gameplay #6",
+          "view_count": 11521,
+          "duration_sec": 3352,
+          "license": "creativeCommon",
+          "rank": 97
+        },
+        {
+          "video_id": "U2-7vNMg1_A",
+          "url": "https://www.youtube.com/watch?v=U2-7vNMg1_A",
+          "title": "STALKER 2 - Exploring in the Exclusion Zone - Immersive Ultra Realistic - 4K60FPS",
+          "view_count": 11415,
+          "duration_sec": 1319,
+          "license": "creativeCommon",
+          "rank": 98
+        },
+        {
+          "video_id": "0OdGXnmKvN0",
+          "url": "https://www.youtube.com/watch?v=0OdGXnmKvN0",
+          "title": "Exploring the POL Depot - Realistic Ultra Graphics - STALKER 2",
+          "view_count": 11374,
+          "duration_sec": 1720,
+          "license": "creativeCommon",
+          "rank": 99
+        },
+        {
+          "video_id": "X6ebBe5bzcs",
+          "url": "https://www.youtube.com/watch?v=X6ebBe5bzcs",
+          "title": "Gunfights in Pripyat Never Disappoint",
+          "view_count": 11324,
+          "duration_sec": 448,
+          "license": "creativeCommon",
+          "rank": 100
+        },
+        {
+          "video_id": "NK75xT44AGw",
+          "url": "https://www.youtube.com/watch?v=NK75xT44AGw",
+          "title": "STALKER GAMMA Looks AMAZING (RTX 5090) – Immersive 4K Gameplay #6",
+          "view_count": 11013,
+          "duration_sec": 4705,
+          "license": "creativeCommon",
+          "rank": 101
+        },
+        {
+          "video_id": "2aKy7Emz3gE",
+          "url": "https://www.youtube.com/watch?v=2aKy7Emz3gE",
+          "title": "S.T.A.L.K.E.R. 2: Cost of Hope DLC Gameplay (RTX 5090) Realistic Ultra Graphics #8",
+          "view_count": 11000,
+          "duration_sec": 3405,
+          "license": "creativeCommon",
+          "rank": 102
+        },
+        {
+          "video_id": "9F9OyRvEgLs",
+          "url": "https://www.youtube.com/watch?v=9F9OyRvEgLs",
+          "title": "S.T.A.L.K.E.R. 2 Next-Gen Realism (RTX 5090) – Intense Combat Showcase – 4K60FPS",
+          "view_count": 10864,
+          "duration_sec": 2522,
+          "license": "creativeCommon",
+          "rank": 103
+        },
+        {
+          "video_id": "mO6QEJwy0Ig",
+          "url": "https://www.youtube.com/watch?v=mO6QEJwy0Ig",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics #44",
+          "view_count": 10717,
+          "duration_sec": 5174,
+          "license": "creativeCommon",
+          "rank": 104
+        },
+        {
+          "video_id": "8H-DaFvUb1A",
+          "url": "https://www.youtube.com/watch?v=8H-DaFvUb1A",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics - 4K60FPS #26",
+          "view_count": 10670,
+          "duration_sec": 5293,
+          "license": "creativeCommon",
+          "rank": 105
+        },
+        {
+          "video_id": "fVEZM3KcsA4",
+          "url": "https://www.youtube.com/watch?v=fVEZM3KcsA4",
+          "title": "Solo Exploring the Boat House | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 10574,
+          "duration_sec": 1005,
+          "license": "creativeCommon",
+          "rank": 106
+        },
+        {
+          "video_id": "t_LhUfg4VL0",
+          "url": "https://www.youtube.com/watch?v=t_LhUfg4VL0",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS #18",
+          "view_count": 10510,
+          "duration_sec": 4271,
+          "license": "creativeCommon",
+          "rank": 107
+        },
+        {
+          "video_id": "wFGECO94xlA",
+          "url": "https://www.youtube.com/watch?v=wFGECO94xlA",
+          "title": "Solo Exploring the Military Checkpoint | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 10497,
+          "duration_sec": 1266,
+          "license": "creativeCommon",
+          "rank": 108
+        },
+        {
+          "video_id": "qElAZTzGF0M",
+          "url": "https://www.youtube.com/watch?v=qElAZTzGF0M",
+          "title": "Solo Exploring the Central Checkpoint | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 10318,
+          "duration_sec": 2029,
+          "license": "creativeCommon",
+          "rank": 109
+        },
+        {
+          "video_id": "gT3nU57if8E",
+          "url": "https://www.youtube.com/watch?v=gT3nU57if8E",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Graphics #51",
+          "view_count": 10249,
+          "duration_sec": 4673,
+          "license": "creativeCommon",
+          "rank": 110
+        },
+        {
+          "video_id": "TcmtcchIyYQ",
+          "url": "https://www.youtube.com/watch?v=TcmtcchIyYQ",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Graphics #50",
+          "view_count": 10245,
+          "duration_sec": 4290,
+          "license": "creativeCommon",
+          "rank": 111
+        },
+        {
+          "video_id": "RBeEU7xczIU",
+          "url": "https://www.youtube.com/watch?v=RBeEU7xczIU",
+          "title": "STALKER 2 Looks Better Than Ever…",
+          "view_count": 10191,
+          "duration_sec": 764,
+          "license": "creativeCommon",
+          "rank": 112
+        },
+        {
+          "video_id": "34hNQqUJwn8",
+          "url": "https://www.youtube.com/watch?v=34hNQqUJwn8",
+          "title": "Solo Exploring the Hangar in Cement Factory | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 10180,
+          "duration_sec": 709,
+          "license": "creativeCommon",
+          "rank": 113
+        },
+        {
+          "video_id": "M0h99oZYTgk",
+          "url": "https://www.youtube.com/watch?v=M0h99oZYTgk",
+          "title": "STALKER 2 Gameplay Walkthrough FULL GAME [4K PC ULTRA] - No Commentary - Part 1/2",
+          "view_count": 10140,
+          "duration_sec": 25218,
+          "license": "creativeCommon",
+          "rank": 114
+        },
+        {
+          "video_id": "qN954WjYaTc",
+          "url": "https://www.youtube.com/watch?v=qN954WjYaTc",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS #13",
+          "view_count": 10126,
+          "duration_sec": 4389,
+          "license": "creativeCommon",
+          "rank": 115
+        },
+        {
+          "video_id": "_l_VfhMgpCA",
+          "url": "https://www.youtube.com/watch?v=_l_VfhMgpCA",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics - 4K60FPS #24",
+          "view_count": 10016,
+          "duration_sec": 4712,
+          "license": "creativeCommon",
+          "rank": 116
+        },
+        {
+          "video_id": "IF9O4vTPkus",
+          "url": "https://www.youtube.com/watch?v=IF9O4vTPkus",
+          "title": "Exploring the Horodyshche Hamlet - Immersive Realistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 9952,
+          "duration_sec": 1607,
+          "license": "creativeCommon",
+          "rank": 117
+        },
+        {
+          "video_id": "2VGBgaU4CJU",
+          "url": "https://www.youtube.com/watch?v=2VGBgaU4CJU",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS #19",
+          "view_count": 9887,
+          "duration_sec": 4281,
+          "license": "creativeCommon",
+          "rank": 118
+        },
+        {
+          "video_id": "x121ueJbM7w",
+          "url": "https://www.youtube.com/watch?v=x121ueJbM7w",
+          "title": "STALKER GAMMA Looks Insanely Good (RTX 5090) - Ultra Modded 4K Gameplay #2",
+          "view_count": 9703,
+          "duration_sec": 1338,
+          "license": "creativeCommon",
+          "rank": 119
+        },
+        {
+          "video_id": "W3Cc5rbOMF8",
+          "url": "https://www.youtube.com/watch?v=W3Cc5rbOMF8",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics - 4K60FPS #30",
+          "view_count": 9699,
+          "duration_sec": 3627,
+          "license": "creativeCommon",
+          "rank": 120
+        },
+        {
+          "video_id": "EZbe9V2VfDI",
+          "url": "https://www.youtube.com/watch?v=EZbe9V2VfDI",
+          "title": "Exploring the Promin CMD Factory — Immersive 4K Gameplay",
+          "view_count": 9687,
+          "duration_sec": 1871,
+          "license": "creativeCommon",
+          "rank": 121
+        },
+        {
+          "video_id": "PdALcbfJvDE",
+          "url": "https://www.youtube.com/watch?v=PdALcbfJvDE",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #11",
+          "view_count": 9634,
+          "duration_sec": 4998,
+          "license": "creativeCommon",
+          "rank": 122
+        },
+        {
+          "video_id": "wQTx2D4IUdM",
+          "url": "https://www.youtube.com/watch?v=wQTx2D4IUdM",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #16",
+          "view_count": 9489,
+          "duration_sec": 2795,
+          "license": "creativeCommon",
+          "rank": 123
+        },
+        {
+          "video_id": "IQY7CRh4nFY",
+          "url": "https://www.youtube.com/watch?v=IQY7CRh4nFY",
+          "title": "S.T.A.L.K.E.R. 2: Cost of Hope Gameplay (RTX 5090) Realistic Ultra Graphics #13",
+          "view_count": 9486,
+          "duration_sec": 2795,
+          "license": "creativeCommon",
+          "rank": 124
+        },
+        {
+          "video_id": "_EIhG-xuQ7k",
+          "url": "https://www.youtube.com/watch?v=_EIhG-xuQ7k",
+          "title": "Solo Exploring in the Cordon Region | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 9414,
+          "duration_sec": 1203,
+          "license": "creativeCommon",
+          "rank": 125
+        },
+        {
+          "video_id": "Cgwki0e9Gu0",
+          "url": "https://www.youtube.com/watch?v=Cgwki0e9Gu0",
+          "title": "S.T.A.L.K.E.R. 2: Cost of Hope Gameplay (RTX 5090) Realistic Ultra Graphics #10",
+          "view_count": 9255,
+          "duration_sec": 3641,
+          "license": "creativeCommon",
+          "rank": 126
+        },
+        {
+          "video_id": "5cg5ePL5MM8",
+          "url": "https://www.youtube.com/watch?v=5cg5ePL5MM8",
+          "title": "STALKER 2 Photorealistic Gunfights in Pripyat",
+          "view_count": 9245,
+          "duration_sec": 794,
+          "license": "creativeCommon",
+          "rank": 127
+        },
+        {
+          "video_id": "F9HxUuqJod0",
+          "url": "https://www.youtube.com/watch?v=F9HxUuqJod0",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #25",
+          "view_count": 9200,
+          "duration_sec": 4607,
+          "license": "creativeCommon",
+          "rank": 128
+        },
+        {
+          "video_id": "2UEotPi0jEw",
+          "url": "https://www.youtube.com/watch?v=2UEotPi0jEw",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS #12",
+          "view_count": 9178,
+          "duration_sec": 3377,
+          "license": "creativeCommon",
+          "rank": 129
+        },
+        {
+          "video_id": "kY8r5m5hG-Q",
+          "url": "https://www.youtube.com/watch?v=kY8r5m5hG-Q",
+          "title": "S.T.A.L.K.E.R. 2 Immersive Atmospheric Zone Exploration (RTX 5090) - Chystohalivka Village - 4K60FPS",
+          "view_count": 9104,
+          "duration_sec": 2489,
+          "license": "creativeCommon",
+          "rank": 130
+        },
+        {
+          "video_id": "SdFbTaU_hhE",
+          "url": "https://www.youtube.com/watch?v=SdFbTaU_hhE",
+          "title": "S.T.A.L.K.E.R. 2 Goes Hyper-Realistic: 4K RTX 5090 Photorealistic Graphics Mod",
+          "view_count": 9046,
+          "duration_sec": 345,
+          "license": "creativeCommon",
+          "rank": 131
+        },
+        {
+          "video_id": "zjSCdssv584",
+          "url": "https://www.youtube.com/watch?v=zjSCdssv584",
+          "title": "S.T.A.L.K.E.R. 2 Cost of Hope DLC Gameplay (RTX 5090) Realistic Ultra Graphics #2",
+          "view_count": 8885,
+          "duration_sec": 4740,
+          "license": "creativeCommon",
+          "rank": 132
+        },
+        {
+          "video_id": "kuVpY8Pg8Ps",
+          "url": "https://www.youtube.com/watch?v=kuVpY8Pg8Ps",
+          "title": "S.T.A.L.K.E.R. 2: Cost of Hope DLC Gameplay (RTX 5090) Realistic Ultra Graphics #9",
+          "view_count": 8838,
+          "duration_sec": 4607,
+          "license": "creativeCommon",
+          "rank": 133
+        },
+        {
+          "video_id": "lEHaUHZrfko",
+          "url": "https://www.youtube.com/watch?v=lEHaUHZrfko",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics - 4K60FPS #25",
+          "view_count": 8723,
+          "duration_sec": 5121,
+          "license": "creativeCommon",
+          "rank": 134
+        },
+        {
+          "video_id": "3OnCYvcsNY8",
+          "url": "https://www.youtube.com/watch?v=3OnCYvcsNY8",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic ULTRA Graphics - 4K60FPS #31",
+          "view_count": 8617,
+          "duration_sec": 4261,
+          "license": "creativeCommon",
+          "rank": 135
+        },
+        {
+          "video_id": "9dF1tBFDp0Q",
+          "url": "https://www.youtube.com/watch?v=9dF1tBFDp0Q",
+          "title": "Stealth Mission: Clearing a Guarded Factory in the Exclusion Zone - STALKER 2 Gameplay - 4K60FPS",
+          "view_count": 8527,
+          "duration_sec": 1860,
+          "license": "creativeCommon",
+          "rank": 136
+        },
+        {
+          "video_id": "u5y6gxkKO_E",
+          "url": "https://www.youtube.com/watch?v=u5y6gxkKO_E",
+          "title": "Night Vision Makes STALKER 2 Unbelievably More IMMERSIVE...",
+          "view_count": 8509,
+          "duration_sec": 1621,
+          "license": "creativeCommon",
+          "rank": 137
+        },
+        {
+          "video_id": "GNKJyHUh0yA",
+          "url": "https://www.youtube.com/watch?v=GNKJyHUh0yA",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics - 4K60FPS #27",
+          "view_count": 8431,
+          "duration_sec": 4801,
+          "license": "creativeCommon",
+          "rank": 138
+        },
+        {
+          "video_id": "WXPk3hfz1eM",
+          "url": "https://www.youtube.com/watch?v=WXPk3hfz1eM",
+          "title": "STALKER GAMMA in 4K with DLSS on RTX 5090  – Immersive 4K Gameplay #10",
+          "view_count": 8356,
+          "duration_sec": 2806,
+          "license": "creativeCommon",
+          "rank": 139
+        },
+        {
+          "video_id": "rf094Wq7uA4",
+          "url": "https://www.youtube.com/watch?v=rf094Wq7uA4",
+          "title": "STALKER 2 - Pistol Only Challenge - Agroprom Labs (Veteran, No HUD)",
+          "view_count": 8356,
+          "duration_sec": 1652,
+          "license": "creativeCommon",
+          "rank": 140
+        },
+        {
+          "video_id": "wBWU7QlM9aU",
+          "url": "https://www.youtube.com/watch?v=wBWU7QlM9aU",
+          "title": "S.T.A.L.K.E.R. 2 Cost of Hope DLC Gameplay (RTX 5090) Realistic Ultra Graphics #3",
+          "view_count": 8351,
+          "duration_sec": 3888,
+          "license": "creativeCommon",
+          "rank": 141
+        },
+        {
+          "video_id": "2aLkRFgaHlQ",
+          "url": "https://www.youtube.com/watch?v=2aLkRFgaHlQ",
+          "title": "Exploring the Canning Factory  - Immersive Realistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 8306,
+          "duration_sec": 1441,
+          "license": "creativeCommon",
+          "rank": 142
+        },
+        {
+          "video_id": "bdZZ2hr2vPI",
+          "url": "https://www.youtube.com/watch?v=bdZZ2hr2vPI",
+          "title": "STALKER GAMMA Looks INSANE on RTX 5090 – Immersive 4K Gameplay #13",
+          "view_count": 8226,
+          "duration_sec": 3356,
+          "license": "creativeCommon",
+          "rank": 143
+        },
+        {
+          "video_id": "rBu17rl1eVw",
+          "url": "https://www.youtube.com/watch?v=rBu17rl1eVw",
+          "title": "Exploring the Perimeter Decontamination Center | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 8176,
+          "duration_sec": 1016,
+          "license": "creativeCommon",
+          "rank": 144
+        },
+        {
+          "video_id": "mV4IYwbt-k8",
+          "url": "https://www.youtube.com/watch?v=mV4IYwbt-k8",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS - #11",
+          "view_count": 8158,
+          "duration_sec": 3073,
+          "license": "creativeCommon",
+          "rank": 145
+        },
+        {
+          "video_id": "x336v_brS24",
+          "url": "https://www.youtube.com/watch?v=x336v_brS24",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #10",
+          "view_count": 8139,
+          "duration_sec": 2515,
+          "license": "creativeCommon",
+          "rank": 146
+        },
+        {
+          "video_id": "FwmGCSBwVf0",
+          "url": "https://www.youtube.com/watch?v=FwmGCSBwVf0",
+          "title": "Gunfights in Pripyat Feel Like a Movie…",
+          "view_count": 8118,
+          "duration_sec": 691,
+          "license": "creativeCommon",
+          "rank": 147
+        },
+        {
+          "video_id": "w4AgCyMY9E4",
+          "url": "https://www.youtube.com/watch?v=w4AgCyMY9E4",
+          "title": "S.T.A.L.K.E.R. 2 Cost of Hope DLC Gameplay (RTX 5090) Realistic Ultra Graphics #1",
+          "view_count": 8044,
+          "duration_sec": 3219,
+          "license": "creativeCommon",
+          "rank": 148
+        },
+        {
+          "video_id": "RuSoglOat84",
+          "url": "https://www.youtube.com/watch?v=RuSoglOat84",
+          "title": "STALKER 2 Immersive Master Difficulty Gameplay (RTX 5090) - Ultra Realistic - 4K60FPS #19",
+          "view_count": 8001,
+          "duration_sec": 3743,
+          "license": "creativeCommon",
+          "rank": 149
+        },
+        {
+          "video_id": "5abGMAyhZKk",
+          "url": "https://www.youtube.com/watch?v=5abGMAyhZKk",
+          "title": "Metro Exodus Looks AMAZING (RTX 5090) RAY TRACING Realistic Ultra Graphics [4K60FPS] #3",
+          "view_count": 7989,
+          "duration_sec": 3386,
+          "license": "creativeCommon",
+          "rank": 150
+        },
+        {
+          "video_id": "WXJSVXJztOk",
+          "url": "https://www.youtube.com/watch?v=WXJSVXJztOk",
+          "title": "STALKER GAMMA Looks AMAZING on an RTX 5090 - Immersive 4K Gameplay #4",
+          "view_count": 7897,
+          "duration_sec": 3655,
+          "license": "creativeCommon",
+          "rank": 151
+        },
+        {
+          "video_id": "S_os9vyaQq0",
+          "url": "https://www.youtube.com/watch?v=S_os9vyaQq0",
+          "title": "S.T.A.L.K.E.R. 2 Master Difficulty Gameplay (RTX 5090) - Realistic Graphics #48",
+          "view_count": 7868,
+          "duration_sec": 2902,
+          "license": "creativeCommon",
+          "rank": 152
+        },
+        {
+          "video_id": "WLbu1rj9MdI",
+          "url": "https://www.youtube.com/watch?v=WLbu1rj9MdI",
+          "title": "Solo Exploring the Reloading Point | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 7851,
+          "duration_sec": 1105,
+          "license": "creativeCommon",
+          "rank": 153
+        },
+        {
+          "video_id": "PO3eh7WW9pA",
+          "url": "https://www.youtube.com/watch?v=PO3eh7WW9pA",
+          "title": "STALKER Anomaly Graphics Pushed to Its Limits on RTX 5090",
+          "view_count": 7788,
+          "duration_sec": 991,
+          "license": "creativeCommon",
+          "rank": 154
+        },
+        {
+          "video_id": "ltJv_0E6NWo",
+          "url": "https://www.youtube.com/watch?v=ltJv_0E6NWo",
+          "title": "STALKER 2 Revolver Only Kills - NO HUD, Full Immersion - 4K60FPS",
+          "view_count": 7736,
+          "duration_sec": 633,
+          "license": "creativeCommon",
+          "rank": 155
+        },
+        {
+          "video_id": "wzsWOdWQjIU",
+          "url": "https://www.youtube.com/watch?v=wzsWOdWQjIU",
+          "title": "STALKER 2 - Legends of the Zone - Realistic ULTRA Graphics (RTX 5090) 4K60FPS",
+          "view_count": 7700,
+          "duration_sec": 3186,
+          "license": "creativeCommon",
+          "rank": 156
+        },
+        {
+          "video_id": "OF9uKr1mppo",
+          "url": "https://www.youtube.com/watch?v=OF9uKr1mppo",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #15",
+          "view_count": 7677,
+          "duration_sec": 3649,
+          "license": "creativeCommon",
+          "rank": 157
+        },
+        {
+          "video_id": "cY_rHqxiop0",
+          "url": "https://www.youtube.com/watch?v=cY_rHqxiop0",
+          "title": "Zalissya Under Monolith Attack - Realistic ULTRA Graphics Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 7658,
+          "duration_sec": 2423,
+          "license": "creativeCommon",
+          "rank": 158
+        },
+        {
+          "video_id": "GNula6dwhZY",
+          "url": "https://www.youtube.com/watch?v=GNula6dwhZY",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Immersive Ultra Realistic - 4K60FPS - #9",
+          "view_count": 7647,
+          "duration_sec": 3629,
+          "license": "creativeCommon",
+          "rank": 159
+        },
+        {
+          "video_id": "h8eEiNkqLPQ",
+          "url": "https://www.youtube.com/watch?v=h8eEiNkqLPQ",
+          "title": "Solo Exploring the Temporary Warehouse and Dam | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 7641,
+          "duration_sec": 1090,
+          "license": "creativeCommon",
+          "rank": 160
+        },
+        {
+          "video_id": "49F40IgzPjw",
+          "url": "https://www.youtube.com/watch?v=49F40IgzPjw",
+          "title": "Surviving Rainy Gunfights in STALKER 2",
+          "view_count": 7636,
+          "duration_sec": 911,
+          "license": "creativeCommon",
+          "rank": 161
+        },
+        {
+          "video_id": "1VUJWfp0r-0",
+          "url": "https://www.youtube.com/watch?v=1VUJWfp0r-0",
+          "title": "I Never Expected This to Turn Into a Full Bandit Raid...",
+          "view_count": 7593,
+          "duration_sec": 1324,
+          "license": "creativeCommon",
+          "rank": 162
+        },
+        {
+          "video_id": "M1QHQjHfclI",
+          "url": "https://www.youtube.com/watch?v=M1QHQjHfclI",
+          "title": "S.T.A.L.K.E.R. Looks AMAZING (RTX 5090) – Immersive 4K Gameplay #4",
+          "view_count": 7558,
+          "duration_sec": 3865,
+          "license": "creativeCommon",
+          "rank": 163
+        },
+        {
+          "video_id": "Eh6ChTucmIk",
+          "url": "https://www.youtube.com/watch?v=Eh6ChTucmIk",
+          "title": "STALKER 2 Intense Combat – Clearing Out a Bandit Village – 4K60FPS",
+          "view_count": 7531,
+          "duration_sec": 1103,
+          "license": "creativeCommon",
+          "rank": 164
+        },
+        {
+          "video_id": "HIadBiItzHk",
+          "url": "https://www.youtube.com/watch?v=HIadBiItzHk",
+          "title": "Exploring the Railway Maintenance Facility - Immersive Realistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 7510,
+          "duration_sec": 2259,
+          "license": "creativeCommon",
+          "rank": 165
+        },
+        {
+          "video_id": "5tHTgc8UPj0",
+          "url": "https://www.youtube.com/watch?v=5tHTgc8UPj0",
+          "title": "Solo vs Military Checkpoint - Brutal Gunfights - S.T.A.L.K.E.R. Anomaly [4K60FPS]",
+          "view_count": 7382,
+          "duration_sec": 903,
+          "license": "creativeCommon",
+          "rank": 166
+        },
+        {
+          "video_id": "YeXqIOfCOas",
+          "url": "https://www.youtube.com/watch?v=YeXqIOfCOas",
+          "title": "Chasing Ghosts | Immersive Realistic Gameplay | STALKER 2 (Veteran, No HUD) 4K60FPS",
+          "view_count": 7229,
+          "duration_sec": 1018,
+          "license": "creativeCommon",
+          "rank": 167
+        },
+        {
+          "video_id": "UwUOjc8YbA4",
+          "url": "https://www.youtube.com/watch?v=UwUOjc8YbA4",
+          "title": "STALKER GAMMA Looks AMAZING (RTX 5090) – Immersive 4K Gameplay #9",
+          "view_count": 7203,
+          "duration_sec": 2760,
+          "license": "creativeCommon",
+          "rank": 168
+        },
+        {
+          "video_id": "t8cgXoS7Y9E",
+          "url": "https://www.youtube.com/watch?v=t8cgXoS7Y9E",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics",
+          "view_count": 7112,
+          "duration_sec": 4879,
+          "license": "creativeCommon",
+          "rank": 169
+        },
+        {
+          "video_id": "bP31m3hzyf0",
+          "url": "https://www.youtube.com/watch?v=bP31m3hzyf0",
+          "title": "STALKER 2 Full SIRCAA Exploration & Walkthrough – Realistic Immersive MAX Graphics Gameplay 4K60FPS",
+          "view_count": 7023,
+          "duration_sec": 8840,
+          "license": "creativeCommon",
+          "rank": 170
+        },
+        {
+          "video_id": "Obn2TQNOmK0",
+          "url": "https://www.youtube.com/watch?v=Obn2TQNOmK0",
+          "title": "Solo Exploring the Intercom Tower | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 6968,
+          "duration_sec": 1032,
+          "license": "creativeCommon",
+          "rank": 171
+        },
+        {
+          "video_id": "XgVXOv1apBM",
+          "url": "https://www.youtube.com/watch?v=XgVXOv1apBM",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #12",
+          "view_count": 6847,
+          "duration_sec": 4166,
+          "license": "creativeCommon",
+          "rank": 172
+        },
+        {
+          "video_id": "QhGjKR5uyAk",
+          "url": "https://www.youtube.com/watch?v=QhGjKR5uyAk",
+          "title": "STALKER GAMMA Looks Absolutely INSANE on RTX 5090 - Immersive 4K Gameplay #6",
+          "view_count": 6802,
+          "duration_sec": 3356,
+          "license": "creativeCommon",
+          "rank": 173
+        },
+        {
+          "video_id": "lHpgAHRliqI",
+          "url": "https://www.youtube.com/watch?v=lHpgAHRliqI",
+          "title": "STALKER 2: Exploring the Vehicle Park - Realistic ULTRA Graphics 4K60FPS",
+          "view_count": 6791,
+          "duration_sec": 862,
+          "license": "creativeCommon",
+          "rank": 174
+        },
+        {
+          "video_id": "o5BaV7XPc6o",
+          "url": "https://www.youtube.com/watch?v=o5BaV7XPc6o",
+          "title": "Hot on the Trail (Veteran, No HUD) Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 6639,
+          "duration_sec": 3720,
+          "license": "creativeCommon",
+          "rank": 175
+        },
+        {
+          "video_id": "F0zqxSOtHf4",
+          "url": "https://www.youtube.com/watch?v=F0zqxSOtHf4",
+          "title": "The Assault on the Duga - Immersive Realistic Gameplay - STALKER 2 - 4K60FPS",
+          "view_count": 6607,
+          "duration_sec": 1141,
+          "license": "creativeCommon",
+          "rank": 176
+        },
+        {
+          "video_id": "Z_QwHCaBXnE",
+          "url": "https://www.youtube.com/watch?v=Z_QwHCaBXnE",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #14",
+          "view_count": 6606,
+          "duration_sec": 4913,
+          "license": "creativeCommon",
+          "rank": 177
+        },
+        {
+          "video_id": "fifc49TGYbk",
+          "url": "https://www.youtube.com/watch?v=fifc49TGYbk",
+          "title": "STALKER 2 Photorealistic Graphics Mod - Exploring the Chemical Tanks - 4K60FPS",
+          "view_count": 6497,
+          "duration_sec": 1994,
+          "license": "creativeCommon",
+          "rank": 178
+        },
+        {
+          "video_id": "073OmyDyik4",
+          "url": "https://www.youtube.com/watch?v=073OmyDyik4",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #20",
+          "view_count": 6469,
+          "duration_sec": 4021,
+          "license": "creativeCommon",
+          "rank": 179
+        },
+        {
+          "video_id": "sxfOsEiy1KQ",
+          "url": "https://www.youtube.com/watch?v=sxfOsEiy1KQ",
+          "title": "Exploring the Chornobyl Exclusion Zone - Reloading Point",
+          "view_count": 6399,
+          "duration_sec": 1101,
+          "license": "creativeCommon",
+          "rank": 180
+        },
+        {
+          "video_id": "1MKTD8Q6M84",
+          "url": "https://www.youtube.com/watch?v=1MKTD8Q6M84",
+          "title": "Gunfights Can Get Really Intense in STALKER 2...",
+          "view_count": 6358,
+          "duration_sec": 1409,
+          "license": "creativeCommon",
+          "rank": 181
+        },
+        {
+          "video_id": "amhxxSl4wGs",
+          "url": "https://www.youtube.com/watch?v=amhxxSl4wGs",
+          "title": "Dead Frequency | Immersive Realistic Gameplay | STALKER 2 (Veteran, No HUD) [4K60FPS]",
+          "view_count": 6296,
+          "duration_sec": 2542,
+          "license": "creativeCommon",
+          "rank": 182
+        },
+        {
+          "video_id": "ng40A7BrPtE",
+          "url": "https://www.youtube.com/watch?v=ng40A7BrPtE",
+          "title": "Solo Exploring the Lokomotyv Vehicle Station | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 6279,
+          "duration_sec": 1334,
+          "license": "creativeCommon",
+          "rank": 183
+        },
+        {
+          "video_id": "ADPPZdGo_hg",
+          "url": "https://www.youtube.com/watch?v=ADPPZdGo_hg",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #24",
+          "view_count": 6120,
+          "duration_sec": 3133,
+          "license": "creativeCommon",
+          "rank": 184
+        },
+        {
+          "video_id": "__AJw_Bq7LM",
+          "url": "https://www.youtube.com/watch?v=__AJw_Bq7LM",
+          "title": "STALKER 2 Photorealistic Graphics Mod Gameplay - Intense Hardcore Gunfights - 4K60FPS",
+          "view_count": 6018,
+          "duration_sec": 754,
+          "license": "creativeCommon",
+          "rank": 185
+        },
+        {
+          "video_id": "E72T26gtMHE",
+          "url": "https://www.youtube.com/watch?v=E72T26gtMHE",
+          "title": "This Exploration Went Horribly Wrong",
+          "view_count": 5818,
+          "duration_sec": 687,
+          "license": "creativeCommon",
+          "rank": 186
+        },
+        {
+          "video_id": "Y1vPZSNZr7s",
+          "url": "https://www.youtube.com/watch?v=Y1vPZSNZr7s",
+          "title": "Metro Exodus Looks INCREDIBLE (RTX 5090) RAY TRACING Realistic Ultra Graphics [4K 60FPS] #1",
+          "view_count": 5786,
+          "duration_sec": 4909,
+          "license": "creativeCommon",
+          "rank": 187
+        },
+        {
+          "video_id": "JSBcf-ZO7gQ",
+          "url": "https://www.youtube.com/watch?v=JSBcf-ZO7gQ",
+          "title": "STALKER 2: Exploring the Ghost Village of Buryakivka",
+          "view_count": 5639,
+          "duration_sec": 2333,
+          "license": "creativeCommon",
+          "rank": 188
+        },
+        {
+          "video_id": "o6KNbqqFIUQ",
+          "url": "https://www.youtube.com/watch?v=o6KNbqqFIUQ",
+          "title": "Insane Campfire Ambush by Monolith in STALKER 2...",
+          "view_count": 5596,
+          "duration_sec": 505,
+          "license": "creativeCommon",
+          "rank": 189
+        },
+        {
+          "video_id": "lK2-WTMqCnY",
+          "url": "https://www.youtube.com/watch?v=lK2-WTMqCnY",
+          "title": "Exploring the Levitating Shilo | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 5563,
+          "duration_sec": 828,
+          "license": "creativeCommon",
+          "rank": 190
+        },
+        {
+          "video_id": "quvFsDFbIpc",
+          "url": "https://www.youtube.com/watch?v=quvFsDFbIpc",
+          "title": "A Light at the End of the Tunnel (Veteran, No HUD) Immersive Realistic Gameplay | STALKER 2 4K60FPS",
+          "view_count": 5420,
+          "duration_sec": 2227,
+          "license": "creativeCommon",
+          "rank": 191
+        },
+        {
+          "video_id": "e6xvadgH5Xk",
+          "url": "https://www.youtube.com/watch?v=e6xvadgH5Xk",
+          "title": "The Ultimate STALKER 2 Ironman No HUD Experience - How Long Can I Survive? (Ep 1)",
+          "view_count": 5418,
+          "duration_sec": 2836,
+          "license": "creativeCommon",
+          "rank": 192
+        },
+        {
+          "video_id": "nz5qfAEsf4I",
+          "url": "https://www.youtube.com/watch?v=nz5qfAEsf4I",
+          "title": "One Day in STALKER GAMMA’s Exclusion Zone - Immersive 4K Gameplay #5",
+          "view_count": 5292,
+          "duration_sec": 2466,
+          "license": "creativeCommon",
+          "rank": 193
+        },
+        {
+          "video_id": "ZczaUcathPQ",
+          "url": "https://www.youtube.com/watch?v=ZczaUcathPQ",
+          "title": "Solo Raid on the Military Checkpoint - Immersive Realistic Gameplay - 4K60FPS - S.T.A.L.K.E.R. 2",
+          "view_count": 5192,
+          "duration_sec": 1222,
+          "license": "creativeCommon",
+          "rank": 194
+        },
+        {
+          "video_id": "dtamY11Y5s0",
+          "url": "https://www.youtube.com/watch?v=dtamY11Y5s0",
+          "title": "Surviving Deadly Combat in the Radioactive Chernobyl Exclusion Zone",
+          "view_count": 5116,
+          "duration_sec": 2573,
+          "license": "creativeCommon",
+          "rank": 195
+        },
+        {
+          "video_id": "QrgsgJAVFi4",
+          "url": "https://www.youtube.com/watch?v=QrgsgJAVFi4",
+          "title": "Metro Exodus Looks AMAZING (RTX 5090) RAY TRACING Realistic Ultra Graphics [4K60FPS] #4",
+          "view_count": 4961,
+          "duration_sec": 3375,
+          "license": "creativeCommon",
+          "rank": 196
+        },
+        {
+          "video_id": "6qIN5u5RbdQ",
+          "url": "https://www.youtube.com/watch?v=6qIN5u5RbdQ",
+          "title": "This Ambush Caught Me Completely Off Guard...",
+          "view_count": 4919,
+          "duration_sec": 522,
+          "license": "creativeCommon",
+          "rank": 197
+        },
+        {
+          "video_id": "KmHAeDJsOFg",
+          "url": "https://www.youtube.com/watch?v=KmHAeDJsOFg",
+          "title": "STALKER 2 Exploring in the Exclusion Zone - Realistic Ultra Graphics Gameplay - 4K60FPS",
+          "view_count": 4845,
+          "duration_sec": 1567,
+          "license": "creativeCommon",
+          "rank": 198
+        },
+        {
+          "video_id": "6N831_-syLw",
+          "url": "https://www.youtube.com/watch?v=6N831_-syLw",
+          "title": "STALKER 2 Master Difficulty Gameplay (RTX 5090) - Realistic Ultra Graphics - 4K60FPS #29",
+          "view_count": 4789,
+          "duration_sec": 5012,
+          "license": "creativeCommon",
+          "rank": 199
+        },
+        {
+          "video_id": "eemIEXfMsVM",
+          "url": "https://www.youtube.com/watch?v=eemIEXfMsVM",
+          "title": "Solo Exploring the Mill in Cordon | Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 4765,
+          "duration_sec": 824,
+          "license": "creativeCommon",
+          "rank": 200
+        },
+        {
+          "video_id": "cuMPcmS2i_k",
+          "url": "https://www.youtube.com/watch?v=cuMPcmS2i_k",
+          "title": "STALKER GAMMA Looks AMAZING on RTX 5090 – Immersive 4K Gameplay #8",
+          "view_count": 4740,
+          "duration_sec": 3580,
+          "license": "creativeCommon",
+          "rank": 201
+        },
+        {
+          "video_id": "GrP3l5ai3bk",
+          "url": "https://www.youtube.com/watch?v=GrP3l5ai3bk",
+          "title": "This Game Actually Looks AMAZING - S.T.A.L.K.E.R. Anomaly",
+          "view_count": 4642,
+          "duration_sec": 1608,
+          "license": "creativeCommon",
+          "rank": 202
+        },
+        {
+          "video_id": "ImHc1x3XmKA",
+          "url": "https://www.youtube.com/watch?v=ImHc1x3XmKA",
+          "title": "Intense Gunfights in STALKER 2's Red Forest...",
+          "view_count": 4503,
+          "duration_sec": 942,
+          "license": "creativeCommon",
+          "rank": 203
+        },
+        {
+          "video_id": "HY3pBlcpvBc",
+          "url": "https://www.youtube.com/watch?v=HY3pBlcpvBc",
+          "title": "This Series ENDS When I Die - STALKER 2 Ironman Gameplay (Ep 2) - No HUD - 4K60FPS",
+          "view_count": 4425,
+          "duration_sec": 3951,
+          "license": "creativeCommon",
+          "rank": 204
+        },
+        {
+          "video_id": "wEe7mQnzFAw",
+          "url": "https://www.youtube.com/watch?v=wEe7mQnzFAw",
+          "title": "Just Walking In This Game Feels So Real...",
+          "view_count": 4374,
+          "duration_sec": 1409,
+          "license": "creativeCommon",
+          "rank": 205
+        },
+        {
+          "video_id": "k5NW49tVGa0",
+          "url": "https://www.youtube.com/watch?v=k5NW49tVGa0",
+          "title": "S.T.A.L.K.E.R. GAMMA Modded 4K Gameplay on RTX 5090 - MAX Settings - Immersive Realistic Gameplay",
+          "view_count": 4306,
+          "duration_sec": 2769,
+          "license": "creativeCommon",
+          "rank": 206
+        },
+        {
+          "video_id": "Fs5HCtfzgHM",
+          "url": "https://www.youtube.com/watch?v=Fs5HCtfzgHM",
+          "title": "S.T.A.L.K.E.R. Anomaly Ultra Modded 4K Graphics Gameplay - RTX 5090 - 4K60FPS - Part 1",
+          "view_count": 4167,
+          "duration_sec": 2699,
+          "license": "creativeCommon",
+          "rank": 207
+        },
+        {
+          "video_id": "0Qb43SafeG4",
+          "url": "https://www.youtube.com/watch?v=0Qb43SafeG4",
+          "title": "STALKER 2 Exploring in Malachite Gone Horribly Wrong...",
+          "view_count": 4051,
+          "duration_sec": 1235,
+          "license": "creativeCommon",
+          "rank": 208
+        },
+        {
+          "video_id": "Bz7qFN9001E",
+          "url": "https://www.youtube.com/watch?v=Bz7qFN9001E",
+          "title": "STALKER GAMMA Looks Absolutely Amazing (RTX 5090) - 4K Ultra Modded Gameplay #3",
+          "view_count": 4035,
+          "duration_sec": 1302,
+          "license": "creativeCommon",
+          "rank": 209
+        },
+        {
+          "video_id": "bRHsZkWtHH8",
+          "url": "https://www.youtube.com/watch?v=bRHsZkWtHH8",
+          "title": "Metro Exodus Looks AMAZING (RTX 5090) RAY TRACING Realistic Ultra Graphics [4K 60FPS] #2",
+          "view_count": 3654,
+          "duration_sec": 5047,
+          "license": "creativeCommon",
+          "rank": 210
+        },
+        {
+          "video_id": "uLpOpWqScTU",
+          "url": "https://www.youtube.com/watch?v=uLpOpWqScTU",
+          "title": "S.T.A.L.K.E.R. 2 - Realistic Night Vision Combat - Immersive Realistic Gameplay - 4K60FPS",
+          "view_count": 3487,
+          "duration_sec": 1462,
+          "license": "creativeCommon",
+          "rank": 211
+        },
+        {
+          "video_id": "YqFyLdn_txo",
+          "url": "https://www.youtube.com/watch?v=YqFyLdn_txo",
+          "title": "Very Intense Gunfights in STALKER 2...",
+          "view_count": 3464,
+          "duration_sec": 760,
+          "license": "creativeCommon",
+          "rank": 212
+        },
+        {
+          "video_id": "Mnf8NCaBOA4",
+          "url": "https://www.youtube.com/watch?v=Mnf8NCaBOA4",
+          "title": "The Mysterious Case - Immersive Realistic Gameplay - STALKER 2 (Veteran, No HUD) - 4K60FPS",
+          "view_count": 3304,
+          "duration_sec": 1132,
+          "license": "creativeCommon",
+          "rank": 213
+        },
+        {
+          "video_id": "mTxBtSXn2Zk",
+          "url": "https://www.youtube.com/watch?v=mTxBtSXn2Zk",
+          "title": "Exploring the Old Barge - Immersive Realistic Gameplay - STALKER 2 [4K 60FPS]",
+          "view_count": 3211,
+          "duration_sec": 917,
+          "license": "creativeCommon",
+          "rank": 214
+        },
+        {
+          "video_id": "y6RR37_VeqY",
+          "url": "https://www.youtube.com/watch?v=y6RR37_VeqY",
+          "title": "In Search of a Guide - Immersive Realistic Gameplay - STALKER 2 (Veteran, No HUD) - 4K60FPS",
+          "view_count": 2897,
+          "duration_sec": 866,
+          "license": "creativeCommon",
+          "rank": 215
+        },
+        {
+          "video_id": "7V33IhRDBwc",
+          "url": "https://www.youtube.com/watch?v=7V33IhRDBwc",
+          "title": "Intense Forest Combat vs Monolith Soldiers",
+          "view_count": 2854,
+          "duration_sec": 743,
+          "license": "creativeCommon",
+          "rank": 216
+        },
+        {
+          "video_id": "Ath23DyQEbQ",
+          "url": "https://www.youtube.com/watch?v=Ath23DyQEbQ",
+          "title": "Stalker Anomaly Looks Unbelievably Gorgeous",
+          "view_count": 2773,
+          "duration_sec": 1155,
+          "license": "creativeCommon",
+          "rank": 217
+        },
+        {
+          "video_id": "h4zShbThppU",
+          "url": "https://www.youtube.com/watch?v=h4zShbThppU",
+          "title": "One of the Most Immersive Survival Games I’ve Ever Played - S.T.A.L.K.E.R. GAMMA",
+          "view_count": 2657,
+          "duration_sec": 2725,
+          "license": "creativeCommon",
+          "rank": 218
+        },
+        {
+          "video_id": "NRQ0ml7Roz0",
+          "url": "https://www.youtube.com/watch?v=NRQ0ml7Roz0",
+          "title": "S.T.A.L.K.E.R. Anomaly Ultra Modded 4K Graphics Gameplay - RTX 5090 - 4K60FPS - Part 2",
+          "view_count": 2585,
+          "duration_sec": 1859,
+          "license": "creativeCommon",
+          "rank": 219
+        },
+        {
+          "video_id": "tVCeoFf0nNE",
+          "url": "https://www.youtube.com/watch?v=tVCeoFf0nNE",
+          "title": "Extreme Simplicity - Immersive Realistic Gameplay - STALKER 2 (Veteran, No HUD) - 4K60FPS",
+          "view_count": 2487,
+          "duration_sec": 686,
+          "license": "creativeCommon",
+          "rank": 220
+        },
+        {
+          "video_id": "qUFTr5Aqsak",
+          "url": "https://www.youtube.com/watch?v=qUFTr5Aqsak",
+          "title": "Unhealthy Competition | Immersive Realistic Gameplay | STALKER 2 (Veteran, No HUD) 4K60FPS",
+          "view_count": 2383,
+          "duration_sec": 547,
+          "license": "creativeCommon",
+          "rank": 221
+        },
+        {
+          "video_id": "l2gHRG2KD14",
+          "url": "https://www.youtube.com/watch?v=l2gHRG2KD14",
+          "title": "A Sign of Hope (Veteran, No HUD) Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 2366,
+          "duration_sec": 462,
+          "license": "creativeCommon",
+          "rank": 222
+        },
+        {
+          "video_id": "1W1kx2q1w8M",
+          "url": "https://www.youtube.com/watch?v=1W1kx2q1w8M",
+          "title": "Clean House - The Most Realistic Call of Duty Mission [4K 60FPS]",
+          "view_count": 2302,
+          "duration_sec": 408,
+          "license": "creativeCommon",
+          "rank": 223
+        },
+        {
+          "video_id": "z0Vh2GDAxMc",
+          "url": "https://www.youtube.com/watch?v=z0Vh2GDAxMc",
+          "title": "Bullseye | Immersive Realistic Gameplay | STALKER 2 (Veteran, No HUD) [4K60FPS]",
+          "view_count": 2298,
+          "duration_sec": 640,
+          "license": "creativeCommon",
+          "rank": 224
+        },
+        {
+          "video_id": "27XbS2p0q4g",
+          "url": "https://www.youtube.com/watch?v=27XbS2p0q4g",
+          "title": "Ambushed by Bandits Yelling Cheeki Breeki...",
+          "view_count": 2171,
+          "duration_sec": 375,
+          "license": "creativeCommon",
+          "rank": 225
+        },
+        {
+          "video_id": "jynneZW-b1U",
+          "url": "https://www.youtube.com/watch?v=jynneZW-b1U",
+          "title": "Ready or Not - Clearing the Gas Station | Immersive 4K Gameplay",
+          "view_count": 2152,
+          "duration_sec": 520,
+          "license": "creativeCommon",
+          "rank": 226
+        },
+        {
+          "video_id": "r9YLAE8z_Iw",
+          "url": "https://www.youtube.com/watch?v=r9YLAE8z_Iw",
+          "title": "Call of Duty: Modern Warfare (2019) - Full Game | Realism Difficulty | 4K RTX",
+          "view_count": 2100,
+          "duration_sec": 15700,
+          "license": "creativeCommon",
+          "rank": 227
+        },
+        {
+          "video_id": "-vmo4sa06gg",
+          "url": "https://www.youtube.com/watch?v=-vmo4sa06gg",
+          "title": "Bandits Got the Better of Me...",
+          "view_count": 1631,
+          "duration_sec": 492,
+          "license": "creativeCommon",
+          "rank": 228
+        },
+        {
+          "video_id": "Ap0vwhRrJOA",
+          "url": "https://www.youtube.com/watch?v=Ap0vwhRrJOA",
+          "title": "Back to the Slag Heap (Veteran, No HUD) Immersive Realistic Gameplay | STALKER 2 [4K 60FPS]",
+          "view_count": 1612,
+          "duration_sec": 955,
+          "license": "creativeCommon",
+          "rank": 229
+        },
+        {
+          "video_id": "6BA3WwCKl9E",
+          "url": "https://www.youtube.com/watch?v=6BA3WwCKl9E",
+          "title": "Emissions Look Absolutely AMAZING in STALKER GAMMA...",
+          "view_count": 1494,
+          "duration_sec": 388,
+          "license": "creativeCommon",
+          "rank": 230
+        },
+        {
+          "video_id": "ZWCp3LMwHy0",
+          "url": "https://www.youtube.com/watch?v=ZWCp3LMwHy0",
+          "title": "Battlefield 6 Without HUD is Truly a Cinematic Masterpiece",
+          "view_count": 1340,
+          "duration_sec": 1271,
+          "license": "creativeCommon",
+          "rank": 231
+        },
+        {
+          "video_id": "CGgrs7L_3GQ",
+          "url": "https://www.youtube.com/watch?v=CGgrs7L_3GQ",
+          "title": "Dagger One-Three Deployed - Immersive Realistic Gameplay - Battlefield 6 No HUD - 4K60FPS",
+          "view_count": 1117,
+          "duration_sec": 1862,
+          "license": "creativeCommon",
+          "rank": 232
+        },
+        {
+          "video_id": "o-wsLWbKNro",
+          "url": "https://www.youtube.com/watch?v=o-wsLWbKNro",
+          "title": "Always Faithful - Immersive Realistic Gameplay - Battlefield 6 (Hardcore, NO HUD) - 4K60FPS",
+          "view_count": 1020,
+          "duration_sec": 1364,
+          "license": "creativeCommon",
+          "rank": 233
+        },
+        {
+          "video_id": "PgcdtpKsPvI",
+          "url": "https://www.youtube.com/watch?v=PgcdtpKsPvI",
+          "title": "When Your Side Mission Is Just a Giant Vodka Delivery.. Budmo!",
+          "view_count": 960,
+          "duration_sec": 514,
+          "license": "creativeCommon",
+          "rank": 234
+        }
+      ]
+    }
+  },
+  "used_bg_video_ids": [
+    "zpmYTxQXRDM"
+  ],
+  "used_bg_videos": [
+    {
+      "video_id": "zpmYTxQXRDM",
+      "url": "https://www.youtube.com/watch?v=zpmYTxQXRDM",
+      "title": "BODYCAM: Ultra Realistic Graphics & Combat Showcase in 4K (RTX 5090)",
+      "source_channel": "https://www.youtube.com/@ImmersiveRealisticGameplay",
+      "rank": 1,
+      "license": "creativeCommon",
+      "used_sec": 920.05,
+      "used_at": "2026-12-16T19:48:09.211956+00:00"
+    }
+  ],
+  "rejected_non_cc_ids": [],
+  "skipped_short_ids": []
 }
