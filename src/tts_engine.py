@@ -245,24 +245,54 @@ def ensure_kaggle_model_cache(env: dict[str, str] | None = None) -> str:
     return cache_kernel_id
 
 
-def _build_kaggle_single_pass_script(script_text: str) -> str:
+def _build_kaggle_dual_gpu_fast_script(script_text: str) -> str:
     payload_b64 = base64.b64encode(script_text.encode("utf-8")).decode("ascii")
     return f'''import base64
+import multiprocessing as mp
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 
 
-def ensure_runtime_deps():
+def setup_fast_or_stock_backend() -> bool:
+    """
+    প্রথমে faster-qwen3-tts (CUDA Graphs, ~7x দ্রুত) সেটআপের চেষ্টা করে।
+    কোনো কারণে না পারলে ক্যাশ করা স্টক qwen-tts হুইলে ফলব্যাক করবে।
+    """
     if not shutil.which("sox"):
         subprocess.run(["apt-get", "update", "-qq"], check=False)
         subprocess.run(["apt-get", "install", "-y", "-qq", "sox", "libsox-fmt-all"], check=False)
 
+    import torch
+    ver_parts = torch.__version__.split("+")[0].split(".")
+    major, minor = int(ver_parts[0]), int(ver_parts[1])
+    patch = int(re.sub(r"[^0-9].*", "", ver_parts[2]) or "0") if len(ver_parts) > 2 else 0
+    torch_ok = (major, minor, patch) >= (2, 5, 1) and torch.cuda.is_available()
+
+    if torch_ok:
+        try:
+            print("Installing faster-qwen3-tts (CUDA Graphs acceleration)...", flush=True)
+            subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "faster-qwen3-tts", "soundfile"])
+            # ইনস্টল করার পরও CUDA অক্ষত আছে কি না যাচাই
+            chk = subprocess.run(
+                [sys.executable, "-c", "import torch; from faster_qwen3_tts import FasterQwen3TTS; assert torch.cuda.is_available()"],
+                capture_output=True,
+                text=True,
+            )
+            if chk.returncode == 0:
+                print("Backend selected: faster-qwen3-tts (CUDA Graphs)", flush=True)
+                return True
+            print(f"faster-qwen3-tts probe failed: {{chk.stderr}}", flush=True)
+        except Exception as err:
+            print(f"faster-qwen3-tts install failed ({{err}}), falling back to stock qwen-tts...", flush=True)
+
+    # ফলব্যাক: ক্যাশ করা স্টক qwen-tts ইনস্টল
     wheels_dir = None
     for p in Path("/kaggle/input").rglob("wheels"):
         if p.is_dir() and any(p.glob("*.whl")):
@@ -270,16 +300,15 @@ def ensure_runtime_deps():
             break
 
     if wheels_dir:
-        print(f"Installing qwen-tts from cached wheels: {{wheels_dir}}", flush=True)
+        print(f"Installing cached stock qwen-tts from: {{wheels_dir}}", flush=True)
         subprocess.check_call([
             sys.executable, "-m", "pip", "install", "-q", "--no-cache-dir",
             "--find-links", wheels_dir, "qwen-tts", "soundfile",
         ])
     else:
-        print("Wheels cache not found, installing qwen-tts from PyPI...", flush=True)
-        subprocess.check_call([
-            sys.executable, "-m", "pip", "install", "-q", "-U", "qwen-tts", "soundfile",
-        ])
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "-U", "qwen-tts", "soundfile"])
+    print("Backend selected: stock qwen-tts (Dual GPU)", flush=True)
+    return False
 
 
 def find_model_source() -> tuple[str, bool]:
@@ -289,18 +318,7 @@ def find_model_source() -> tuple[str, bool]:
     return {QWEN_TTS_MODEL!r}, False
 
 
-def trim_edge_silence(arr, sr: int, thresh: float = 0.008, pad_sec: float = 0.05):
-    import numpy as np
-    idx = np.where(np.abs(arr) > thresh)[0]
-    if idx.size == 0:
-        return arr
-    pad = int(sr * pad_sec)
-    s0 = max(0, int(idx[0]) - pad)
-    e0 = min(len(arr), int(idx[-1]) + pad)
-    return arr[s0:e0]
-
-
-def split_large_chunks(text: str, max_chars: int = 2400) -> list[str]:
+def split_sentence_chunks(text: str, max_chars: int = 1100) -> list[str]:
     sentences = re.split(r"(?<=[.!?])\\s+", text)
     out, cur = [], ""
     for s in sentences:
@@ -318,103 +336,211 @@ def split_large_chunks(text: str, max_chars: int = 2400) -> list[str]:
     return out
 
 
-def synthesize_one(model, text_in: str, speaker: str, instruct: str, model_src: str, max_tokens: int):
-    import torch
-    torch.manual_seed(42)
-    torch.cuda.manual_seed_all(42)
-    kwargs = dict(
-        text=text_in,
-        language="English",
-        temperature=0.60,
-        top_p=0.80,
-        repetition_penalty=1.05,
-        max_new_tokens=max_tokens,
-    )
-    if instruct:
-        kwargs["instruct"] = instruct
+def trim_edge_silence(arr, sr: int, thresh: float = 0.008, pad_sec: float = 0.04):
+    import numpy as np
+    idx = np.where(np.abs(arr) > thresh)[0]
+    if idx.size == 0:
+        return arr
+    pad = int(sr * pad_sec)
+    s0 = max(0, int(idx[0]) - pad)
+    e0 = min(len(arr), int(idx[-1]) + pad)
+    return arr[s0:e0]
 
-    if "VoiceDesign" in model_src:
-        if "instruct" not in kwargs:
-            kwargs["instruct"] = "Natural clear American male voice speaking smoothly at an everyday pace."
-        return model.generate_voice_design(**kwargs)
-    else:
-        kwargs["speaker"] = speaker
-        return model.generate_custom_voice(**kwargs)
+
+def resolve_speaker_name(model, requested: str, use_faster: bool) -> str:
+    try:
+        supp = model.get_supported_speakers()
+        for s in supp:
+            if str(s).lower() == requested.lower():
+                return str(s)
+    except Exception:
+        pass
+    return requested.lower() if use_faster else requested
+
+
+def gpu_worker(
+    gpu_id: int,
+    tasks: list[tuple[int, str]],
+    model_src: str,
+    is_offline: bool,
+    use_faster: bool,
+    out_dir: str,
+    err_q,
+):
+    try:
+        os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
+        if is_offline:
+            os.environ["HF_HUB_OFFLINE"] = "1"
+            os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
+        import numpy as np
+        import torch
+
+        torch.cuda.set_device(gpu_id)
+        device = f"cuda:{{gpu_id}}"
+        speaker_req = {QWEN_SPEAKER!r}
+        instruct = {QWEN_INSTRUCT!r}
+
+        if use_faster:
+            from faster_qwen3_tts import FasterQwen3TTS
+            print(f"[GPU {{gpu_id}}] Loading FasterQwen3TTS on {{device}}...", flush=True)
+            model = FasterQwen3TTS.from_pretrained(
+                model_src,
+                device=device,
+                dtype=torch.float16,
+                max_seq_len=3072,
+            )
+            try:
+                model.warmup(prefill_len=100)
+            except Exception:
+                pass
+            chosen_speaker = resolve_speaker_name(model, speaker_req, True)
+            print(f"[GPU {{gpu_id}}] FasterQwen3TTS ready (speaker={{chosen_speaker}}).", flush=True)
+
+            for chunk_idx, chunk_text in tasks:
+                print(f"[GPU {{gpu_id}}] Synthesizing chunk #{{chunk_idx}} ({{len(chunk_text)}} chars)...", flush=True)
+                torch.manual_seed(42)
+                torch.cuda.manual_seed_all(42)
+                kwargs = dict(
+                    text=chunk_text,
+                    language="English",
+                    speaker=chosen_speaker,
+                    temperature=0.55,
+                    top_p=0.80,
+                    repetition_penalty=1.05,
+                    max_new_tokens=2600,
+                )
+                if instruct:
+                    kwargs["instruct"] = instruct
+                wavs, sr = model.generate_custom_voice(**kwargs)
+                arr = trim_edge_silence(np.asarray(wavs[0], dtype=np.float32), int(sr))
+                np.save(Path(out_dir) / f"chunk_{{chunk_idx:04d}}.npy", arr)
+                with open(Path(out_dir) / f"sr_{{chunk_idx:04d}}.txt", "w") as f:
+                    f.write(str(int(sr)))
+        else:
+            from qwen_tts import Qwen3TTSModel
+            print(f"[GPU {{gpu_id}}] Loading stock Qwen3TTSModel on {{device}}...", flush=True)
+            try:
+                model = Qwen3TTSModel.from_pretrained(
+                    model_src,
+                    device_map=device,
+                    dtype=torch.float16,
+                    attn_implementation="sdpa",
+                    local_files_only=is_offline,
+                )
+            except Exception:
+                model = Qwen3TTSModel.from_pretrained(
+                    model_src,
+                    device_map=device,
+                    dtype=torch.float16,
+                    local_files_only=is_offline,
+                )
+            chosen_speaker = resolve_speaker_name(model, speaker_req, False)
+            for chunk_idx, chunk_text in tasks:
+                print(f"[GPU {{gpu_id}}] Synthesizing chunk #{{chunk_idx}} ({{len(chunk_text)}} chars)...", flush=True)
+                torch.manual_seed(42)
+                torch.cuda.manual_seed_all(42)
+                kwargs = dict(
+                    text=chunk_text,
+                    language="English",
+                    speaker=chosen_speaker,
+                    temperature=0.55,
+                    top_p=0.80,
+                    repetition_penalty=1.05,
+                    max_new_tokens=7000,
+                )
+                if instruct:
+                    kwargs["instruct"] = instruct
+                wavs, sr = model.generate_custom_voice(**kwargs)
+                arr = trim_edge_silence(np.asarray(wavs[0], dtype=np.float32), int(sr))
+                np.save(Path(out_dir) / f"chunk_{{chunk_idx:04d}}.npy", arr)
+                with open(Path(out_dir) / f"sr_{{chunk_idx:04d}}.txt", "w") as f:
+                    f.write(str(int(sr)))
+                torch.cuda.empty_cache()
+
+        print(f"[GPU {{gpu_id}}] Finished {{len(tasks)}} chunks!", flush=True)
+    except Exception as exc:
+        import traceback
+        err_q.put((gpu_id, traceback.format_exc()))
+
+
+def concat_with_smooth_gap(parts: list, sr: int, pause_sec: float = 0.12):
+    import numpy as np
+    if not parts:
+        return np.zeros(sr, dtype=np.float32)
+    fade_samples = int(sr * 0.015)
+    gap = np.zeros(int(sr * pause_sec), dtype=np.float32)
+    out = []
+    for idx, arr in enumerate(parts):
+        a = arr.copy()
+        if len(a) > fade_samples * 2:
+            ramp = np.linspace(0.0, 1.0, fade_samples, dtype=np.float32)
+            a[:fade_samples] *= ramp
+            a[-fade_samples:] *= ramp[::-1]
+        out.append(a)
+        if idx < len(parts) - 1:
+            out.append(gap)
+    return np.concatenate(out)
 
 
 def main():
-    ensure_runtime_deps()
-
-    model_src, is_offline = find_model_source()
-    if is_offline:
-        os.environ["HF_HUB_OFFLINE"] = "1"
-        os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    use_faster = setup_fast_or_stock_backend()
 
     import numpy as np
     import soundfile as sf
     import torch
-    from qwen_tts import Qwen3TTSModel
 
-    device = "cuda:0" if torch.cuda.is_available() else "cpu"
-    dtype = torch.float16 if device.startswith("cuda") else torch.float32
-    print(f"Loading {{model_src}} on {{device}} (single-pass consistent mode, offline={{is_offline}})...", flush=True)
+    model_src, is_offline = find_model_source()
+    print(f"Model source: {{model_src}} (offline={{is_offline}}, faster={{use_faster}})", flush=True)
 
-    try:
-        model = Qwen3TTSModel.from_pretrained(
-            model_src,
-            device_map=device,
-            dtype=dtype,
-            attn_implementation="sdpa",
-            local_files_only=is_offline,
-        )
-    except Exception:
-        model = Qwen3TTSModel.from_pretrained(
-            model_src,
-            device_map=device,
-            dtype=dtype,
-            local_files_only=is_offline,
-        )
-
-    speaker = {QWEN_SPEAKER!r}
-    instruct = {QWEN_INSTRUCT!r}
     text = base64.b64decode("{payload_b64}").decode("utf-8")
     text = re.sub(r"\\s+", " ", text).strip()
-    word_count = len(text.split())
-    print(f"Synthesizing FULL script in ONE SINGLE PASS ({{word_count}} words, speaker={{speaker}})...", flush=True)
+    max_chars = 1050 if use_faster else 2000
+    chunks = split_sentence_chunks(text, max_chars=max_chars)
+    n_gpus = torch.cuda.device_count()
+    print(f"Words: {{len(text.split())}} | Chunks: {{len(chunks)}} (max {{max_chars}} chars) | GPUs: {{n_gpus}}", flush=True)
 
-    _ = synthesize_one(model, "Hello.", speaker, instruct, model_src, max_tokens=256)
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
+    with tempfile.TemporaryDirectory() as tmpdir:
+        ctx = mp.get_context("spawn")
+        err_q = ctx.Queue()
 
-    wavs, sr = synthesize_one(model, text, speaker, instruct, model_src, max_tokens=16000)
-    sr = int(sr)
-    final_audio = trim_edge_silence(np.asarray(wavs[0], dtype=np.float32), sr)
-    dur_sec = len(final_audio) / float(sr)
-    # ০.৩২ সেকেন্ড/শব্দ (সর্বোচ্চ ১৮৫ WPM)-এর চেয়ে কম হলে বোঝা যাবে শেষ অংশ বাদ পড়েছে
-    expected_min_sec = word_count * 0.32
+        if n_gpus >= 2 and len(chunks) >= 2:
+            tasks_0 = [(i, chunks[i]) for i in range(0, len(chunks), 2)]
+            tasks_1 = [(i, chunks[i]) for i in range(1, len(chunks), 2)]
+            p0 = ctx.Process(target=gpu_worker, args=(0, tasks_0, model_src, is_offline, use_faster, tmpdir, err_q))
+            p1 = ctx.Process(target=gpu_worker, args=(1, tasks_1, model_src, is_offline, use_faster, tmpdir, err_q))
+            p0.start()
+            p1.start()
+            p0.join()
+            p1.join()
+            if not err_q.empty():
+                gid, msg = err_q.get()
+                raise RuntimeError(f"GPU {{gid}} worker error:\\n{{msg}}")
+            if p0.exitcode != 0 or p1.exitcode != 0:
+                raise RuntimeError(f"Worker exit codes: p0={{p0.exitcode}}, p1={{p1.exitcode}}")
+        else:
+            tasks_all = list(enumerate(chunks))
+            gpu_worker(0, tasks_all, model_src, is_offline, use_faster, tmpdir, err_q)
+            if not err_q.empty():
+                gid, msg = err_q.get()
+                raise RuntimeError(f"GPU {{gid}} worker error:\\n{{msg}}")
 
-    print(f"Single-pass output: {{dur_sec:.1f}}s for {{word_count}} words (~{{word_count / max(0.1, dur_sec / 60.0):.0f}} WPM).", flush=True)
+        audio_parts = []
+        sample_rate = 24000
+        for i in range(len(chunks)):
+            sr_file = Path(tmpdir) / f"sr_{{i:04d}}.txt"
+            if sr_file.exists():
+                sample_rate = int(sr_file.read_text().strip())
+            arr = np.load(Path(tmpdir) / f"chunk_{{i:04d}}.npy")
+            audio_parts.append(arr)
 
-    if dur_sec < expected_min_sec:
-        print(f"Warning: Single-pass ended early ({{dur_sec:.1f}}s < {{expected_min_sec:.1f}}s). Retrying in cohesive 2400-char blocks...", flush=True)
-        chunks = split_large_chunks(text, max_chars=2400)
-        parts = []
-        for idx, ch in enumerate(chunks, start=1):
-            print(f"Cohesive fallback block {{idx}}/{{len(chunks)}}...", flush=True)
-            cw, csr = synthesize_one(model, ch, speaker, instruct, model_src, max_tokens=6000)
-            sr = int(csr)
-            parts.append(trim_edge_silence(np.asarray(cw[0], dtype=np.float32), sr))
-            parts.append(np.zeros(int(sr * 0.14), dtype=np.float32))
-            if torch.cuda.is_available():
-                torch.cuda.empty_cache()
-        final_audio = np.concatenate(parts)
+        final_audio = concat_with_smooth_gap(audio_parts, sample_rate, pause_sec=0.12)
+        peak = float(np.max(np.abs(final_audio))) if final_audio.size else 1.0
+        if peak > 0:
+            final_audio = (final_audio / peak) * 0.89
 
-    peak = float(np.max(np.abs(final_audio))) if final_audio.size else 1.0
-    if peak > 0:
-        final_audio = (final_audio / peak) * 0.89
-
-    sf.write("/kaggle/working/voiceover.wav", final_audio, sr)
-    print(f"Saved /kaggle/working/voiceover.wav ({{len(final_audio)/sr:.2f}}s) successfully!", flush=True)
+        sf.write("/kaggle/working/voiceover.wav", final_audio, sample_rate)
+        print(f"Saved /kaggle/working/voiceover.wav ({{len(final_audio)/sample_rate:.2f}}s) successfully!", flush=True)
 
 
 if __name__ == "__main__":
@@ -436,7 +562,7 @@ def _synthesize_kaggle_gpu(script: str, output_wav: Path) -> None:
         job_dir.mkdir(parents=True, exist_ok=True)
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        (job_dir / "tts_runner.py").write_text(_build_kaggle_single_pass_script(script), encoding="utf-8")
+        (job_dir / "tts_runner.py").write_text(_build_kaggle_dual_gpu_fast_script(script), encoding="utf-8")
 
         metadata = {
             "id": worker_kernel_id,
@@ -455,7 +581,7 @@ def _synthesize_kaggle_gpu(script: str, output_wav: Path) -> None:
         }
         (job_dir / "kernel-metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
 
-        print(f"[TTS-Kaggle] সিঙ্গেল-পাস GPU জব পুশ হচ্ছে: {worker_kernel_id} (Speaker: {QWEN_SPEAKER})...", flush=True)
+        print(f"[TTS-Kaggle] ফাস্ট ডুয়াল-GPU জব পুশ হচ্ছে: {worker_kernel_id} (Speaker: {QWEN_SPEAKER})...", flush=True)
         push_proc = subprocess.run(
             ["kaggle", "kernels", "push", "-p", str(job_dir)],
             env=env,
