@@ -47,10 +47,6 @@ def _list_unique_music_files() -> list[Path]:
 
 
 def mix_background_music(voice_wav: Path, output_wav: Path, work_dir: Path) -> Path:
-    """
-    Music/ ফোল্ডার থেকে রেনডমভাবে আলাদা আলাদা ব্যাকগ্রাউন্ড মিউজিক বেছে নেয়।
-    বড় ভিডিওতে একাধিক মিউজিক লাগলেও একই ভিডিওতে একই মিউজিক কখনোই দ্বিতীয়বার সিলেক্ট হবে না।
-    """
     vol_pct = max(0.0, min(100.0, float(MUSIC_VOLUME_PERCENT)))
     if vol_pct <= 0.0:
         print("[Music] MUSIC_VOLUME_PERCENT = 0% থাকায় ব্যাকগ্রাউন্ড মিউজিক স্কিপ করা হলো।", flush=True)
@@ -101,8 +97,7 @@ def mix_background_music(voice_wav: Path, output_wav: Path, work_dir: Path) -> P
     if total_music_dur < voice_dur - 1.0:
         print(
             f"[Music] সতর্কতা: Music/ ফোল্ডারের সব ইউনিক ট্র্যাক মিলিয়ে {total_music_dur:.1f}s হয়েছে "
-            f"(ভিডিওর দৈর্ঘ্য {voice_dur:.1f}s)। একই মিউজিক রিপিট না করতে বাকি অংশ মিউজিক ছাড়াই থাকবে "
-            "(Music/ ফোল্ডারে আরও কিছু ট্র্যাক যোগ করতে পারেন)।",
+            f"(ভিডিওর দৈর্ঘ্য {voice_dur:.1f}s)। একই মিউজিক রিপিট না করতে বাকি অংশ মিউজিক ছাড়াই থাকবে।",
             flush=True,
         )
 
@@ -131,10 +126,12 @@ def mix_background_music(voice_wav: Path, output_wav: Path, work_dir: Path) -> P
     fade_out_dur = min(2.5, max(0.5, total_music_dur * 0.15))
     fade_out_start = max(0.0, total_music_dur - fade_out_dur)
 
+    # প্রথমে loudnorm=-14 দিয়ে মিউজিককে ভয়েসের রেফারেন্সে এনে তারপর ফেড ও নির্ধারিত % ভলিউম প্রয়োগ
     music_filter = (
         ";".join(filter_parts)
         + f";{''.join(concat_inputs)}concat=n={len(selected_tracks)}:v=0:a=1,"
-        f"afade=t=in:st=0:d=1.2,"
+        f"loudnorm=I=-14:TP=-1.5:LRA=9,"
+        f"afade=t=in:st=0:d=1.5,"
         f"afade=t=out:st={fade_out_start:.3f}:d={fade_out_dur:.3f},"
         f"volume={vol_factor:.4f}[outm]"
     )
@@ -177,5 +174,5 @@ def mix_background_music(voice_wav: Path, output_wav: Path, work_dir: Path) -> P
     if proc_mix.returncode != 0 or not output_wav.exists():
         raise RuntimeError(f"ভয়েস ও মিউজিক মিক্সিং ব্যর্থ:\n{proc_mix.stderr[-1500:]}")
 
-    print(f"[Music] ভয়েস + {vol_pct:.0f}% ব্যাকগ্রাউন্ড মিউজিক সফলভাবে মিক্স হয়েছে!", flush=True)
+    print(f"[Music] ভয়েস + ভারসাম্যপূর্ণ {vol_pct:.0f}% ব্যাকগ্রাউন্ড মিউজিক সফলভাবে মিক্স হয়েছে!", flush=True)
     return output_wav
