@@ -143,7 +143,7 @@ def load_openrouter_models() -> list[str]:
 SOURCE_CHANNEL_URL = env_str("SOURCE_CHANNEL_URL", "")
 YOUTUBE_API_KEY = env_str("YOUTUBE_API_KEY", "")
 CHANNEL_MAX_SCAN_VIDEOS = env_int("CHANNEL_MAX_SCAN_VIDEOS", 500)
-CHANNEL_MIN_DURATION_SEC = env_int("CHANNEL_MIN_DURATION_SEC", 65)
+CHANNEL_MIN_DURATION_SEC = env_int("CHANNEL_MIN_DURATION_SEC", 185)
 
 # --- Background Music Config ---
 MUSIC_VOLUME_PERCENT = env_float("MUSIC_VOLUME_PERCENT", 20.0)
@@ -151,50 +151,48 @@ MUSIC_ALLOW_REPEAT = env_bool("MUSIC_ALLOW_REPEAT", False)
 
 # --- Video & Background Gameplay Config ---
 BG_VIDEO_SOURCE = env_str("BG_VIDEO_SOURCE", "gdrive").lower()
-BG_MIN_DURATION_SEC = env_int("BG_MIN_DURATION_SEC", 185)  # ৩ মিনিটের কম (#shorts এড়াতে) ব্যাকগ্রাউন্ড নেবে না
+BG_MIN_DURATION_SEC = env_int("BG_MIN_DURATION_SEC", 185)
+BG_MIN_HEIGHT = env_int("BG_MIN_HEIGHT", 720)
 VIDEO_WIDTH = env_int("VIDEO_WIDTH", 1920)
 VIDEO_HEIGHT = env_int("VIDEO_HEIGHT", 1080)
 VIDEO_FPS = env_int("VIDEO_FPS", 30)
 FFMPEG_PRESET = env_str("FFMPEG_PRESET", "veryfast")
-FFMPEG_CRF = env_int("FFMPEG_CRF", 22)
+FFMPEG_CRF = env_int("FFMPEG_CRF", 19)
 BG_TRIM_EDGE_SEC = env_float("BG_TRIM_EDGE_SEC", 10.0)
 BG_DELETE_THRESHOLD_SEC = env_float("BG_DELETE_THRESHOLD_SEC", 60.0)
 BG_LONG_VIDEO_MIN_SEC = env_float("BG_LONG_VIDEO_MIN_SEC", 3600.0)
 ALLOW_BG_LOOP = env_bool("ALLOW_BG_LOOP", True)
 MIRROR_BG_VIDEO = env_bool("MIRROR_BG_VIDEO", False)
 
-# --- Subtitle Config ---
+# --- Subtitle Config (প্রফেশনাল ২-৩ শব্দের ফ্রেজ + রিয়েল-টাইম Active Word Highlight) ---
 SUBTITLE_ENABLED = env_bool("SUBTITLE_ENABLED", True)
 SUBTITLE_MODEL = env_str("SUBTITLE_MODEL", "base.en")
-SUBTITLE_MAX_WORDS = env_int("SUBTITLE_MAX_WORDS", 1)
-SUBTITLE_FONT_SIZE = env_int("SUBTITLE_FONT_SIZE", 92)
-SUBTITLE_MARGIN_V = env_int("SUBTITLE_MARGIN_V", 135)
+SUBTITLE_MAX_WORDS = env_int("SUBTITLE_MAX_WORDS", 3)   # ৩ শব্দের স্থির ও প্রফেশনাল ফ্রেজ
+SUBTITLE_FONT_SIZE = env_int("SUBTITLE_FONT_SIZE", 72)  # পরিপাটি ও ব্যালেন্সড সাইজ
+SUBTITLE_MARGIN_V = env_int("SUBTITLE_MARGIN_V", 115)
 
 # --- Thumbnail Config ---
 THUMBNAIL_BLUR_RADIUS = env_int("THUMBNAIL_BLUR_RADIUS", 38)
 THUMBNAIL_BRIGHTNESS = env_float("THUMBNAIL_BRIGHTNESS", 0.38)
 
-# --- TTS & Natural Voice Pacing Config ---
-AUDIO_SPEED = env_float("AUDIO_SPEED", 1.05)
+# --- TTS & Natural American Voice Config ---
+AUDIO_SPEED = env_float("AUDIO_SPEED", 1.0)
 TTS_ENGINE = env_str("TTS_ENGINE", "auto")
 KAGGLE_USERNAME = env_str("KAGGLE_USERNAME", "")
 KAGGLE_KEY = env_str("KAGGLE_KEY", "")
 KAGGLE_API_TOKEN = env_str("KAGGLE_API_TOKEN", "")
 KAGGLE_CACHE_KERNEL_SLUG = env_str("KAGGLE_CACHE_KERNEL_SLUG", "qwen3-tts-model-cache")
 KAGGLE_KERNEL_SLUG = env_str("KAGGLE_KERNEL_SLUG", "yt-monologue-qwen3-tts-worker")
-KAGGLE_TIMEOUT_SEC = env_int("KAGGLE_TIMEOUT_SEC", 1800)
+KAGGLE_TIMEOUT_SEC = env_int("KAGGLE_TIMEOUT_SEC", 2700)
 
 QWEN_TTS_MODEL = env_str("QWEN_TTS_MODEL", "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice")
-QWEN_SPEAKER = env_str("QWEN_SPEAKER", "Ryan")
-QWEN_INSTRUCT = env_str(
-    "QWEN_INSTRUCT",
-    "Speak naturally in a clear, friendly, conversational everyday tone at a normal pace.",
-)
+QWEN_SPEAKER = env_str("QWEN_SPEAKER", "Aiden")
+QWEN_INSTRUCT = env_str("QWEN_INSTRUCT", "")
 
 EDGE_TTS_VOICE = env_str("EDGE_TTS_VOICE", "en-US-AndrewMultilingualNeural")
-EDGE_TTS_RATE = env_str("EDGE_TTS_RATE", "+2%")
+EDGE_TTS_RATE = env_str("EDGE_TTS_RATE", "+0%")
 KOKORO_VOICE = env_str("KOKORO_VOICE", "am_michael")
-KOKORO_SPEED = env_float("KOKORO_SPEED", 1.02)
+KOKORO_SPEED = env_float("KOKORO_SPEED", 1.0)
 
 # --- Transcript & Network Config ---
 PROXY_URL = env_str("PROXY_URL", "")
