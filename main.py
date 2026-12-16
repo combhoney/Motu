@@ -24,7 +24,11 @@ from src.gdrive_uploader import (
     permanently_delete_bg_video,
     upload_to_gdrive,
 )
-from src.thumbnail_maker import create_modern_thumbnail
+from src.thumbnail_maker import (
+    create_modern_thumbnail,
+    list_thumbnail_backgrounds,
+    list_thumbnail_fonts,
+)
 from src.transcript import extract_video_id, get_transcript
 from src.tts_engine import synthesize_speech
 from src.video_maker import create_gameplay_video
@@ -111,6 +115,14 @@ def main() -> int:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     history = load_history()
 
+    # শুরুতেই থাম্বনেইলের Backgrounds এবং Fonts ফোল্ডার চেক
+    if not list_thumbnail_backgrounds():
+        print("[Main] Backgrounds/ ফোল্ডারে কোনো ছবি পাওয়া যায়নি। কাজ শেষ।", flush=True)
+        return 1
+    if not list_thumbnail_fonts():
+        print("[Main] Fonts/ ফোল্ডারে কোনো .ttf বা .otf ফন্ট পাওয়া যায়নি। কাজ শেষ।", flush=True)
+        return 1
+
     target = _select_next_target(history)
     if not target:
         print("[Main] Link.txt বা চ্যানেলে প্রসেস করার মতো নতুন কোনো ভিডিও পাওয়া যায়নি। কাজ শেষ।", flush=True)
@@ -159,13 +171,11 @@ def main() -> int:
         history=history,
     )
 
-    # ৫. ৮০% ব্লার ডার্ক ব্যাকগ্রাউন্ড + রেনডম এক-কালার মডার্ন লাইট টেক্সট থাম্বনেইল তৈরি
+    # ৫. Backgrounds/ ও Fonts/ থেকে রেনডম ব্যাকগ্রাউন্ড + ২ ফন্টের ৮০% ডার্ক রেড & কালো থাম্বনেইল তৈরি
     thumb_path = OUTPUT_DIR / f"{video_id}_thumb.jpg"
     create_modern_thumbnail(
-        video_path=bg_plan["thumb_source_video"],
         slogan=content["thumbnail_slogan"],
         output_jpg=thumb_path,
-        seek_sec=bg_plan["thumb_seek_sec"],
     )
 
     if SKIP_UPLOAD:
