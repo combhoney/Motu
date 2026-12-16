@@ -19,6 +19,7 @@ from src.config import (
     BG_DELETE_THRESHOLD_SEC,
     BG_LONG_VIDEO_MIN_SEC,
     BG_MIN_DURATION_SEC,
+    BG_MIN_HEIGHT,
     BG_TRIM_EDGE_SEC,
     BG_VIDEO_SOURCE,
     FFMPEG_CRF,
@@ -41,24 +42,35 @@ from src.music_maker import mix_background_music
 from src.subtitle_maker import generate_animated_ass_subtitles
 
 
-def _get_media_duration(target: str) -> float:
+def _get_media_info(target: str) -> tuple[float, int, int]:
     cmd = [
         "ffprobe",
         "-v",
         "error",
+        "-select_streams",
+        "v:0",
         "-show_entries",
-        "format=duration",
+        "stream=width,height:format=duration",
         "-of",
         "json",
         target,
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
-        raise RuntimeError(f"ffprobe দিয়ে ভিডিওর ডিউরেশন মাপা যায়নি: {proc.stderr}")
+        raise RuntimeError(f"ffprobe দিয়ে ভিডিওর তথ্য পড়া যায়নি: {proc.stderr}")
     data = json.loads(proc.stdout or "{}")
-    dur = float((data.get("format") or {}).get("duration", 0.0))
+    dur = float((data.get("format") or {}).get("duration") or 0.0)
+    streams = data.get("streams") or []
+    v_stream = streams[0] if streams else {}
+    width = int(v_stream.get("width") or 0)
+    height = int(v_stream.get("height") or 0)
     if dur <= 0:
         raise RuntimeError("ভিডিওটির ডিউরেশন সঠিক নয়।")
+    return dur, width, height
+
+
+def _get_media_duration(target: str) -> float:
+    dur, _, _ = _get_media_info(target)
     return dur
 
 
@@ -67,12 +79,12 @@ def _prepare_mastered_audio(raw_wav: Path, mastered_wav: Path) -> float:
     filters = []
     if abs(speed - 1.0) > 0.005:
         filters.append(f"atempo={speed:.4f}")
+    # শেষে ০.৭০ সেকেন্ড স্মুথ টেইল যোগ যাতে ভিডিও শেষ শব্দের সাথেই হুট করে না কাটে
     filters.extend([
-        "highpass=f=70",
-        "equalizer=f=180:t=q:w=1.2:g=2.0",
-        "equalizer=f=3500:t=q:w=1.5:g=1.5",
+        "highpass=f=65",
         "loudnorm=I=-14:TP=-1.5:LRA=9",
         "aresample=48000",
+        "apad=pad_dur=0.70",
     ])
     af_chain = ",".join(filters)
 
@@ -89,7 +101,7 @@ def _prepare_mastered_audio(raw_wav: Path, mastered_wav: Path) -> float:
         "2",
         str(mastered_wav),
     ]
-    print(f"[Audio] স্টুডিও মাস্টারিং ও স্পিড ({speed:.2f}x) প্রয়োগ হচ্ছে...", flush=True)
+    print(f"[Audio] পরিচ্ছন্ন মাস্টারিং ও স্পিড ({speed:.2f}x) প্রয়োগ হচ্ছে...", flush=True)
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         raise RuntimeError(f"FFmpeg অডিও মাস্টারিং ব্যর্থ:\n{proc.stderr[-1500:]}")
@@ -273,11 +285,15 @@ def _download_youtube_cc_clip(
 ) -> Path:
     with tempfile.TemporaryDirectory() as tmpdir:
         clients = "web,mweb" if YOUTUBE_COOKIES else "android_vr,web,mweb"
+        fmt_selector = (
+            "bv*[height=1080]/bv*[height>=720][height<=1080]/"
+            "bv*[height>=720]/best[height>=720][height<=1080]/bv*"
+        )
         cmd = [
             "yt-dlp",
             "--no-warnings",
             "-f",
-            "bv*[height<=1080][ext=mp4]/bv*[height<=1080]/best[height<=1080]/bv*",
+            fmt_selector,
             "--extractor-args",
             f"youtube:player_client={clients}",
             "-o",
@@ -364,7 +380,7 @@ def _select_and_download_youtube_cc_clips(
 
         start_sec, use_dur, _ = window
         print(
-            f"[CC-BG] নিশ্চিত Creative Commons! ডাউনলোড হচ্ছে: {vid} | দৈর্ঘ্য: {full_dur/60:.1f}m | "
+            f"[CC-BG] নিশ্চিত Creative Commons! HD ডাউনলোড হচ্ছে: {vid} | দৈর্ঘ্য: {full_dur/60:.1f}m | "
             f"অংশ: {start_sec/60:.2f}m -> {(start_sec + use_dur)/60:.2f}m ({use_dur:.1f}s)",
             flush=True,
         )
@@ -374,7 +390,6 @@ def _select_and_download_youtube_cc_clips(
         local_start = start_sec
         last_err_text = ""
 
-        # ২০+ মিনিটের বড় ভিডিও হলে শুধু নির্ধারিত সেকশন ডাউনলোডের চেষ্টা
         if full_dur >= 1200.0:
             try:
                 local_path = _download_youtube_cc_clip(
@@ -401,19 +416,28 @@ def _select_and_download_youtube_cc_clips(
                 consecutive_bot_blocks = 0
             except Exception as dl_err:
                 err_msg = f"{last_err_text} {dl_err}".strip()
-                print(
-                    f"[CC-BG] ভিডিওটি ডাউনলোড ব্যর্থ হয়েছে ({vid}): {dl_err}",
-                    flush=True,
-                )
+                print(f"[CC-BG] ভিডিওটি ডাউনলোড ব্যর্থ হয়েছে ({vid}): {dl_err}", flush=True)
                 if "confirm you" in err_msg.lower() or "not a bot" in err_msg.lower() or "403" in err_msg:
                     consecutive_bot_blocks += 1
                     if consecutive_bot_blocks >= 3:
                         raise RuntimeError(
-                            "GitHub Actions আইপিকে YouTube বট হিসেবে ব্লক করছে ('Sign in to confirm you're not a bot')। "
-                            "সমাধানের জন্য অবশ্যই YOUTUBE_COOKIES (ডামি Gmail-এর Incognito cookies.txt) "
-                            "অথবা PROXY_URL (Residential Proxy) সিক্রেট যোগ করুন।"
+                            "GitHub Actions আইপিকে YouTube বট হিসেবে ব্লক করছে। "
+                            "YOUTUBE_COOKIES আপডেট করুন অথবা PROXY_URL সিক্রেট দিন।"
                         )
                 continue
+
+        try:
+            _, dl_w, dl_h = _get_media_info(str(local_path))
+            print(f"[CC-BG] ডাউনলোডকৃত রেজল্যুশন: {dl_w}x{dl_h}", flush=True)
+            if dl_h and dl_h < BG_MIN_HEIGHT:
+                print(
+                    f"[CC-BG] রেজল্যুশন {dl_h}p (< {BG_MIN_HEIGHT}p) খুব কম হওয়ায় স্কিপ করা হলো: {vid}",
+                    flush=True,
+                )
+                local_path.unlink(missing_ok=True)
+                continue
+        except Exception as probe_err:
+            print(f"[CC-BG] রেজল্যুশন প্রোব সতর্কতা ({vid}): {probe_err}", flush=True)
 
         consecutive_bot_blocks = 0
         segments.append(
@@ -438,8 +462,7 @@ def _select_and_download_youtube_cc_clips(
 
     if not segments:
         raise RuntimeError(
-            "YouTube চ্যানেল থেকে কোনো উপযুক্ত Creative Commons ব্যাকগ্রাউন্ড ভিডিও ডাউনলোড করা যায়নি! "
-            "YOUTUBE_COOKIES অথবা PROXY_URL সিক্রেট যোগ করে আবার চেষ্টা করুন।"
+            "YouTube চ্যানেল থেকে কোনো উপযুক্ত HD Creative Commons ব্যাকগ্রাউন্ড ভিডিও ডাউনলোড করা যায়নি!"
         )
 
     if remaining > 0.5:
