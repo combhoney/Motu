@@ -79,7 +79,6 @@ def _prepare_mastered_audio(raw_wav: Path, mastered_wav: Path) -> float:
     filters = []
     if abs(speed - 1.0) > 0.005:
         filters.append(f"atempo={speed:.4f}")
-    # শেষে ০.৭০ সেকেন্ড স্মুথ টেইল যোগ যাতে ভিডিও শেষ শব্দের সাথেই হুট করে না কাটে
     filters.extend([
         "highpass=f=65",
         "loudnorm=I=-14:TP=-1.5:LRA=9",
@@ -284,26 +283,29 @@ def _download_youtube_cc_clip(
     end_sec: float | None = None,
 ) -> Path:
     with tempfile.TemporaryDirectory() as tmpdir:
-        clients = "web,mweb" if YOUTUBE_COOKIES else "android_vr,web,mweb"
+        # কোনো player_client জোর করা হবে না — yt-dlp (Deno + bgutil) নিজেই সেরা HD ক্লায়েন্ট বেছে নেবে
+        # এবং ৩৬০p বাদ দিয়ে অন্তত ৭২০p/১০৮০p (DASH bv* অথবা m3u8 b) নিশ্চিত করা হয়েছে
         fmt_selector = (
-            "bv*[height=1080]/bv*[height>=720][height<=1080]/"
-            "bv*[height>=720]/best[height>=720][height<=1080]/bv*"
+            "bv*[height=1080]/b[height=1080]/"
+            "bv*[height>=720][height<=1080]/b[height>=720][height<=1080]/"
+            "bv*[height>=720]/b[height>=720]"
         )
         cmd = [
             "yt-dlp",
             "--no-warnings",
             "-f",
             fmt_selector,
-            "--extractor-args",
-            f"youtube:player_client={clients}",
             "-o",
             str(out_template),
         ]
         if start_sec is not None and end_sec is not None:
             cmd.extend(["--download-sections", f"*{start_sec:.2f}-{end_sec:.2f}"])
 
-        if shutil.which("node"):
+        if shutil.which("deno"):
+            cmd.extend(["--js-runtimes", "deno"])
+        elif shutil.which("node"):
             cmd.extend(["--js-runtimes", "node"])
+
         if PROXY_URL:
             cmd.extend(["--proxy", PROXY_URL])
         if YOUTUBE_COOKIES:
@@ -314,7 +316,7 @@ def _download_youtube_cc_clip(
         cmd.append(video_url)
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
         if proc.returncode != 0:
-            raise RuntimeError(proc.stderr[-1000:])
+            raise RuntimeError(proc.stderr[-1200:])
 
         parent = out_template.parent
         prefix = out_template.name.split(".")[0]
@@ -343,11 +345,17 @@ def _select_and_download_youtube_cc_clips(
     remaining = audio_duration
     segments: list[dict] = []
     used_youtube_items: dict[str, dict] = {}
-    consecutive_bot_blocks = 0
+    consecutive_failures = 0
+    max_attempts = 10
 
     for idx, cand in enumerate(candidates):
         if remaining <= 0.05:
             break
+        if consecutive_failures >= max_attempts:
+            raise RuntimeError(
+                f"পরপর {max_attempts}টি ভিডিওতেই HD (720p/1080p) পাওয়া যায়নি বা ডাউনলোড ব্যর্থ হয়েছে। "
+                "YOUTUBE_COOKIES নতুন করে আপডেট করুন অথবা PROXY_URL ব্যবহার করুন।"
+            )
 
         vid = cand["video_id"]
         v_url = cand["url"]
@@ -413,17 +421,10 @@ def _select_and_download_youtube_cc_clips(
             try:
                 local_path = _download_youtube_cc_clip(v_url, out_tmpl)
                 local_start = start_sec
-                consecutive_bot_blocks = 0
             except Exception as dl_err:
                 err_msg = f"{last_err_text} {dl_err}".strip()
-                print(f"[CC-BG] ভিডিওটি ডাউনলোড ব্যর্থ হয়েছে ({vid}): {dl_err}", flush=True)
-                if "confirm you" in err_msg.lower() or "not a bot" in err_msg.lower() or "403" in err_msg:
-                    consecutive_bot_blocks += 1
-                    if consecutive_bot_blocks >= 3:
-                        raise RuntimeError(
-                            "GitHub Actions আইপিকে YouTube বট হিসেবে ব্লক করছে। "
-                            "YOUTUBE_COOKIES আপডেট করুন অথবা PROXY_URL সিক্রেট দিন।"
-                        )
+                print(f"[CC-BG] HD ফরম্যাট/ডাউনলোড ব্যর্থ হয়েছে ({vid}): {dl_err}", flush=True)
+                consecutive_failures += 1
                 continue
 
         try:
@@ -435,11 +436,12 @@ def _select_and_download_youtube_cc_clips(
                     flush=True,
                 )
                 local_path.unlink(missing_ok=True)
+                consecutive_failures += 1
                 continue
         except Exception as probe_err:
             print(f"[CC-BG] রেজল্যুশন প্রোব সতর্কতা ({vid}): {probe_err}", flush=True)
 
-        consecutive_bot_blocks = 0
+        consecutive_failures = 0
         segments.append(
             {
                 "remote_name": vid,
