@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
+import requests
 from googleapiclient.discovery import build
 
 from src.config import (
@@ -23,10 +24,42 @@ from src.config import (
 )
 
 
+def is_short_metadata(title: str, description: str = "", tags: list[str] | None = None) -> bool:
+    """
+    টাইটেল, ডেসক্রিপশন বা ট্যাগে #short / #shorts থাকলে True রিটার্ন করে।
+    """
+    combined = f"{title or ''}\n{description or ''}".lower()
+    if re.search(r"#shorts?\b", combined):
+        return True
+    if tags:
+        for t in tags:
+            tl = str(t).strip().lower()
+            if tl in ("short", "shorts", "#short", "#shorts"):
+                return True
+    return False
+
+
+def _is_youtube_short_url(video_id: str) -> bool:
+    """
+    youtube.com/shorts/<id> চেক করে:
+    YouTube যদি রিডাইরেক্ট না করে 200 OK দেয়, তবে সেটি নিশ্চিতভাবেই একটি Short।
+    রিডাইরেক্ট (303 -> /watch?v=...) হলে সেটি লং-ফরমেট ভিডিও।
+    """
+    try:
+        resp = requests.head(
+            f"https://www.youtube.com/shorts/{video_id}",
+            allow_redirects=False,
+            timeout=10,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+        )
+        if resp.status_code == 200:
+            return True
+    except Exception:
+        pass
+    return False
+
+
 def is_blocked_bg_title(title: str) -> bool:
-    """
-    ব্যাকগ্রাউন্ড ভিডিওর টাইটেলে 'GTA' বা '#shorts'/'#short' থাকলে True রিটার্ন করে।
-    """
     if not title:
         return False
     low = title.lower()
@@ -74,6 +107,7 @@ def load_history() -> dict:
         "channels": {},
         "processed_video_ids": [],
         "processed_links": [],
+        "skipped_short_ids": [],
         "bg_channels": {},
         "used_bg_video_ids": [],
         "used_bg_videos": [],
@@ -111,6 +145,7 @@ def _fetch_popular_via_youtube_api(
     require_cc: bool = False,
     min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
     filter_blocked_titles: bool = False,
+    exclude_shorts: bool = True,
 ) -> tuple[str, list[dict]]:
     if not YOUTUBE_API_KEY:
         raise RuntimeError("YOUTUBE_API_KEY সেট করা নেই।")
@@ -167,7 +202,9 @@ def _fetch_popular_via_youtube_api(
             break
 
     popular_list: list[dict] = []
+    skipped_shorts = 0
     skipped_blocked = 0
+
     for i in range(0, len(video_ids), 50):
         batch = video_ids[i : i + 50]
         v_resp = (
@@ -184,6 +221,13 @@ def _fetch_popular_via_youtube_api(
                 continue
 
             v_title = str(snippet.get("title", ""))
+            v_desc = str(snippet.get("description", ""))
+            v_tags = snippet.get("tags") or []
+
+            if exclude_shorts and is_short_metadata(v_title, v_desc, v_tags):
+                skipped_shorts += 1
+                continue
+
             if filter_blocked_titles and is_blocked_bg_title(v_title):
                 skipped_blocked += 1
                 continue
@@ -194,6 +238,8 @@ def _fetch_popular_via_youtube_api(
 
             dur_sec = _parse_iso8601_duration((v.get("contentDetails") or {}).get("duration", ""))
             if dur_sec < min_duration_sec:
+                if exclude_shorts:
+                    skipped_shorts += 1
                 continue
 
             views = int((v.get("statistics") or {}).get("viewCount", 0) or 0)
@@ -213,9 +259,14 @@ def _fetch_popular_via_youtube_api(
     for rank_idx, entry in enumerate(popular_list, start=1):
         entry["rank"] = rank_idx
 
-    label = "Creative Commons" if require_cc else "Popular"
-    extra_msg = f" (GTA/#shorts স্কিপ: {skipped_blocked}টি)" if skipped_blocked else ""
-    print(f"[Channel] '{channel_title}' থেকে মোট {len(popular_list)}টি {label} ভিডিও সাজানো হয়েছে{extra_msg}।", flush=True)
+    label = "Creative Commons Long" if require_cc else "Popular Long-Format"
+    print(
+        f"[Channel] '{channel_title}' থেকে {len(popular_list)}টি {label} ভিডিও পাওয়া গেছে "
+        f"(Shorts/<{min_duration_sec}s বাদ: {skipped_shorts}টি"
+        + (f", ব্লকড টাইটেল বাদ: {skipped_blocked}টি" if skipped_blocked else "")
+        + ")।",
+        flush=True,
+    )
     return channel_id, popular_list
 
 
@@ -223,8 +274,10 @@ def _fetch_popular_via_yt_dlp(
     channel_url: str,
     min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
     filter_blocked_titles: bool = False,
+    exclude_shorts: bool = True,
 ) -> tuple[str, list[dict]]:
     norm_url = normalize_channel_key(channel_url)
+    # /videos ট্যাব শুধু লং-ফরমেট ভিডিও দেখায় (/shorts ট্যাব বাদ দিয়ে)
     target_url = f"{norm_url}/videos" if not norm_url.endswith("/videos") else norm_url
 
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -249,7 +302,7 @@ def _fetch_popular_via_yt_dlp(
             cmd.extend(["--cookies", str(c_file)])
 
         cmd.append(target_url)
-        print(f"[Channel] yt-dlp দিয়ে চ্যানেলের ভিডিও তালিকা আনা হচ্ছে: {target_url}", flush=True)
+        print(f"[Channel] yt-dlp দিয়ে লং-ফরমেট ভিডিও তালিকা আনা হচ্ছে: {target_url}", flush=True)
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
         if proc.returncode != 0 or not proc.stdout.strip():
             raise RuntimeError(
@@ -268,6 +321,8 @@ def _fetch_popular_via_yt_dlp(
             if not vid or len(vid) != 11:
                 continue
             v_title = str(e.get("title") or "")
+            if exclude_shorts and is_short_metadata(v_title):
+                continue
             if filter_blocked_titles and is_blocked_bg_title(v_title):
                 continue
             dur_sec = int(e.get("duration") or 0)
@@ -291,7 +346,7 @@ def _fetch_popular_via_yt_dlp(
         for rank_idx, entry in enumerate(popular_list, start=1):
             entry["rank"] = rank_idx
 
-        print(f"[Channel] yt-dlp থেকে {len(popular_list)}টি ভিডিও পাওয়া গেছে।", flush=True)
+        print(f"[Channel] yt-dlp থেকে {len(popular_list)}টি লং-ফরমেট ভিডিও পাওয়া গেছে।", flush=True)
         return channel_id, popular_list
 
 
@@ -300,6 +355,7 @@ def _fetch_channel_popular_videos(
     require_cc: bool = False,
     min_duration_sec: int = CHANNEL_MIN_DURATION_SEC,
     filter_blocked_titles: bool = False,
+    exclude_shorts: bool = True,
 ) -> tuple[str, list[dict]]:
     if YOUTUBE_API_KEY:
         try:
@@ -308,6 +364,7 @@ def _fetch_channel_popular_videos(
                 require_cc=require_cc,
                 min_duration_sec=min_duration_sec,
                 filter_blocked_titles=filter_blocked_titles,
+                exclude_shorts=exclude_shorts,
             )
         except Exception as api_err:
             print(f"[Channel] YouTube Data API ব্যর্থ হয়েছে ({api_err}), yt-dlp চেষ্টা করা হচ্ছে...", flush=True)
@@ -316,6 +373,7 @@ def _fetch_channel_popular_videos(
         channel_url,
         min_duration_sec=min_duration_sec,
         filter_blocked_titles=filter_blocked_titles,
+        exclude_shorts=exclude_shorts,
     )
 
 
@@ -330,7 +388,23 @@ def _is_cache_fresh(cached_at_iso: str, max_days: int = 14) -> bool:
         return False
 
 
+def _is_valid_long_candidate(item: dict, processed_ids: set[str], skipped_shorts: set[str]) -> bool:
+    vid = str(item.get("video_id", ""))
+    if not vid or vid in processed_ids or vid in skipped_shorts:
+        return False
+    dur = int(item.get("duration_sec") or 0)
+    if dur > 0 and dur < CHANNEL_MIN_DURATION_SEC:
+        return False
+    if is_short_metadata(str(item.get("title", ""))):
+        return False
+    return True
+
+
 def pick_next_popular_video_from_channel(channel_url: str, history: dict) -> dict | None:
+    """
+    সোর্স চ্যানেলের Most Popular তালিকা থেকে শুধুমাত্র লং-ফরমেট (Shorts বাদ দিয়ে)
+    পরবর্তী অব্যবহৃত ভিডিও বাছাই করে।
+    """
     ch_key = normalize_channel_key(channel_url)
     channels_map = history.setdefault("channels", {})
     ch_state = channels_map.get(ch_key) or {}
@@ -338,9 +412,19 @@ def pick_next_popular_video_from_channel(channel_url: str, history: dict) -> dic
     last_rank = int(ch_state.get("last_popular_rank", 0) or 0)
     queue: list[dict] = ch_state.get("popular_queue") or []
     processed_ids = set(history.get("processed_video_ids") or [])
+    skipped_shorts = set(history.get("skipped_short_ids") or [])
 
-    if not queue or not _is_cache_fresh(str(ch_state.get("cached_at", ""))):
-        channel_id, queue = _fetch_channel_popular_videos(channel_url, require_cc=False)
+    # পুরোনো ক্যাশে ছোট (Shorts) ভিডিও থেকে গেলে বা মেয়াদোত্তীর্ণ হলে রিফ্রেশ করা
+    has_old_short_cache = any(
+        0 < int(it.get("duration_sec") or 0) < CHANNEL_MIN_DURATION_SEC for it in queue
+    )
+    if not queue or has_old_short_cache or not _is_cache_fresh(str(ch_state.get("cached_at", ""))):
+        channel_id, queue = _fetch_channel_popular_videos(
+            channel_url,
+            require_cc=False,
+            min_duration_sec=CHANNEL_MIN_DURATION_SEC,
+            exclude_shorts=True,
+        )
         ch_state = {
             "channel_id": channel_id,
             "last_popular_rank": last_rank,
@@ -350,32 +434,31 @@ def pick_next_popular_video_from_channel(channel_url: str, history: dict) -> dic
         }
         channels_map[ch_key] = ch_state
 
-    for item in queue:
-        rank = int(item.get("rank", 0))
-        vid = str(item.get("video_id", ""))
-        if rank > last_rank and vid and vid not in processed_ids:
-            return {
-                "channel_key": ch_key,
-                "rank": rank,
-                "video_id": vid,
-                "url": item["url"],
-                "title": item.get("title", ""),
-                "view_count": item.get("view_count", 0),
-                "history_ref": history,
-            }
+    ordered_candidates = [
+        item for item in queue if int(item.get("rank", 0)) > last_rank and _is_valid_long_candidate(item, processed_ids, skipped_shorts)
+    ] + [
+        item for item in queue if int(item.get("rank", 0)) <= last_rank and _is_valid_long_candidate(item, processed_ids, skipped_shorts)
+    ]
 
-    for item in queue:
+    for item in ordered_candidates:
         vid = str(item.get("video_id", ""))
-        if vid and vid not in processed_ids:
-            return {
-                "channel_key": ch_key,
-                "rank": int(item.get("rank", 0)),
-                "video_id": vid,
-                "url": item["url"],
-                "title": item.get("title", ""),
-                "view_count": item.get("view_count", 0),
-                "history_ref": history,
-            }
+        # রিয়েল-টাইম /shorts/<id> রিডাইরেক্ট যাচাই
+        if _is_youtube_short_url(vid):
+            print(f"[Channel] {vid} একটি YouTube Short হওয়ায় স্কিপ করা হলো।", flush=True)
+            history.setdefault("skipped_short_ids", []).append(vid)
+            skipped_shorts.add(vid)
+            continue
+
+        return {
+            "channel_key": ch_key,
+            "rank": int(item.get("rank", 0)),
+            "video_id": vid,
+            "url": item["url"],
+            "title": item.get("title", ""),
+            "view_count": item.get("view_count", 0),
+            "duration_sec": int(item.get("duration_sec") or 0),
+            "history_ref": history,
+        }
 
     return None
 
@@ -488,6 +571,7 @@ def get_cc_popular_candidates(channel_urls: list[str], history: dict) -> list[di
                 require_cc=bool(YOUTUBE_API_KEY),
                 min_duration_sec=min_dur,
                 filter_blocked_titles=True,
+                exclude_shorts=True,
             )
             ch_state = {
                 "channel_id": channel_id,
