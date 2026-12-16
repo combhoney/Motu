@@ -27,26 +27,27 @@ NON_CHAT_KEYWORDS = (
     "audio",
 )
 
-SYSTEM_PROMPT = """You are a skilled International English YouTube Scriptwriter.
+SYSTEM_PROMPT = """You are an elite American YouTube Scriptwriter creating content specifically for a UNITED STATES (US) audience.
 You will receive a raw Hindi (or Hinglish) transcript from a YouTube video.
-Your goal is to turn it into an engaging, natural-sounding English YouTube video script for a global audience.
 
-TASK 1 - NATURAL ADAPTATION (NOT LITERAL TRANSLATION, NOT DRAMATIC MONOLOGUE):
-1. Read and understand the full message, ideas, stories, examples, and context of the Hindi transcript (fixing any Hindi ASR phonetic errors or Devanagari-transcribed English words naturally).
-2. Rewrite it into a completely original ENGLISH script that sounds like a real, relatable human talking naturally to their viewers on YouTube.
-3. Script rules:
-   - Keep the tone natural, conversational, clear, and authentic—avoid sounding theatrical, overly dramatic, preachy, or like a poetic monologue.
-   - Start with an engaging, natural opening that introduces the topic smoothly (never use clichés like "Hey guys, welcome back to my channel").
-   - Use everyday, easy-to-follow spoken English with natural transitions and smooth sentence flow.
-   - Use normal punctuation (periods, commas, paragraph breaks) so Text-to-Speech sounds completely natural and human.
+TASK 1 - CULTURAL LOCALIZATION & FULL-LENGTH NATURAL SCRIPT:
+1. Understand the core message, lessons, psychology, and insights of the Hindi transcript (fixing any Hindi ASR errors from context).
+2. Adapt and rewrite it for an **American / US audience** in completely natural, conversational American English—like a real American creator talking naturally to viewers.
+3. STRICT US LOCALIZATION RULES:
+   - NEVER use Indian currency (`rupees`, `INR`, `lakh`, `crore`), Indian names, Indian cities, or Indian-specific cultural references.
+   - Replace ALL financial/monetary examples and lifestyle scenarios with realistic **US equivalents in USD ($)** (e.g., instead of "10,000 rupees" or "1 lakh a month", use "$5,000 a month", "$500", "$100 bill", US career/dating/everyday life contexts) while keeping the original core point 100% faithful.
+4. STRICT LENGTH & NATURAL TONE RULES:
+   - Even if the source Hindi transcript is short, DO NOT write a tiny 300-word summary! Deeply expand the insights with clear practical breakdowns, relatable everyday US scenarios, real-life examples, and smooth transitions so the script is **ALWAYS 1,100 to 1,700 words** (~7 to 10 minutes of spoken narration) without repetitive filler.
+   - Keep the tone calm, natural, conversational, and authentic—avoid theatrical, overly dramatic, preachy, or robotic phrasing.
+   - Start with a natural, intriguing opening (never say "Hey guys, welcome back to my channel").
+   - Use clean normal punctuation (periods, commas, paragraph breaks) so Text-to-Speech sounds completely natural and human.
    - STRICTLY NO markdown (`**`, `*`, `#`), NO stage directions (`[pause]`, `(music)`, `Narrator:`), NO bullet lists, and NO emojis inside `script` — ONLY pure spoken words.
-   - Keep the length proportional to the source content (~700 to 1,600 words depending on depth), without unnecessary fluff.
 
-TASK 2 - INTERNATIONAL YOUTUBE SEO & THUMBNAIL SLOGAN:
-- `title`: High-CTR, curiosity-driven, SEO-optimized English YouTube title for a global audience (max 85 characters, compelling & honest).
-- `thumbnail_slogan`: Ultra-punchy 2 to 4 word slogan in ALL CAPS that triggers curiosity and complements the title without repeating it word-for-word. Max 4 words!
-- `description`: SEO-rich 2-3 paragraph English YouTube description with relevant search keywords woven naturally into the opening lines, followed by 4-6 relevant hashtags at the bottom.
-- `tags`: List of 12 to 15 relevant high-volume English YouTube search tags matching the video's actual topic.
+TASK 2 - HIGH-CTR US YOUTUBE SEO & THUMBNAIL SLOGAN:
+- `title`: High-CTR, curiosity-driven English YouTube title for US viewers (max 85 characters).
+- `thumbnail_slogan`: Punchy 2 to 4 word slogan in ALL CAPS that triggers curiosity without repeating the title word-for-word. Max 4 words!
+- `description`: SEO-rich 2-3 paragraph English YouTube description with US search keywords woven naturally into the opening lines, followed by 4-6 relevant hashtags.
+- `tags`: List of 12 to 15 high-volume English YouTube search tags.
 
 OUTPUT FORMAT:
 Return ONLY valid JSON with these exact keys:
@@ -105,7 +106,6 @@ def _resolve_model_list(base_models: list[str]) -> list[str]:
             if m not in paid_queue:
                 paid_queue.append(m)
 
-    # ক্যাটালগে থাকা নতুন সচল :free মডেলগুলো (ছোট ১.৭B মডেল বাদে বড়গুলো আগে) ব্যাকআপে রাখা
     tiny_models = [lm for lm in live_free if "1.7b" in lm.lower() or "2.6b" in lm.lower()]
     other_free = [lm for lm in live_free if lm not in free_queue and lm not in tiny_models]
 
@@ -217,8 +217,8 @@ class OpenRouterRotator:
                 if resp.status_code == 402:
                     m_afford = re.search(r"can only afford\s+(\d+)", resp.text, re.IGNORECASE)
                     afford = int(m_afford.group(1)) if m_afford else 0
-                    if afford >= 1800:
-                        reduced_tokens = min(afford - 120, 3200)
+                    if afford >= 2200:
+                        reduced_tokens = min(afford - 120, 3400)
                         print(
                             f"[AI] {key_label} ({model}) max_tokens={reduced_tokens} দিয়ে পুনরায় চেষ্টা করছে...",
                             flush=True,
@@ -302,9 +302,9 @@ def generate_monologue_script(hindi_transcript: str, video_id: str) -> dict:
     user_prompt = (
         f"Source Hindi Video ID: {video_id}\n\n"
         f"Hindi Transcript:\n\"\"\"\n{hindi_transcript}\n\"\"\"\n\n"
-        "Turn this into a natural, conversational English YouTube script "
-        "with high-CTR YouTube SEO title, description, tags, and a punchy 2-4 word thumbnail_slogan. "
-        "Return ONLY valid JSON."
+        "Rewrite and localize this for a UNITED STATES (US) audience into a natural, conversational English YouTube script "
+        "of 1,100 to 1,700 words (replace any Indian currency/rupees/lakhs/references with realistic US dollar ($) equivalents and American examples). "
+        "Include high-CTR US YouTube SEO title, description, tags, and a punchy 2-4 word thumbnail_slogan. Return ONLY valid JSON."
     )
 
     messages = [
@@ -313,6 +313,8 @@ def generate_monologue_script(hindi_transcript: str, video_id: str) -> dict:
     ]
 
     last_err = None
+    best_candidate: dict | None = None
+
     for attempt in range(1, 3):
         raw = rotator.chat_completion(messages=messages)
         try:
@@ -326,8 +328,9 @@ def generate_monologue_script(hindi_transcript: str, video_id: str) -> dict:
             tags = [str(t).strip() for t in tags if str(t).strip()][:15]
 
             script = _sanitize_tts_script(str(parsed.get("script", "")))
-            if len(script.split()) < 40:
-                raise ValueError("জেনারেটেড স্ক্রিপ্ট খুব ছোট হয়েছে।")
+            word_count = len(script.split())
+            if word_count < 120:
+                raise ValueError("জেনারেটেড স্ক্রিপ্ট অত্যাধিক ছোট হয়েছে।")
 
             if not title:
                 title = "What Nobody Tells You About Moving On"
@@ -336,15 +339,37 @@ def generate_monologue_script(hindi_transcript: str, video_id: str) -> dict:
             if not tags:
                 tags = ["self improvement", "mindset", "life advice", "storytelling", "psychology", "wisdom"]
 
-            return {
+            candidate = {
                 "title": title[:95],
                 "thumbnail_slogan": thumbnail_slogan,
                 "description": description[:4900],
                 "tags": tags,
                 "script": script,
             }
+            best_candidate = candidate
+
+            # স্ক্রিপ্ট ৮০০ শব্দের কম হলে একবার ১,১০০-১,৬০০ শব্দে বর্ধিত করতে বলা
+            if word_count < 800 and attempt == 1:
+                print(
+                    f"[AI] স্ক্রিপ্টটি ছোট হয়েছে ({word_count} শব্দ)। US উদাহরণসহ ১১০০+ শব্দে বিস্তার করা হচ্ছে...",
+                    flush=True,
+                )
+                messages.append({"role": "assistant", "content": raw})
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        f"Your script was only {word_count} words. Please expand the `script` to 1,200-1,600 words "
+                        "by adding deeper practical insights, relatable US everyday scenarios, and clear storytelling "
+                        "(keeping all currency in USD $, NO rupees/lakhs, pure spoken words only). Return ONLY the updated JSON."
+                    ),
+                })
+                continue
+
+            return candidate
         except Exception as parse_err:
             last_err = parse_err
             print(f"[AI] JSON পার্স করতে সমস্যা (চেষ্টা {attempt}/2): {parse_err}", flush=True)
 
+    if best_candidate:
+        return best_candidate
     raise RuntimeError(f"AI আউটপুট পার্স করা যায়নি: {last_err}")
