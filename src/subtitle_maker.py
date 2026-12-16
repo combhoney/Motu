@@ -24,11 +24,14 @@ from src.config import (
 POPPINS_EXTRABOLD_URL = "https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf"
 MONTSERRAT_BOLD_URL = "https://github.com/googlefonts/montserrat/raw/master/fonts/ttf/Montserrat-Bold.ttf"
 
-# মডার্ন কালার কম্বিনেশন (ASS BGR ফরম্যাটে: &HAABBGGRR&)
-BASE_COLOR_ASS = "&H00FCFAF8&"
+# প্রফেশনাল মডার্ন কালার কম্বিনেশন (ASS BGR ফরম্যাটে: &HAABBGGRR&)
+# - বেস টেক্সট: পিওর হোয়াইট (#FFFFFF)
+# - যে শব্দটি ঠিক এখন বলা হচ্ছে: উজ্জ্বল গোল্ড-অ্যাম্বার (#FFD166)
+# - স্ট্রোক / বর্ডার: ডিপ অবসিডিয়ান (#0B0F17)
+BASE_COLOR_ASS = "&H00FFFFFF&"
 ACTIVE_COLOR_ASS = "&H0066D1FF&"
 OUTLINE_COLOR_ASS = "&H00170F0B&"
-SHADOW_COLOR_ASS = "&H96000000&"
+SHADOW_COLOR_ASS = "&HA0000000&"
 
 _ONES = [
     "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
@@ -65,44 +68,57 @@ def _token_to_mms_words(tok: str) -> list[str]:
     return parts if parts else ["*"]
 
 
+def _extract_clean_script_tokens(script_text: str) -> list[str]:
+    """
+    একা থাকা '—' / '-' / '–' চিহ্ন বাদ দেয় যাতে সাবটাইটেলে কেবল পরিচ্ছন্ন শব্দ আসে।
+    """
+    text = script_text.replace("—", " ").replace("–", " ")
+    tokens: list[str] = []
+    for raw in re.split(r"\s+", text.strip()):
+        tok = raw.strip()
+        if not tok:
+            continue
+        if re.fullmatch(r"[\-.,;:!?…\"'()]+", tok):
+            continue
+        tokens.append(tok)
+    return tokens
+
+
 def _prepare_subtitle_font(fonts_dir_out: Path) -> tuple[str, bool]:
     fonts_dir_out.mkdir(parents=True, exist_ok=True)
     FONTS_DIR.mkdir(parents=True, exist_ok=True)
 
     chosen_font: Path | None = None
+
+    # ১. প্রথমে Poppins-ExtraBold.ttf (ক্যাশ বা ডাউনলোড) অগ্রাধিকার দেওয়া
+    poppins_local = FONTS_DIR / "Poppins-ExtraBold.ttf"
+    if not (poppins_local.exists() and poppins_local.stat().st_size > 10_000):
+        try:
+            print("[Subtitle] মডার্ন ফন্ট ডাউনলোড হচ্ছে: Poppins-ExtraBold.ttf ...", flush=True)
+            urllib.request.urlretrieve(POPPINS_EXTRABOLD_URL, poppins_local)
+        except Exception as err:
+            print(f"[Subtitle] Poppins ডাউনলোড ব্যর্থ ({err}), বিকল্প খোঁজা হচ্ছে...", flush=True)
+
     for candidate in (
-        FONTS_DIR / "Poppins-ExtraBold.ttf",
+        poppins_local,
         FONTS_DIR / "Montserrat-Bold.ttf",
         Path("/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf"),
         Path("/usr/share/fonts/truetype/montserrat/Montserrat-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
     ):
         if candidate.exists() and candidate.stat().st_size > 10_000:
             chosen_font = candidate
             break
 
     if chosen_font is None:
-        for url, fname in (
-            (POPPINS_EXTRABOLD_URL, "Poppins-ExtraBold.ttf"),
-            (MONTSERRAT_BOLD_URL, "Montserrat-Bold.ttf"),
-        ):
-            dest = FONTS_DIR / fname
-            try:
-                print(f"[Subtitle] মডার্ন ফন্ট ডাউনলোড হচ্ছে: {fname} ...", flush=True)
-                urllib.request.urlretrieve(url, dest)
-                if dest.exists() and dest.stat().st_size > 10_000:
-                    chosen_font = dest
-                    break
-            except Exception as err:
-                print(f"[Subtitle] ফন্ট ডাউনলোড ব্যর্থ ({fname}): {err}", flush=True)
-
-    if chosen_font is None:
-        for sys_fp in (
-            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-            Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
-        ):
-            if sys_fp.exists():
-                chosen_font = sys_fp
-                break
+        dest = FONTS_DIR / "Montserrat-Bold.ttf"
+        try:
+            urllib.request.urlretrieve(MONTSERRAT_BOLD_URL, dest)
+            if dest.exists() and dest.stat().st_size > 10_000:
+                chosen_font = dest
+        except Exception:
+            pass
 
     if chosen_font is None:
         return "Arial", True
@@ -134,10 +150,6 @@ def _extract_coarse_whisper_anchors(
     script_tokens: list[str],
     audio_dur: float,
 ) -> list[dict]:
-    """
-    সরাসরি 16kHz numpy array পাঠিয়ে PyAV বাইপাস করা হয়েছে,
-    যাতে কোনোভাবেই metadata_errors বাগ না আসে।
-    """
     print(f"[Subtitle] Whisper ({SUBTITLE_MODEL}) দিয়ে প্রাথমিক সেগমেন্ট অ্যাংকর তৈরি হচ্ছে...", flush=True)
     model = WhisperModel(SUBTITLE_MODEL, device="cpu", compute_type="int8", cpu_threads=4)
     segments, _ = model.transcribe(
@@ -256,7 +268,7 @@ def _forced_align_with_mms(
     from torchaudio.pipelines import MMS_FA as bundle
 
     print("[Subtitle] Meta MMS_FA দিয়ে ±20ms ফোনেম-লেভেল Forced Alignment চলছে...", flush=True)
-    target_sr = bundle.sample_rate  # 16000
+    target_sr = bundle.sample_rate
 
     model = bundle.get_model().to("cpu")
     model.eval()
@@ -353,7 +365,7 @@ def _forced_align_with_mms(
     return monotonic
 
 
-def _group_words_into_cues(words: list[dict], max_words: int = 1, max_chars: int = 20) -> list[list[dict]]:
+def _group_words_into_cues(words: list[dict], max_words: int = 3, max_chars: int = 24) -> list[list[dict]]:
     if max_words <= 1:
         return [[w] for w in words]
 
@@ -394,11 +406,6 @@ def _fmt_ass_time(sec: float) -> str:
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
-def _is_power_word(word_text: str) -> bool:
-    clean = re.sub(r"[^a-zA-Z0-9]", "", word_text)
-    return len(clean) >= 5 or word_text.endswith((".", "!", "?"))
-
-
 def generate_animated_ass_subtitles(
     audio_wav: Path,
     script_text: str,
@@ -407,7 +414,7 @@ def generate_animated_ass_subtitles(
 ) -> Path:
     out_ass.parent.mkdir(parents=True, exist_ok=True)
     wav_tensor, mono_16k, audio_dur = _load_mono_16k(audio_wav)
-    script_tokens = [t for t in re.split(r"\s+", script_text.strip()) if t]
+    script_tokens = _extract_clean_script_tokens(script_text)
 
     font_family, is_bold = _prepare_subtitle_font(fonts_dir_out)
 
@@ -429,7 +436,7 @@ def generate_animated_ass_subtitles(
         print(f"[Subtitle] MMS_FA অ্যালাইনমেন্ট চালানো যায়নি ({fa_err}), Whisper অ্যাংকর ব্যবহার হচ্ছে...", flush=True)
         aligned_words = coarse
 
-    cues = _group_words_into_cues(aligned_words, max_words=SUBTITLE_MAX_WORDS, max_chars=22)
+    cues = _group_words_into_cues(aligned_words, max_words=SUBTITLE_MAX_WORDS, max_chars=24)
 
     bold_flag = -1 if is_bold else 0
     header = (
@@ -444,7 +451,7 @@ def generate_animated_ass_subtitles(
         "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
         "Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: Default,{font_family},{SUBTITLE_FONT_SIZE},{BASE_COLOR_ASS},{ACTIVE_COLOR_ASS},"
-        f"{OUTLINE_COLOR_ASS},{SHADOW_COLOR_ASS},{bold_flag},0,0,0,100,100,1.2,0,1,7.0,3.5,2,80,80,{SUBTITLE_MARGIN_V},1\n\n"
+        f"{OUTLINE_COLOR_ASS},{SHADOW_COLOR_ASS},{bold_flag},0,0,0,100,100,0.5,0,1,4.2,2.2,2,90,90,{SUBTITLE_MARGIN_V},1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
     )
@@ -455,47 +462,42 @@ def generate_animated_ass_subtitles(
         en = cue[-1]["end"]
         if idx + 1 < len(cues):
             next_st = cues[idx + 1][0]["start"]
-            en = min(en + 0.08, max(st + 0.06, next_st - 0.015))
+            en = min(en + 0.12, max(st + 0.12, next_st - 0.02))
         else:
-            en = min(audio_dur, en + 0.12)
+            en = min(audio_dur, en + 0.20)
 
-        dur_ms = max(70, int(round((en - st) * 1000)))
+        dur_ms = max(120, int(round((en - st) * 1000)))
 
-        if dur_ms >= 220:
-            in_peak = 65
-            in_settle = 135
-            out_start = dur_ms - 65
-        else:
-            in_peak = max(20, int(dur_ms * 0.30))
-            in_settle = max(in_peak + 15, int(dur_ms * 0.60))
-            out_start = max(in_settle + 5, int(dur_ms * 0.72))
-
-        fade_in = min(40, in_peak)
-        fade_out = min(55, max(20, dur_ms - out_start))
-
+        # মার্জিত ও ঝাঁকুনিমুক্ত স্মুথ এন্ট্রি (94% -> 100% + ফেড ইন/আউট)
+        fade_in = min(65, max(25, dur_ms // 4))
+        fade_out = min(55, max(20, dur_ms // 5))
+        scale_end = min(85, max(35, dur_ms // 3))
         line_anim = (
-            f"{{\\fad({fade_in},{fade_out})\\fscx74\\fscy74"
-            f"\\t(0,{in_peak},\\fscx112\\fscy112)"
-            f"\\t({in_peak},{in_settle},\\fscx100\\fscy100)"
-            f"\\t({out_start},{dur_ms},\\fscx86\\fscy86)}}"
+            f"{{\\fad({fade_in},{fade_out})\\fscx94\\fscy94"
+            f"\\t(0,{scale_end},\\fscx100\\fscy100)}}"
         )
 
         if len(cue) == 1:
             txt = cue[0]["word"].replace("{", "(").replace("}", ")").replace("\\", "")
-            color = ACTIVE_COLOR_ASS if _is_power_word(txt) else BASE_COLOR_ASS
-            body = f"{{\\1c{color}}}{txt}"
+            body = f"{{\\1c{ACTIVE_COLOR_ASS}}}{txt}"
         else:
             word_parts: list[str] = []
-            for w in cue:
+            for wi, w in enumerate(cue):
                 t0 = max(0, int(round((w["start"] - st) * 1000)))
-                t1 = max(t0 + 25, int(round((w["end"] - st) * 1000)))
+                t1 = max(t0 + 30, int(round((w["end"] - st) * 1000)))
                 t_in_end = min(t1, t0 + 30)
                 t_out_end = min(dur_ms, t1 + 30)
                 safe_w = w["word"].replace("{", "(").replace("}", ")").replace("\\", "")
-                word_parts.append(
-                    f"{{\\1c{BASE_COLOR_ASS}\\t({t0},{t_in_end},\\1c{ACTIVE_COLOR_ASS})"
-                    f"\\t({t1},{t_out_end},\\1c{BASE_COLOR_ASS})}}{safe_w}"
-                )
+
+                if wi == len(cue) - 1 and t1 >= dur_ms - 40:
+                    word_parts.append(
+                        f"{{\\1c{BASE_COLOR_ASS}\\t({t0},{t_in_end},\\1c{ACTIVE_COLOR_ASS})}}{safe_w}"
+                    )
+                else:
+                    word_parts.append(
+                        f"{{\\1c{BASE_COLOR_ASS}\\t({t0},{t_in_end},\\1c{ACTIVE_COLOR_ASS})"
+                        f"\\t({t1},{t_out_end},\\1c{BASE_COLOR_ASS})}}{safe_w}"
+                    )
             body = " ".join(word_parts)
 
         events.append(
@@ -503,5 +505,5 @@ def generate_animated_ass_subtitles(
         )
 
     out_ass.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
-    print(f"[Subtitle] মোট {len(events)}টি Word-by-Word অ্যানিমেটেড সাবটাইটেল তৈরি হয়েছে -> {out_ass.name}", flush=True)
+    print(f"[Subtitle] মোট {len(events)}টি প্রফেশনাল সাবটাইটেল ফ্রেজ তৈরি হয়েছে -> {out_ass.name}", flush=True)
     return out_ass
