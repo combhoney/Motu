@@ -74,16 +74,16 @@ jobs:
           BG_VIDEO_SOURCE: ${{ secrets.BG_VIDEO_SOURCE || vars.BG_VIDEO_SOURCE || 'gdrive' }}
           BG_CHANNEL_LINKS: ${{ secrets.BG_CHANNEL_LINKS || vars.BG_CHANNEL_LINKS }}
           TTS_ENGINE: ${{ vars.TTS_ENGINE || 'auto' }}
-          AUDIO_SPEED: ${{ vars.AUDIO_SPEED || '1.05' }}
+          AUDIO_SPEED: ${{ vars.AUDIO_SPEED || '1.0' }}
           MIRROR_BG_VIDEO: ${{ secrets.MIRROR_BG_VIDEO || vars.MIRROR_BG_VIDEO || 'false' }}
           SUBTITLE_ENABLED: ${{ vars.SUBTITLE_ENABLED || 'true' }}
           SUBTITLE_MODEL: ${{ vars.SUBTITLE_MODEL || 'base.en' }}
-          SUBTITLE_MAX_WORDS: ${{ vars.SUBTITLE_MAX_WORDS || '1' }}
-          SUBTITLE_FONT_SIZE: ${{ vars.SUBTITLE_FONT_SIZE || '92' }}
+          SUBTITLE_MAX_WORDS: ${{ vars.SUBTITLE_MAX_WORDS || '3' }}
+          SUBTITLE_FONT_SIZE: ${{ vars.SUBTITLE_FONT_SIZE || '72' }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-          QWEN_SPEAKER: ${{ vars.QWEN_SPEAKER || 'Ryan' }}
+          QWEN_SPEAKER: ${{ vars.QWEN_SPEAKER || 'Aiden' }}
           QWEN_INSTRUCT: ${{ vars.QWEN_INSTRUCT }}
           UPLOAD_TO_YOUTUBE: ${{ secrets.UPLOAD_TO_YOUTUBE || 'false' }}
           CLEANUP_AFTER_GDRIVE: ${{ vars.CLEANUP_AFTER_GDRIVE || 'false' }}
@@ -97,7 +97,7 @@ jobs:
           YOUTUBE_PRIVACY_STATUS: ${{ vars.YOUTUBE_PRIVACY_STATUS || 'public' }}
           YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID || '22' }}
           EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'en-US-AndrewMultilingualNeural' }}
-          EDGE_TTS_RATE: ${{ vars.EDGE_TTS_RATE || '+2%' }}
+          EDGE_TTS_RATE: ${{ vars.EDGE_TTS_RATE || '+0%' }}
           ALLOW_BG_LOOP: ${{ vars.ALLOW_BG_LOOP || 'true' }}
           PROXY_URL: ${{ secrets.PROXY_URL }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
