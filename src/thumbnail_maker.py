@@ -1,118 +1,154 @@
 import random
-import urllib.request
+import re
 from pathlib import Path
 
-import cv2
-import numpy as np
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from src.config import FONTS_DIR, MIRROR_BG_VIDEO, THUMBNAIL_BLUR_RADIUS, THUMBNAIL_BRIGHTNESS
+from src.config import BACKGROUNDS_DIR, FONTS_DIR
 
-THUMB_W = 1280
-THUMB_H = 720
-POPPINS_EXTRABOLD_URL = "https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-ExtraBold.ttf"
-MONTSERRAT_BOLD_URL = "https://github.com/googlefonts/montserrat/raw/master/fonts/ttf/Montserrat-Bold.ttf"
+THUMB_W = 1920
+THUMB_H = 1080
+MAX_THUMB_BYTES = 1_000_000  # সর্বোচ্চ ১ এমবি (১,০০০,০০০ বাইট)
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
+FONT_EXTENSIONS = {".ttf", ".otf"}
 
-MODERN_LIGHT_COLORS = [
-    ("Snow White", (248, 250, 252)),
-    ("Champagne Gold", (253, 230, 138)),
-    ("Ice Sky Blue", (186, 230, 253)),
-    ("Soft Mint", (167, 243, 208)),
-    ("Warm Peach", (253, 186, 116)),
-    ("Pastel Lavender", (221, 214, 254)),
-    ("Rose Blush", (254, 205, 211)),
-    ("Warm Cream", (254, 243, 199)),
-]
+# লাইন ১: ডার্ক রেড | লাইন ২: গাঢ় কালো
+DARK_RED_COLOR = (145, 0, 12, 255)
+DEEP_BLACK_COLOR = (12, 12, 14, 255)
 
 
-def _load_bold_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    if FONTS_DIR.exists():
-        custom_fonts = sorted(
-            [p for p in FONTS_DIR.iterdir() if p.suffix.lower() in (".ttf", ".otf")]
-        )
-        if custom_fonts:
-            return ImageFont.truetype(str(custom_fonts[0]), size=size)
-
-    candidate_paths = [
-        FONTS_DIR / "Poppins-ExtraBold.ttf",
-        FONTS_DIR / "Montserrat-Bold.ttf",
-        Path("/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf"),
-        Path("/usr/share/fonts/truetype/montserrat/Montserrat-Bold.ttf"),
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-        Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
-    ]
-    for fp in candidate_paths:
-        if fp.exists():
-            return ImageFont.truetype(str(fp), size=size)
-
-    FONTS_DIR.mkdir(parents=True, exist_ok=True)
-    for url, fname in (
-        (POPPINS_EXTRABOLD_URL, "Poppins-ExtraBold.ttf"),
-        (MONTSERRAT_BOLD_URL, "Montserrat-Bold.ttf"),
-    ):
-        dl_path = FONTS_DIR / fname
-        try:
-            urllib.request.urlretrieve(url, dl_path)
-            if dl_path.exists() and dl_path.stat().st_size > 10_000:
-                return ImageFont.truetype(str(dl_path), size=size)
-        except Exception as err:
-            print(f"[Thumbnail] ফন্ট ডাউনলোড ব্যর্থ ({fname}): {err}", flush=True)
-
-    return ImageFont.load_default(size=size)
+def list_thumbnail_backgrounds() -> list[Path]:
+    if not BACKGROUNDS_DIR.exists():
+        return []
+    return sorted(
+        [
+            p
+            for p in BACKGROUNDS_DIR.iterdir()
+            if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS and p.stat().st_size > 1024
+        ]
+    )
 
 
-def _extract_video_cover_frame(video_path: Path, seek_sec: float = 10.0) -> Image.Image:
-    cap = cv2.VideoCapture(str(video_path))
-    if not cap.isOpened():
-        raise RuntimeError(f"থাম্বনেইলের জন্য গেমপ্লে ভিডিও খোলা যায়নি: {video_path}")
-
-    chosen_bgr = None
-    for candidate_sec in (seek_sec, max(2.0, seek_sec * 1.5), 4.0, 1.0):
-        cap.set(cv2.CAP_PROP_POS_MSEC, candidate_sec * 1000.0)
-        ok, frame = cap.read()
-        if ok and frame is not None:
-            chosen_bgr = frame
-            if float(np.mean(frame)) > 25.0:
-                break
-
-    cap.release()
-    if chosen_bgr is None:
-        raise RuntimeError(f"গেমপ্লে ভিডিও থেকে ফ্রেম বের করা যায়নি: {video_path}")
-
-    rgb = cv2.cvtColor(chosen_bgr, cv2.COLOR_BGR2RGB)
-    h, w = rgb.shape[:2]
-    scale = max(THUMB_W / w, THUMB_H / h)
-    new_w = int(round(w * scale))
-    new_h = int(round(h * scale))
-    resized = cv2.resize(rgb, (new_w, new_h), interpolation=cv2.INTER_LANCZOS4)
-    x0 = max(0, (new_w - THUMB_W) // 2)
-    y0 = max(0, (new_h - THUMB_H) // 2)
-    cropped = resized[y0 : y0 + THUMB_H, x0 : x0 + THUMB_W]
-    img_out = Image.fromarray(cropped)
-    if MIRROR_BG_VIDEO:
-        img_out = ImageOps.mirror(img_out)
-    return img_out
+def list_thumbnail_fonts() -> list[Path]:
+    if not FONTS_DIR.exists():
+        return []
+    return sorted(
+        [
+            p
+            for p in FONTS_DIR.iterdir()
+            if p.is_file() and p.suffix.lower() in FONT_EXTENSIONS and p.stat().st_size > 4096
+        ]
+    )
 
 
-def _prepare_dark_blurred_bg(bg: Image.Image) -> Image.Image:
-    blurred = bg.filter(ImageFilter.GaussianBlur(radius=THUMBNAIL_BLUR_RADIUS))
-    darkened = ImageEnhance.Brightness(blurred).enhance(THUMBNAIL_BRIGHTNESS)
-    darkened = ImageEnhance.Contrast(darkened).enhance(1.12)
+def _prepare_bg_16_9(bg_path: Path) -> Image.Image:
+    """
+    ১. EXIF ওরিয়েন্টেশন ঠিক করে।
+    ২. ভার্টিকেল (height > width) হলে প্রথমে ৯০° রোটেট করে হরাইজন্টাল করে।
+    ৩. আগে থেকেই 16:9 থাকলে ক্রপ না করে সরাসরি রিসাইজ করে;
+       না হলে দুই সাইড বা উপর-নিচ সমানভাবে ক্রপ করে ঠিক 16:9 (1920x1080) তৈরি করে।
+    """
+    img = Image.open(bg_path)
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    w, h = img.size
 
-    arr = np.asarray(darkened, dtype=np.float32)
-    yy, xx = np.mgrid[0:THUMB_H, 0:THUMB_W]
-    dist = np.sqrt(((xx - THUMB_W / 2) / (THUMB_W * 0.62)) ** 2 + ((yy - THUMB_H / 2) / (THUMB_H * 0.62)) ** 2)
-    vignette = np.clip(1.0 - 0.35 * dist, 0.50, 1.0)
-    out = np.clip(arr * vignette[:, :, None], 0, 255).astype(np.uint8)
-    return Image.fromarray(out).convert("RGBA")
+    if h > w:
+        img = img.rotate(90, expand=True)
+        w, h = img.size
+        print(f"[Thumbnail] ভার্টিকেল ব্যাকগ্রাউন্ড রোটেট করা হয়েছে: {bg_path.name} -> {w}x{h}", flush=True)
+
+    target_ratio = 16.0 / 9.0
+    cur_ratio = w / float(h)
+
+    if abs(cur_ratio - target_ratio) > 0.01:
+        if cur_ratio > target_ratio:
+            new_w = int(round(h * target_ratio))
+            x0 = max(0, (w - new_w) // 2)
+            img = img.crop((x0, 0, x0 + new_w, h))
+        else:
+            new_h = int(round(w / target_ratio))
+            y0 = max(0, (h - new_h) // 2)
+            img = img.crop((0, y0, w, y0 + new_h))
+
+    if img.size != (THUMB_W, THUMB_H):
+        img = img.resize((THUMB_W, THUMB_H), Image.Resampling.LANCZOS)
+
+    return img.convert("RGBA")
 
 
-def _format_balanced_slogan(slogan: str) -> str:
+def _font_family_key(font_path: Path) -> str:
+    stem = font_path.stem.lower()
+    stem = re.sub(
+        r"[-_ ]?(trial|freeversion|demo|personal\s*use|copy|regular|extrabold|bold|black|heavy|medium|light|cold|warm|italic)",
+        "",
+        stem,
+    )
+    cleaned = re.sub(r"[^a-z0-9]", "", stem)
+    return cleaned or font_path.stem.lower()
+
+
+def _font_supports_text(font_path: Path, text: str) -> bool:
+    try:
+        font = ImageFont.truetype(str(font_path), size=48)
+        for ch in set(text):
+            if ch.isspace():
+                continue
+            mask = font.getmask(ch)
+            if mask.size[0] <= 0 or mask.size[1] <= 0:
+                return False
+        return True
+    except Exception:
+        return False
+
+
+def _pick_two_distinct_fonts(line1: str, line2: str) -> tuple[Path, Path]:
+    all_fonts = list_thumbnail_fonts()
+    if not all_fonts:
+        raise FileNotFoundError(f"'{FONTS_DIR}' ফোল্ডারে কোনো .ttf বা .otf ফন্ট পাওয়া যায়নি!")
+
+    family_buckets: dict[str, list[Path]] = {}
+    for fp in all_fonts:
+        key = _font_family_key(fp)
+        family_buckets.setdefault(key, []).append(fp)
+
+    distinct_candidates: list[tuple[str, Path]] = []
+    for key, paths in family_buckets.items():
+        ttf_first = sorted(paths, key=lambda p: (0 if p.suffix.lower() == ".ttf" else 1, p.name))
+        distinct_candidates.append((key, ttf_first[0]))
+
+    random.shuffle(distinct_candidates)
+
+    font1: Path | None = None
+    font1_key: str | None = None
+    for key, fp in distinct_candidates:
+        if _font_supports_text(fp, line1):
+            font1 = fp
+            font1_key = key
+            break
+
+    font2: Path | None = None
+    for key, fp in distinct_candidates:
+        if key != font1_key and _font_supports_text(fp, line2):
+            font2 = fp
+            break
+
+    if font1 is None:
+        font1 = distinct_candidates[0][1]
+    if font2 is None:
+        others = [fp for _, fp in distinct_candidates if fp != font1]
+        font2 = others[0] if others else font1
+
+    return font1, font2
+
+
+def _split_two_lines(slogan: str) -> tuple[str, str]:
     words = [w.strip() for w in slogan.upper().split() if w.strip()]
     if not words:
-        return "THE QUIET\nTRUTH"
-    if len(words) <= 2:
-        return " ".join(words)
+        return "SILENCE", "IS POWER"
+    if len(words) == 1:
+        return words[0], ""
+    if len(words) == 2:
+        return words[0], words[1]
 
     best_idx = 1
     best_diff = 10**9
@@ -123,77 +159,115 @@ def _format_balanced_slogan(slogan: str) -> str:
         if diff < best_diff:
             best_diff = diff
             best_idx = i
-    return " ".join(words[:best_idx]) + "\n" + " ".join(words[best_idx:])
+    return " ".join(words[:best_idx]), " ".join(words[best_idx:])
+
+
+def _fit_font_to_box(font_path: Path, text: str, max_w: int, max_h: int, start_size: int = 560) -> ImageFont.FreeTypeFont:
+    probe = ImageDraw.Draw(Image.new("L", (THUMB_W, THUMB_H), 0))
+    for sz in range(start_size, 48, -6):
+        font = ImageFont.truetype(str(font_path), size=sz)
+        bb = probe.textbbox((0, 0), text, font=font)
+        tw = bb[2] - bb[0]
+        th = bb[3] - bb[1]
+        if tw <= max_w and th <= max_h:
+            return font
+    return ImageFont.truetype(str(font_path), size=48)
+
+
+def _save_jpeg_under_limit(img_rgb: Image.Image, output_jpg: Path, max_bytes: int = MAX_THUMB_BYTES) -> tuple[int, int]:
+    """
+    সর্বোচ্চ সম্ভাব্য কোয়ালিটিতে JPEG সেভ করে যেন ফাইল সাইজ অবশ্যই max_bytes (1 MB)-এর নিচে থাকে।
+    """
+    attempts = [
+        (94, 0),
+        (90, 0),
+        (86, 0),
+        (82, 0),
+        (84, 2),
+        (78, 2),
+        (72, 2),
+        (65, 2),
+        (58, 2),
+        (50, 2),
+    ]
+    used_q = 94
+    for q, sub in attempts:
+        used_q = q
+        img_rgb.save(str(output_jpg), format="JPEG", quality=q, optimize=True, subsampling=sub)
+        if output_jpg.stat().st_size <= max_bytes:
+            return output_jpg.stat().st_size, used_q
+
+    # বিরল ক্ষেত্রে নয়েজ অনেক বেশি হলে হালকা ডাউনস্কেল (1600x900) করে ১ এমবি নিশ্চিত করা
+    fallback_img = img_rgb.resize((1600, 900), Image.Resampling.LANCZOS)
+    for q in (82, 74, 65):
+        used_q = q
+        fallback_img.save(str(output_jpg), format="JPEG", quality=q, optimize=True, subsampling=2)
+        if output_jpg.stat().st_size <= max_bytes:
+            break
+    return output_jpg.stat().st_size, used_q
 
 
 def create_modern_thumbnail(
-    video_path: Path,
     slogan: str,
     output_jpg: Path,
-    seek_sec: float = 10.0,
+    video_path: Path | None = None,
+    seek_sec: float = 0.0,
 ) -> Path:
     output_jpg.parent.mkdir(parents=True, exist_ok=True)
 
-    bg_rgb = _extract_video_cover_frame(video_path, seek_sec=seek_sec)
-    base = _prepare_dark_blurred_bg(bg_rgb)
-    text = _format_balanced_slogan(slogan)
+    bg_files = list_thumbnail_backgrounds()
+    if not bg_files:
+        raise FileNotFoundError(f"'{BACKGROUNDS_DIR}' ফোল্ডারে কোনো ব্যাকগ্রাউন্ড ছবি পাওয়া যায়নি!")
 
-    color_name, text_rgb = random.choice(MODERN_LIGHT_COLORS)
+    chosen_bg = random.choice(bg_files)
+    canvas = _prepare_bg_16_9(chosen_bg)
 
-    probe_draw = ImageDraw.Draw(Image.new("L", (THUMB_W, THUMB_H), 0))
-    chosen_font = _load_bold_font(120)
+    line1, line2 = _split_two_lines(slogan)
+    font1_path, font2_path = _pick_two_distinct_fonts(line1, line2 or line1)
 
-    for font_size in range(138, 48, -4):
-        font = _load_bold_font(font_size)
-        bbox = probe_draw.multiline_textbbox(
-            (THUMB_W // 2, THUMB_H // 2),
-            text,
-            font=font,
-            anchor="mm",
-            align="center",
-            spacing=22,
-        )
-        tw = bbox[2] - bbox[0]
-        th = bbox[3] - bbox[1]
-        if tw <= THUMB_W * 0.82 and th <= THUMB_H * 0.64:
-            chosen_font = font
-            break
+    max_line_w = int(THUMB_W * 0.88)
+    max_total_h = int(THUMB_H * 0.80)
 
-    shadow = Image.new("RGBA", (THUMB_W, THUMB_H), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).multiline_text(
-        (THUMB_W // 2 + 5, THUMB_H // 2 + 9),
-        text,
-        font=chosen_font,
-        fill=(0, 0, 0, 225),
-        anchor="mm",
-        align="center",
-        spacing=22,
-    )
-    shadow = shadow.filter(ImageFilter.GaussianBlur(14))
-    composed = Image.alpha_composite(base, shadow)
+    draw = ImageDraw.Draw(canvas)
 
-    ImageDraw.Draw(composed).multiline_text(
-        (THUMB_W // 2, THUMB_H // 2),
-        text,
-        font=chosen_font,
-        fill=(*text_rgb, 255),
-        stroke_width=5,
-        stroke_fill=(12, 12, 16, 230),
-        anchor="mm",
-        align="center",
-        spacing=22,
-    )
+    if line2:
+        line_gap = int(THUMB_H * 0.055)
+        max_line_h = (max_total_h - line_gap) // 2
 
-    final_rgb = composed.convert("RGB")
-    final_rgb.save(str(output_jpg), format="JPEG", quality=92, optimize=True)
+        font1 = _fit_font_to_box(font1_path, line1, max_line_w, max_line_h)
+        font2 = _fit_font_to_box(font2_path, line2, max_line_w, max_line_h)
 
-    if output_jpg.stat().st_size > 1_900_000:
-        final_rgb.save(str(output_jpg), format="JPEG", quality=82, optimize=True)
+        bb1 = draw.textbbox((0, 0), line1, font=font1)
+        bb2 = draw.textbbox((0, 0), line2, font=font2)
+        w1, h1 = bb1[2] - bb1[0], bb1[3] - bb1[1]
+        w2, h2 = bb2[2] - bb2[0], bb2[3] - bb2[1]
 
-    size_kb = output_jpg.stat().st_size / 1024
+        total_h = h1 + line_gap + h2
+        start_y = (THUMB_H - total_h) // 2
+
+        x1 = (THUMB_W - w1) // 2 - bb1[0]
+        y1 = start_y - bb1[1]
+        x2 = (THUMB_W - w2) // 2 - bb2[0]
+        y2 = start_y + h1 + line_gap - bb2[1]
+
+        draw.text((x1, y1), line1, font=font1, fill=DARK_RED_COLOR)
+        draw.text((x2, y2), line2, font=font2, fill=DEEP_BLACK_COLOR)
+    else:
+        font1 = _fit_font_to_box(font1_path, line1, max_line_w, max_total_h)
+        bb1 = draw.textbbox((0, 0), line1, font=font1)
+        w1, h1 = bb1[2] - bb1[0], bb1[3] - bb1[1]
+        x1 = (THUMB_W - w1) // 2 - bb1[0]
+        y1 = (THUMB_H - h1) // 2 - bb1[1]
+        draw.text((x1, y1), line1, font=font1, fill=DARK_RED_COLOR)
+
+    final_rgb = canvas.convert("RGB")
+    size_bytes, final_q = _save_jpeg_under_limit(final_rgb, output_jpg, MAX_THUMB_BYTES)
+    size_kb = size_bytes / 1024.0
+
     print(
-        f"[Thumbnail] মডার্ন ডার্ক-ব্লার থাম্বনেইল তৈরি হয়েছে: '{slogan}' "
-        f"| কালার: {color_name} -> {output_jpg.name} ({size_kb:.1f} KB)",
+        f"[Thumbnail] তৈরি হয়েছে ({THUMB_W}x{THUMB_H}, Q={final_q}, {size_kb:.1f} KB) -> "
+        f"BG: '{chosen_bg.name}' | Line1(DarkRed): '{line1}' [{font1_path.name}] | "
+        f"Line2(Black): '{line2}' [{font2_path.name}]",
         flush=True,
     )
     return output_jpg
