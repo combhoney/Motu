@@ -5,8 +5,9 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 LINK_FILE = ROOT_DIR / "Link.txt"
 HISTORY_FILE = ROOT_DIR / "history.json"
 MUSIC_DIR = ROOT_DIR / "Music"
+BACKGROUNDS_DIR = ROOT_DIR / "Backgrounds" if (ROOT_DIR / "Backgrounds").exists() else ROOT_DIR / "backgrounds"
+FONTS_DIR = ROOT_DIR / "Fonts" if (ROOT_DIR / "Fonts").exists() else ROOT_DIR / "fonts"
 BG_CHANNELS_FILE = ROOT_DIR / "BgChannels.txt"
-FONTS_DIR = ROOT_DIR / "fonts"
 OUTPUT_DIR = ROOT_DIR / "output"
 MODELS_DIR = ROOT_DIR / "models"
 LOCAL_KEYS_FILE = ROOT_DIR / "openrouter_keys.txt"
@@ -164,16 +165,12 @@ BG_LONG_VIDEO_MIN_SEC = env_float("BG_LONG_VIDEO_MIN_SEC", 3600.0)
 ALLOW_BG_LOOP = env_bool("ALLOW_BG_LOOP", True)
 MIRROR_BG_VIDEO = env_bool("MIRROR_BG_VIDEO", False)
 
-# --- Subtitle Config (প্রফেশনাল ২-৩ শব্দের ফ্রেজ + রিয়েল-টাইম Active Word Highlight) ---
+# --- Subtitle Config ---
 SUBTITLE_ENABLED = env_bool("SUBTITLE_ENABLED", True)
 SUBTITLE_MODEL = env_str("SUBTITLE_MODEL", "base.en")
-SUBTITLE_MAX_WORDS = env_int("SUBTITLE_MAX_WORDS", 3)   # ৩ শব্দের স্থির ও প্রফেশনাল ফ্রেজ
-SUBTITLE_FONT_SIZE = env_int("SUBTITLE_FONT_SIZE", 72)  # পরিপাটি ও ব্যালেন্সড সাইজ
+SUBTITLE_MAX_WORDS = env_int("SUBTITLE_MAX_WORDS", 3)
+SUBTITLE_FONT_SIZE = env_int("SUBTITLE_FONT_SIZE", 72)
 SUBTITLE_MARGIN_V = env_int("SUBTITLE_MARGIN_V", 115)
-
-# --- Thumbnail Config ---
-THUMBNAIL_BLUR_RADIUS = env_int("THUMBNAIL_BLUR_RADIUS", 38)
-THUMBNAIL_BRIGHTNESS = env_float("THUMBNAIL_BRIGHTNESS", 0.38)
 
 # --- TTS & Natural American Voice Config ---
 AUDIO_SPEED = env_float("AUDIO_SPEED", 1.0)
